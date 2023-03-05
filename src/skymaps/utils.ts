@@ -1,0 +1,29 @@
+// @ts-ignore
+import d3 from './libs/d3'
+
+export function expRound (x: number, dg: number) {
+  return (Math.round(Math.pow(10, dg) * x) / Math.pow(10, dg))
+}
+
+export function getAngles (coords: number[]): number[] {
+  if (coords === null || coords.length <= 0) {
+    return [0, 0, 0]
+  }
+  const rot = [0, 0, 0] // == EULER_ANGLES.equatorial
+  if (!coords[2]) {
+    coords[2] = 0
+  }
+  return [rot[0] - coords[0], rot[1] - coords[1], rot[2] + coords[2]]
+}
+
+export function interpolateAngle (a1: number, a2: number) {
+  const tau = Math.PI * 2
+  const deg2rad = Math.PI / 180
+  a1 = (a1 * deg2rad + tau) % tau
+  a2 = (a2 * deg2rad + tau) % tau
+  if (Math.abs(a1 - a2) > Math.PI) {
+    if (a1 > a2) a1 = a1 - tau
+    else if (a2 > a1) a2 = a2 - tau
+  }
+  return d3.interpolateNumber(a1 / deg2rad, a2 / deg2rad)
+}

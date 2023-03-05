@@ -1,0 +1,163 @@
+// @ts-ignore
+import d3 from './libs/d3'
+import './libs/d3.geo.zoom'
+import './libs/d3.geo.projection'
+import * as constants from './constants'
+import { expRound, getAngles, interpolateAngle } from './utils'
+import { Skymap } from './types'
+
+export function updateTransformation (sm: Skymap) {
+  sm.dataLoader.transformerKey = sm.config.transform
+  let rotation: number[] = []
+  if (sm.config.follow === 'center' && 'center' in sm.config) {
+    rotation = getAngles(sm.config.center)
+  } else if (sm.config.follow === 'zenith') {
+    rotation = getAngles(sm.zenith)
+  }
+  if (rotation) {
+    sm.mapGeoProjection.rotate(rotation)
+  }
+  sm.container.selectAll(sm.parentElement + ' *').remove()
+}
+
+export function refreshSizes (sm: Skymap) {
+  const parent = document.getElementById(sm.config.container)
+  const ratio = sm.projection?.ratio || 2 // default ratio
+
+  const { height, width } = parent!.getBoundingClientRect()
+  // if (width < ratio * height) {
+  sm.setup.container.w = width
+  sm.setup.container.h = height // Math.round(width / ratio)
+  sm.setup.canvas.w = width + sm.config.background.thickness
+  sm.setup.canvas.h = height + sm.config.background.thickness
+  // } else {
+  //   sm.setup.container.h = height
+  //   sm.setup.container.w = Math.round(height * ratio)
+  //   sm.setup.canvas.h = height + sm.config.background.thickness
+  //   sm.setup.canvas.w = Math.round(sm.setup.canvas.h * ratio)
+  // }
+
+  sm.setup.canvas.top = sm.config.keepOnTop ? 0 : Math.max(0, (height - Math.max(height, width)) / 2)
+  sm.setup.canvas.left = 0 //Math.max(0, (width - height * ratio) / 2)
+
+  sm.setup.scale = sm.projection!.scale * sm.setup.container.w / 1024
+  sm.setup.pixelRatio = window.devicePixelRatio || 1
+
+  sm.setup.zoom.extent = sm.config.zoomextend || constants.ZOOM_EXTENT
+  sm.setup.zoom.level = sm.config.zoomlevel || constants.ZOOM_LEVEL
+}
+
+export function resize (sm: Skymap) {
+  refreshSizes(sm)
+
+  sm.canvas
+    .style('top', sm.setup.canvas.top + 'px')
+    .style('left', sm.setup.canvas.left + 'px')
+    .style('width', sm.setup.canvas.w + 'px')
+    .style('height', sm.setup.canvas.h + 'px')
+    .attr('width', sm.setup.canvas.w * sm.setup.pixelRatio)
+    .attr('height', sm.setup.canvas.h * sm.setup.pixelRatio)
+
+  sm.ctx!.setTransform(sm.setup.pixelRatio, 0, 0, sm.setup.pixelRatio, 0, 0)
+
+  sm.mapGeoProjection
+    .translate([sm.setup.canvas.w / 2, sm.setup.canvas.h / 2])
+    .scale(sm.setup.scale * sm.setup.zoom.level)
+    .clipAngle(sm.projection!.clip ? 90 : null)
+
+  sm.geoZoom
+    .scaleExtent([sm.setup.scale * 0.5, sm.setup.scale * sm.setup.zoom.extent])
+    .scale(sm.setup.scale * sm.setup.zoom.level)
+}
+
+export async function resizeAndRedraw (sm: Skymap) {
+  resize(sm)
+  await sm.redraw()
+}
+
+
+export async function rotate (sm: Skymap, config: any) {
+  const originalCenter = sm.config.center || [0, 0, 0]
+  const originalRotation = sm.mapGeoProjection.rotate()
+  const originalScale = sm.mapGeoProjection.scale()
+  const oof = sm.config.orientationfixed
+
+  let interval = constants.ANIMINTERVAL_R
+  let keep = false
+  let cTween: any = null
+  let zTween: any = null
+  let oTween: any = null
+
+  if (expRound(originalRotation[1], 1) === -expRound(config.center[1], 1)) {
+    keep = true // keep latitude fixed if equal
+  }
+
+  sm.config = { ...sm.config, ...config }
+  const d = expRound(d3.geo.distance(originalCenter, sm.config.center), 2)
+  const o = d3.geo.distance([originalCenter[2], 0], [sm.config.center![2], 0])
+
+  if ((d < constants.ANIMDISTANCE && o < constants.ANIMDISTANCE) || sm.config.disableAnimations) {
+    const rotation = getAngles(sm.config.center)
+    sm.mapGeoProjection.rotate(rotation)
+    await sm.redraw()
+    return 0
+  }
+
+  const scale = sm.projection!.scale * sm.setup.container.w / 1024
+
+  // Zoom interpolator
+  if (originalScale > scale * constants.ANIMSCALE) {
+    zTween = d3.interpolateNumber(originalScale, scale)
+  } else {
+    zTween = () => originalScale
+  }
+  // Orientation interpolator
+  if (o === 0) {
+    oTween = () => originalRotation[2]
+  } else {
+    oTween = interpolateAngle(originalCenter[2], sm.config.center[2])
+  }
+  if (d > 3.14) {
+    sm.config.center[0] -= 0.01 //180deg turn doesn't work well
+  }
+  sm.config.orientationfixed = false
+  // Rotation interpolator
+  if (d === 0) {
+    cTween = () => sm.config.center
+  } else {
+    cTween = d3.geo.interpolate(originalCenter, sm.config.center)
+  }
+
+  interval = (d !== 0) ? interval * d : interval * o // duration scaled by ang. distance
+
+  d3.select({})
+    .transition()
+    .duration(interval)
+    .tween('center', function () {
+      return async function (t: any) {
+        var c = getAngles(cTween(t))
+        c[2] = oTween(t)
+        const z = t < 0.5 ? zTween(t) : zTween(1 - t)
+        if (keep) {
+          c[1] = originalRotation[1]
+        }
+        sm.mapGeoProjection.scale(z)
+        sm.mapGeoProjection.rotate(c)
+        await sm.redraw()
+      }
+    })
+  // .transition()
+  // .duration(0)
+  // .tween('center', async function () {
+  //   sm.config.orientationfixed = oof
+  //   const rotation = getAngles(sm.config.center)
+  //   sm.mapGeoProjection.rotate(rotation)
+  //   await sm.redraw()
+  // })
+  // Keeping the block above has multiple bad effects:
+  // It draws a second time at the end, which makes line more fat
+  // It triggers some error in the console, as if a call to a Tweens was going beyond index
+  // It prevents (maybe because of the error just above) the next animation!
+
+  return interval
+}

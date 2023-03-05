@@ -1,0 +1,54 @@
+{
+  "name": "@onekiloparsec/skymaps-js",
+  "version": "2.0.0",
+  "description": "Dynamic and customizable skymap",
+  "author": "Cédric Foellmi <cedric@onekiloparsec.dev>",
+  "files": [
+    "/dist",
+    "/public"
+  ],
+  "type": "module",
+  "main": "./dist/skymaps-js.umd.js",
+  "module": "./dist/skymaps-js.es.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "dev": "vite",
+    "build": "rimraf dist && rimraf types && vite build",
+    "preview": "vite preview",
+    "build-ts": "tsc",
+    "watch-ts": "tsc -w",
+    "lint": "npm run lint:js",
+    "lint:js": "eslint --ext js --ext jsx --ext vue src test/**/*.spec.js test/*.js build",
+    "lint:js:fix": "npm run lint:js -- --fix",
+    "test": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/onekiloparsec/skymaps-js.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/"
+  },
+  "keywords": [
+    "astronomy",
+    "algorithms"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "aa-js": "^2.0.6",
+    "axios": "^1.3.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.0.0",
+    "caniuse-lite": "^1.0.30001322",
+    "eslint": "^8.12.0",
+    "rimraf": "^3.0.2",
+    "source-map-loader": "^1.1.3",
+    "ts-loader": "^8.4.0",
+    "typescript": "^4.8.2",
+    "vite": "^4.0.0",
+    "vite-plugin-dts": "^1.6.6",
+    "vitest": "^0.24.5",
+    "vue": "^3.2.47"
+  }
+}

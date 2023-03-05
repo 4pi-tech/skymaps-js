@@ -1,0 +1,107 @@
+<template>
+  <div id="skymaps0" style="width: 100%; height: 100%;"></div>
+  <div>
+    <button @click="setLocation0">set loc [0,0]</button>
+    <button @click="setLocation1">set loc here</button>
+    <button @click="setLocation2">set loc [-45,0]</button>
+    <button @click="setLocation3">set loc [45,-70]</button>
+  </div>
+  <div>
+    <button @click="setDayMinus">-1d</button>
+    <button @click="setNow">set now</button>
+    <button @click="setDayPlus">+1d</button>
+  </div>
+  <div>
+    <button @click="setZoomMinus">-1z</button>
+    <button @click="setZoom">set 2000</button>
+    <button @click="setZoomPlus">+1z</button>
+  </div>
+  <div>
+    <button @click="addPoint">addPoint</button>
+    <button @click="addLine">addLine</button>
+  </div>
+</template>
+
+<script setup lang="ts">
+  import { onMounted } from 'vue'
+  import { makeSkymap } from './skymaps'
+  // @ts-ignore
+  import { makeOldSkymaps } from './skymaps/old/skymaps'
+
+  const newSkymap0 = makeSkymap({
+    projection: 'airy',
+    container: 'skymaps0',
+    dataurl: 'https://statics.arcsecond.io/data/skymaps/'
+  })
+
+  onMounted(() => {
+    newSkymap0.start()
+    addPoint()
+    addLine()
+  })
+
+  function setLocation0 () {
+    newSkymap0.setLocation({ latitude: 0, longitude: 0 }, new Date())
+  }
+
+  function setLocation1 () {
+    newSkymap0.setLocation({ latitude: 45.1822, longitude: 5.7269 }, new Date())
+  }
+
+  function setLocation2 () {
+    newSkymap0.setLocation({ latitude: -45.1822, longitude: 5.7269 }, new Date())
+  }
+
+  function setLocation3 () {
+    newSkymap0.setLocation({ latitude: 45.1822, longitude: -70.2334 }, new Date())
+  }
+
+  function setDayMinus () {
+    newSkymap0.setDate(new Date(newSkymap0.date.getTime() - 86400 * 1000))
+  }
+
+  function setNow () {
+    newSkymap0.setDate(new Date())
+  }
+
+  function setDayPlus () {
+    newSkymap0.setDate(new Date(newSkymap0.date.getTime() + 86400 * 1000))
+  }
+
+  function setZoomMinus () {
+    newSkymap0.zoomBy(0.8)
+  }
+
+  function setZoom () {
+    newSkymap0.zoomTo(2000)
+  }
+
+  function setZoomPlus () {
+    newSkymap0.zoomBy(1.2)
+  }
+
+  function addPoint () {
+    newSkymap0.addCustomPointsAndRedraw([
+      { name: 'point', coordinates: { rightAscension: 0, declination: 0 } }
+    ])
+  }
+
+  function addLine () {
+    newSkymap0.addCustomLinesAndRedraw([
+      {
+        name: 'line0',
+        nameCoordinates: { rightAscension: 10, declination: -4 },
+        coordinatesList: [
+          { rightAscension: 0, declination: 0 },
+          { rightAscension: 5, declination: -3 },
+          { rightAscension: 10, declination: -4 }
+        ]
+      }
+    ])
+  }
+</script>
+
+<style>
+  @import './style.css';
+  @import "./skymaps/skymaps.css";
+</style>

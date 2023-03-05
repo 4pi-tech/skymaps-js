@@ -1,0 +1,23 @@
+#skymaps,
+#skymaps2 {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  display: inline-block;
+  position: relative;
+  overflow: visible;
+}
+
+#skymaps canvas,
+#skymaps2 canvas {
+  display: inline-block;
+  position: relative;
+  z-index: 0;
+  cursor: hand;
+}
+
+#skymaps canvas:active,
+#skymaps2 canvas:active {
+  cursor: grabbing;
+}

@@ -1,0 +1,46 @@
+/// <reference types="vitest" />
+import path from 'path'
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import dts from 'vite-plugin-dts'
+
+export default defineConfig({
+  plugins: [
+    vue(),
+    dts({
+      include: ['src/skymaps/**/*.ts'],
+      insertTypesEntry: true,
+      beforeWriteFile: (filePath, content) => ({
+        filePath: filePath.replace('/src/skymaps', ''),
+        content
+      })
+    })
+  ],
+  resolve: {
+    alias: [
+      { find: '@', replacement: path.resolve(__dirname, '/src') }
+    ]
+  },
+  build: {
+    lib: {
+      name: 'skymaps-js',
+      entry: path.resolve(__dirname, 'src/skymaps/index.ts'),
+      formats: ['es', 'umd'],
+      fileName: (format) => `skymaps-js.${format}.js`
+    },
+    rollupOptions: {
+      // make sure to externalize deps that shouldn't be bundled
+      // into your library
+      external: ['vue', 'axios', 'aa-js'],
+      output: {
+        // Provide global variables to use in the UMD build
+        // for externalized deps
+        globals: {
+          vue: 'Vue',
+          axios: 'axios',
+          'aa-js': 'aa-js'
+        }
+      }
+    }
+  }
+})
