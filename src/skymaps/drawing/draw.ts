@@ -60,7 +60,7 @@ export function refreshDrawParams (sm: Skymap) {
 }
 
 export function clearCanvas (sm: Skymap) {
-  sm.ctx!.clearRect(0, 0, sm.setup.canvas.w, sm.setup.canvas.h)
+  sm.ctx?.clearRect(0, 0, sm.setup.canvas.w, sm.setup.canvas.h)
 }
 
 export function drawOutline (sm: Skymap, stroke?: boolean) {
