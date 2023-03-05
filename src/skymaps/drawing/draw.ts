@@ -419,15 +419,13 @@ const drawCapsuleText = function (ctx: CanvasRenderingContext2D, x: number, y: n
 }
 
 export function drawCustomData (sm: Skymap) {
-  const keyPoints = '__custom__points__'
   sm.container.selectAll(sm.parentElement + ' .custompoints').remove()
-  const formattedPointData = sm.dataLoader.getData(keyPoints, sm.customData.points)
-  prepareCustomDrawing(sm, '.custompoints', 'custompoints', formattedPointData)
+  const formattedPointData = sm.dataLoader.getData('__custom__points__', sm.customData.points)
+  prepareCustomDrawing(sm, '.cpoints', 'custompoints', formattedPointData)
 
-  const keyLines = '__custom__lines__'
   sm.container.selectAll(sm.parentElement + ' .customlines').remove()
-  const formattedLinesData = sm.dataLoader.getData(keyLines, sm.customData.lines)
-  prepareCustomDrawing(sm, '.customlines', 'customlines', formattedLinesData)
+  const formattedLinesData = sm.dataLoader.getData('__custom__lines__', sm.customData.lines)
+  prepareCustomDrawing(sm, '.clines', 'customlines', formattedLinesData)
 
   const defaultStyle = {
     fillStyle: 'yellow',
