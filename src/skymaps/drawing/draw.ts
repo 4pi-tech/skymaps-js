@@ -117,7 +117,9 @@ export async function drawMilkyWay (sm: Skymap) {
 }
 
 export function drawPlaneLines (sm: Skymap) {
-  preparePlaneLinesDrawing(sm)
+  if (!sm.started) {
+    preparePlaneLinesDrawing(sm)
+  }
 
   sm.ctx?.save()
   for (let key in sm.config.lines) {
