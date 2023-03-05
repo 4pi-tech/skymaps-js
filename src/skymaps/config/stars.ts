@@ -2,7 +2,7 @@ import { StarsConfig } from '../types'
 
 export const starsConfig: StarsConfig = {
   show: true,    // Show stars
-  limit: 6,      // Show only stars brighter than limit magnitude
+  limit: 5,      // Show only stars brighter than limit magnitude
   colors: true,  // Show stars in spectral colors, if not use fill-style
   style: { fill: '#ffffff', opacity: 1 }, // Default style for stars
   designation: true, // Show star names (Bayer, Flamsteed, Variable star, Gliese or designation,
@@ -26,5 +26,5 @@ export const starsConfig: StarsConfig = {
   propernameLimit: 1.5,  // Show proper names for stars brighter than propernameLimit
   size: 7,       // Scale size (radius) of star circle in pixels
   exponent: -0.28, // Scale exponent for star size, larger = more linear
-  data: 'stars.8' // Data source for stellar data
+  data: 'stars.6' // Data source for stellar data
 }
