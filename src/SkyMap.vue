@@ -36,8 +36,6 @@
 
   onMounted(() => {
     newSkymap0.start()
-    addPoint()
-    addLine()
   })
 
   function setLocation0 () {
@@ -81,20 +79,20 @@
   }
 
   function addPoint () {
-    newSkymap0.addCustomPointsAndRedraw([
-      { name: 'point', coordinates: { rightAscension: 0, declination: 0 } }
-    ])
+    const coordinates = { rightAscension: Math.random() * 24, declination: (Math.random() - 0.5) * 60 }
+    newSkymap0.addCustomPointsAndRedraw([{ name: 'point', coordinates }])
   }
 
   function addLine () {
+    const coordinates = { rightAscension: Math.random() * 24, declination: (Math.random() - 0.5) * 60 }
     newSkymap0.addCustomLinesAndRedraw([
       {
         name: 'line0',
-        nameCoordinates: { rightAscension: 10, declination: -4 },
+        nameCoordinates: coordinates,
         coordinatesList: [
-          { rightAscension: 0, declination: 0 },
-          { rightAscension: 5, declination: -3 },
-          { rightAscension: 10, declination: -4 }
+          { rightAscension: coordinates.rightAscension + 5, declination: coordinates.declination },
+          { rightAscension: coordinates.rightAscension + 5, declination: coordinates.declination + 5 },
+          { rightAscension: coordinates.rightAscension + -10, declination: coordinates.declination + 20 }
         ]
       }
     ])
