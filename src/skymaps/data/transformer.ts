@@ -123,7 +123,7 @@ export function transformCoordinates (type: string, coordinates: number[] | numb
 export const getEquatorialShiftedDegreesFromEquatorial = function (equ: EquatorialCoordinates): number[] {
   // RA must be inside -180º to 180º!
   const shiftedRA = equ.rightAscension > 12.0 ? equ.rightAscension - 24 : equ.rightAscension
-  return [shiftedRA * constants.DEG2H, equ.declination, 0]
+  return [shiftedRA * constants.H2DEG, equ.declination, 0]
 }
 
 export const getEquatorialShiftedDegreesFromHorizontal = function (dt: Date, hor: HorizontalCoordinates, loc: GeographicLocation): number[] {
