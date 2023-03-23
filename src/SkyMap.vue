@@ -18,7 +18,9 @@
   </div>
   <div>
     <button @click="addPoint">addPoint</button>
+    <button @click="clearPoints">clearPoints</button>
     <button @click="addLine">addLine</button>
+    <button @click="clearLines">clearLines</button>
   </div>
 </template>
 
@@ -81,6 +83,14 @@
   function addPoint () {
     const coordinates = { rightAscension: Math.random() * 24, declination: (Math.random() - 0.5) * 60 }
     newSkymap0.addCustomPointsAndRedraw([{ name: 'point', coordinates }])
+  }
+
+  function clearPoints () {
+    newSkymap0.clearCustomPointsAndRedraw()
+  }
+
+  function clearLines() {
+    newSkymap0.clearCustomLinesAndRedraw()
   }
 
   function addLine () {

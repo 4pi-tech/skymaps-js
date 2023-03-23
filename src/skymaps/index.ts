@@ -64,7 +64,9 @@ const makeSkymap = function (override: object) {
     setLocation: () => null,
     setDate: () => null,
     addCustomPointsAndRedraw: () => null,
+    clearCustomPointsAndRedraw: () => null,
     addCustomLinesAndRedraw: () => null,
+    clearCustomLinesAndRedraw: () => null,
     clearAllCustomData: () => null
   }
 
@@ -220,6 +222,11 @@ const makeSkymap = function (override: object) {
     await skymap.redraw()
   }
 
+  skymap.clearCustomPointsAndRedraw = async function () {
+    skymap.customData.points.features = []
+    await skymap.redraw()
+  }
+
   skymap.addCustomLinesAndRedraw = async function (lines: CustomLine[]) {
     skymap.customData.lines.features.push(...lines.map(l => {
       return {
@@ -244,6 +251,11 @@ const makeSkymap = function (override: object) {
         }
       }
     }))
+    await skymap.redraw()
+  }
+
+  skymap.clearCustomLinesAndRedraw = async function () {
+    skymap.customData.lines.features = []
     await skymap.redraw()
   }
 
