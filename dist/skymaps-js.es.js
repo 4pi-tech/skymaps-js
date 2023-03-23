@@ -8,7 +8,7 @@ var p = {
 function ds(t) {
   return t && (t.ownerDocument || t.document || t).documentElement;
 }
-function dn(t) {
+function Mn(t) {
   return t && (t.ownerDocument && t.ownerDocument.defaultView || t.document && t || t.defaultView);
 }
 if (dt)
@@ -107,30 +107,30 @@ p.extent = function(t, n) {
   }
   return [i, u];
 };
-function kn(t) {
+function Pn(t) {
   return t === null ? NaN : +t;
 }
-function Xt(t) {
+function $t(t) {
   return !isNaN(t);
 }
 p.sum = function(t, n) {
   var e = 0, r = t.length, i, a = -1;
   if (arguments.length === 1)
     for (; ++a < r; )
-      Xt(i = +t[a]) && (e += i);
+      $t(i = +t[a]) && (e += i);
   else
     for (; ++a < r; )
-      Xt(i = +n.call(t, t[a], a)) && (e += i);
+      $t(i = +n.call(t, t[a], a)) && (e += i);
   return e;
 };
 p.mean = function(t, n) {
   var e = 0, r = t.length, i, a = -1, u = r;
   if (arguments.length === 1)
     for (; ++a < r; )
-      Xt(i = kn(t[a])) ? e += i : --u;
+      $t(i = Pn(t[a])) ? e += i : --u;
   else
     for (; ++a < r; )
-      Xt(i = kn(n.call(t, t[a], a))) ? e += i : --u;
+      $t(i = Pn(n.call(t, t[a], a))) ? e += i : --u;
   if (u)
     return e / u;
 };
@@ -142,10 +142,10 @@ p.median = function(t, n) {
   var e = [], r = t.length, i, a = -1;
   if (arguments.length === 1)
     for (; ++a < r; )
-      Xt(i = kn(t[a])) && e.push(i);
+      $t(i = Pn(t[a])) && e.push(i);
   else
     for (; ++a < r; )
-      Xt(i = kn(n.call(t, t[a], a))) && e.push(i);
+      $t(i = Pn(n.call(t, t[a], a))) && e.push(i);
   if (e.length)
     return p.quantile(e.sort(Wn), 0.5);
 };
@@ -153,10 +153,10 @@ p.variance = function(t, n) {
   var e = t.length, r = 0, i, a, u = 0, o = -1, s = 0;
   if (arguments.length === 1)
     for (; ++o < e; )
-      Xt(i = kn(t[o])) && (a = i - r, r += a / ++s, u += a * (i - r));
+      $t(i = Pn(t[o])) && (a = i - r, r += a / ++s, u += a * (i - r));
   else
     for (; ++o < e; )
-      Xt(i = kn(n.call(t, t[o], o))) && (a = i - r, r += a / ++s, u += a * (i - r));
+      $t(i = Pn(n.call(t, t[o], o))) && (a = i - r, r += a / ++s, u += a * (i - r));
   if (s > 1)
     return u / (s - 1);
 };
@@ -275,8 +275,8 @@ function ms(t, n) {
     });
 }
 p.map = function(t, n) {
-  var e = new $t();
-  if (t instanceof $t)
+  var e = new Wt();
+  if (t instanceof Wt)
     t.forEach(function(o, s) {
       e.set(o, s);
     });
@@ -293,11 +293,11 @@ p.map = function(t, n) {
       e.set(u, t[u]);
   return e;
 };
-function $t() {
+function Wt() {
   this._ = /* @__PURE__ */ Object.create(null);
 }
 var zc = "__proto__", ca = "\0";
-ms($t, {
+ms(Wt, {
   has: ys,
   get: function(t) {
     return this._[le(t)];
@@ -363,7 +363,7 @@ p.nest = function() {
   function a(o, s, l) {
     if (l >= n.length)
       return i ? i.call(t, s) : r ? s.sort(r) : s;
-    for (var c = -1, f = s.length, h = n[l++], g, M, d, v = new $t(), m; ++c < f; )
+    for (var c = -1, f = s.length, h = n[l++], g, M, d, v = new Wt(), m; ++c < f; )
       (m = v.get(g = h(M = s[c]))) ? m.push(M) : v.set(g, [M]);
     return o ? (M = o(), d = function(b, y) {
       M.set(b, a(o, y, l));
@@ -469,7 +469,7 @@ bi.prototype.on = function(t, n) {
   }
 };
 function Ss(t) {
-  var n = [], e = new $t();
+  var n = [], e = new Wt();
   function r() {
     for (var i = n, a = -1, u = i.length, o; ++a < u; )
       (o = i[a].on) && o.apply(this, arguments);
@@ -483,7 +483,7 @@ function Ss(t) {
   }, r;
 }
 p.event = null;
-function rn() {
+function an() {
   p.event.preventDefault();
 }
 function xi() {
@@ -514,7 +514,7 @@ var qc = /[\\\^\$\*\+\?\|\[\]\(\)\.\{\}]/g, xr = {}.__proto__ ? function(t, n) {
   for (var e in n)
     t[e] = n[e];
 };
-function sn(t) {
+function ln(t) {
   return xr(t, W), t;
 }
 var ki = function(t, n) {
@@ -542,7 +542,7 @@ W.select = function(t) {
     for (var s = -1, l = i.length; ++s < l; )
       (a = i[s]) ? (e.push(r = t.call(a, a.__data__, s, u)), r && "__data__" in a && (r.__data__ = a.__data__)) : e.push(null);
   }
-  return sn(n);
+  return ln(n);
 };
 function Ei(t) {
   return typeof t == "function" ? t : function() {
@@ -555,7 +555,7 @@ W.selectAll = function(t) {
   for (var i = -1, a = this.length; ++i < a; )
     for (var u = this[i], o = -1, s = u.length; ++o < s; )
       (r = u[o]) && (n.push(e = Bt(t.call(r, r.__data__, o, i))), e.parentNode = r);
-  return sn(n);
+  return ln(n);
 };
 function ks(t) {
   return typeof t == "function" ? t : function() {
@@ -677,7 +677,7 @@ W.style = function(t, n, e) {
     }
     if (r < 2) {
       var i = this.node();
-      return dn(i).getComputedStyle(i, null).getPropertyValue(t);
+      return Mn(i).getComputedStyle(i, null).getPropertyValue(t);
     }
     e = "";
   }
@@ -776,7 +776,7 @@ W.data = function(t, n) {
   function u(c, f) {
     var h, g = c.length, M = f.length, d = Math.min(g, M), v = new Array(M), m = new Array(M), b = new Array(g), y, x;
     if (n) {
-      var P = new $t(), _ = new Array(g), w;
+      var P = new Wt(), _ = new Array(g), w;
       for (h = -1; ++h < g; )
         (y = c[h]) && (P.has(w = n.call(y, y.__data__, h)) ? b[h] = y : P.set(w, y), _[h] = w);
       for (h = -1; ++h < M; )
@@ -793,7 +793,7 @@ W.data = function(t, n) {
     }
     m.update = v, m.parentNode = v.parentNode = b.parentNode = c.parentNode, o.push(m), s.push(v), l.push(b);
   }
-  var o = qs([]), s = sn([]), l = sn([]);
+  var o = qs([]), s = ln([]), l = ln([]);
   if (typeof t == "function")
     for (; ++e < r; )
       u(i = this[e], t.call(i, i.parentNode.__data__, e));
@@ -822,7 +822,7 @@ W.filter = function(t) {
     for (var o = 0, s = r.length; o < s; o++)
       (i = r[o]) && t.call(i, i.__data__, o, a) && e.push(i);
   }
-  return sn(n);
+  return ln(n);
 };
 function As(t) {
   return function() {
@@ -836,22 +836,22 @@ W.order = function() {
   return this;
 };
 W.sort = function(t) {
-  t = Rc.apply(this, arguments);
+  t = Lc.apply(this, arguments);
   for (var n = -1, e = this.length; ++n < e; )
     this[n].sort(t);
   return this.order();
 };
-function Rc(t) {
+function Lc(t) {
   return arguments.length || (t = Wn), function(n, e) {
     return n && e ? t(n.__data__, e.__data__) : !n - !e;
   };
 }
 W.each = function(t) {
-  return Wt(this, function(n, e, r) {
+  return Kt(this, function(n, e, r) {
     t.call(n, n.__data__, e, r);
   });
 };
-function Wt(t, n) {
+function Kt(t, n) {
   for (var e = 0, r = t.length; e < r; e++)
     for (var i = t[e], a = 0, u = i.length, o; a < u; a++)
       (o = i[a]) && n(o, a, e);
@@ -875,33 +875,33 @@ W.node = function() {
 };
 W.size = function() {
   var t = 0;
-  return Wt(this, function() {
+  return Kt(this, function() {
     ++t;
   }), t;
 };
 function qs(t) {
-  return xr(t, Jt), t;
+  return xr(t, tn), t;
 }
-var Jt = [];
+var tn = [];
 p.selection.enter = qs;
-p.selection.enter.prototype = Jt;
-Jt.append = W.append;
-Jt.empty = W.empty;
-Jt.node = W.node;
-Jt.call = W.call;
-Jt.size = W.size;
-Jt.select = function(t) {
+p.selection.enter.prototype = tn;
+tn.append = W.append;
+tn.empty = W.empty;
+tn.node = W.node;
+tn.call = W.call;
+tn.size = W.size;
+tn.select = function(t) {
   for (var n = [], e, r, i, a, u, o = -1, s = this.length; ++o < s; ) {
     i = (a = this[o]).update, n.push(e = []), e.parentNode = a.parentNode;
     for (var l = -1, c = a.length; ++l < c; )
       (u = a[l]) ? (e.push(i[l] = r = t.call(a.parentNode, u.__data__, l, o)), r.__data__ = u.__data__) : e.push(null);
   }
-  return sn(n);
+  return ln(n);
 };
-Jt.insert = function(t, n) {
-  return arguments.length < 2 && (n = Lc(this)), W.insert.call(this, t, n);
+tn.insert = function(t, n) {
+  return arguments.length < 2 && (n = Rc(this)), W.insert.call(this, t, n);
 };
-function Lc(t) {
+function Rc(t) {
   var n, e;
   return function(r, i, a) {
     var u = t[a].update, o = u.length, s;
@@ -911,11 +911,11 @@ function Lc(t) {
 }
 p.select = function(t) {
   var n;
-  return typeof t == "string" ? (n = [ki(t, dt)], n.parentNode = dt.documentElement) : (n = [t], n.parentNode = ds(t)), sn([n]);
+  return typeof t == "string" ? (n = [ki(t, dt)], n.parentNode = dt.documentElement) : (n = [t], n.parentNode = ds(t)), ln([n]);
 };
 p.selectAll = function(t) {
   var n;
-  return typeof t == "string" ? (n = Bt(Pi(t, dt)), n.parentNode = dt.documentElement) : (n = Bt(t), n.parentNode = null), sn([n]);
+  return typeof t == "string" ? (n = Bt(Pi(t, dt)), n.parentNode = dt.documentElement) : (n = Bt(t), n.parentNode = null), ln([n]);
 };
 W.on = function(t, n, e) {
   var r = arguments.length;
@@ -980,20 +980,20 @@ function Cc(t, n) {
     (!a || a !== i && !(a.compareDocumentPosition(i) & 8)) && e.call(i, r);
   };
 }
-var yn, Dc = 0;
+var _n, Dc = 0;
 function We(t) {
-  var n = ".dragsuppress-" + ++Dc, e = "click" + n, r = p.select(dn(t)).on("touchmove" + n, rn).on("dragstart" + n, rn).on("selectstart" + n, rn);
-  if (yn == null && (yn = "onselectstart" in t ? !1 : wi(t.style, "userSelect")), yn) {
-    var i = ds(t).style, a = i[yn];
-    i[yn] = "none";
+  var n = ".dragsuppress-" + ++Dc, e = "click" + n, r = p.select(Mn(t)).on("touchmove" + n, an).on("dragstart" + n, an).on("selectstart" + n, an);
+  if (_n == null && (_n = "onselectstart" in t ? !1 : wi(t.style, "userSelect")), _n) {
+    var i = ds(t).style, a = i[_n];
+    i[_n] = "none";
   }
   return function(u) {
-    if (r.on(n, null), yn && (i[yn] = a), u) {
+    if (r.on(n, null), _n && (i[_n] = a), u) {
       var o = function() {
         r.on(e, null);
       };
       r.on(e, function() {
-        rn(), o();
+        an(), o();
       }, !0), setTimeout(o, 0);
     }
   };
@@ -1008,7 +1008,7 @@ function zi(t, n) {
   if (e.createSVGPoint) {
     var r = e.createSVGPoint();
     if (Ir < 0) {
-      var i = dn(t);
+      var i = Mn(t);
       if (i.scrollX || i.scrollY) {
         e = p.select("body").append("svg").style({
           position: "absolute",
@@ -1035,7 +1035,7 @@ p.touch = function(t, n, e) {
   }
 };
 p.behavior.drag = function() {
-  var t = Si(i, "drag", "dragstart", "dragend"), n = null, e = a(at, p.mouse, dn, "mousemove", "mouseup"), r = a(Ic, p.touch, ot, "touchmove", "touchend");
+  var t = Si(i, "drag", "dragstart", "dragend"), n = null, e = a(at, p.mouse, Mn, "mousemove", "mouseup"), r = a(Ic, p.touch, ot, "touchmove", "touchend");
   function i() {
     this.on("mousedown.drag", e).on("touchstart.drag", r);
   }
@@ -1082,10 +1082,10 @@ function Ts(t) {
 function ga(t, n, e) {
   return (n[0] - t[0]) * (e[1] - t[1]) - (n[1] - t[1]) * (e[0] - t[0]);
 }
-function Rs(t) {
+function Ls(t) {
   return t > 1 ? 0 : t < -1 ? V : Math.acos(t);
 }
-function ln(t) {
+function cn(t) {
   return t > 1 ? et : t < -1 ? -et : Math.asin(t);
 }
 function Oc(t) {
@@ -1130,12 +1130,12 @@ p.behavior.zoom = function() {
     return -p.event.detail;
   }, "MozMousePixelScroll"));
   function y(N) {
-    N.on(s, D).on(Or + ".zoom", L).on("dblclick.zoom", C).on(h, A);
+    N.on(s, D).on(Or + ".zoom", R).on("dblclick.zoom", C).on(h, A);
   }
   y.event = function(N) {
     N.each(function() {
       var I = M.of(this, arguments), F = t;
-      Sn ? p.select(this).transition().each("start.zoom", function() {
+      kn ? p.select(this).transition().each("start.zoom", function() {
         t = this.__chart__ || {
           x: 0,
           y: 0,
@@ -1152,10 +1152,10 @@ p.behavior.zoom = function() {
           }, q(I);
         };
       }).each("interrupt.zoom", function() {
-        R(I);
+        L(I);
       }).each("end.zoom", function() {
-        R(I);
-      }) : (this.__chart__ = t, T(I), q(I), R(I));
+        L(I);
+      }) : (this.__chart__ = t, T(I), q(I), L(I));
     });
   }, y.translate = function(N) {
     return arguments.length ? (t = {
@@ -1228,19 +1228,19 @@ p.behavior.zoom = function() {
       translate: [t.x, t.y]
     });
   }
-  function R(N) {
+  function L(N) {
     --o || (N({
       type: "zoomend"
     }), e = null);
   }
   function D() {
-    var N = this, I = M.of(N, arguments), F = 0, H = p.select(dn(N)).on(l, K).on(c, ft), B = x(p.mouse(N)), $ = We(N);
+    var N = this, I = M.of(N, arguments), F = 0, H = p.select(Mn(N)).on(l, K).on(c, ft), B = x(p.mouse(N)), $ = We(N);
     Be.call(N), T(I);
     function K() {
       F = 1, w(p.mouse(N), B), q(I);
     }
     function ft() {
-      H.on(l, null).on(c, null), $(F), R(I);
+      H.on(l, null).on(c, null), $(F), L(I);
     }
   }
   function A() {
@@ -1254,32 +1254,32 @@ p.behavior.zoom = function() {
     }
     function _t() {
       var Tt = p.event.target;
-      p.select(Tt).on(K, vn).on(ft, mc), Mt.push(Tt);
+      p.select(Tt).on(K, mn).on(ft, mc), Mt.push(Tt);
       for (var ut = p.event.changedTouches, At = 0, Ot = ut.length; At < Ot; ++At)
         F[ut[At].identifier] = null;
-      var qt = lt(), Ln = Date.now();
+      var qt = lt(), Cn = Date.now();
       if (qt.length === 1) {
-        if (Ln - g < 500) {
-          var mn = qt[0];
-          S(N, mn, F[mn.identifier], Math.floor(Math.log(t.k) / Math.LN2) + 1), rn();
+        if (Cn - g < 500) {
+          var yn = qt[0];
+          S(N, yn, F[yn.identifier], Math.floor(Math.log(t.k) / Math.LN2) + 1), an();
         }
-        g = Ln;
+        g = Cn;
       } else if (qt.length > 1) {
-        var mn = qt[0], tn = qt[1], ve = mn[0] - tn[0], vo = mn[1] - tn[1];
+        var yn = qt[0], nn = qt[1], ve = yn[0] - nn[0], vo = yn[1] - nn[1];
         H = ve * ve + vo * vo;
       }
     }
-    function vn() {
+    function mn() {
       var Tt = p.touches(N), ut, At, Ot, qt;
       Be.call(N);
-      for (var Ln = 0, mn = Tt.length; Ln < mn; ++Ln, qt = null)
-        if (Ot = Tt[Ln], qt = F[Ot.identifier]) {
+      for (var Cn = 0, yn = Tt.length; Cn < yn; ++Cn, qt = null)
+        if (Ot = Tt[Cn], qt = F[Ot.identifier]) {
           if (At)
             break;
           ut = Ot, At = qt;
         }
       if (qt) {
-        var tn = (tn = Ot[0] - ut[0]) * tn + (tn = Ot[1] - ut[1]) * tn, ve = H && Math.sqrt(tn / H);
+        var nn = (nn = Ot[0] - ut[0]) * nn + (nn = Ot[1] - ut[1]) * nn, ve = H && Math.sqrt(nn / H);
         ut = [(ut[0] + Ot[0]) / 2, (ut[1] + Ot[1]) / 2], At = [(At[0] + qt[0]) / 2, (At[1] + qt[1]) / 2], _(ve * B);
       }
       g = null, w(ut, At), q(I);
@@ -1291,31 +1291,31 @@ p.behavior.zoom = function() {
         for (var Ot in F)
           return void lt();
       }
-      p.selectAll(Mt).on($, null), ht.on(s, D).on(h, A), yt(), R(I);
+      p.selectAll(Mt).on($, null), ht.on(s, D).on(h, A), yt(), L(I);
     }
   }
-  function L() {
+  function R() {
     var N = M.of(this, arguments);
     f ? clearTimeout(f) : (Be.call(this), n = x(e = r || p.mouse(this)), T(N)), f = setTimeout(function() {
-      f = null, R(N);
-    }, 50), rn(), _(Math.pow(2, ye() * 2e-3) * t.k), w(e, n), q(N);
+      f = null, L(N);
+    }, 50), an(), _(Math.pow(2, ye() * 2e-3) * t.k), w(e, n), q(N);
   }
   function C() {
   }
   return p.rebind(y, M, "on");
 };
 var Ao = [0, 1 / 0], ye, Or;
-p.color = Nn;
-function Nn() {
+p.color = Tn;
+function Tn() {
 }
-Nn.prototype.toString = function() {
+Tn.prototype.toString = function() {
   return this.rgb() + "";
 };
 p.hsl = Ut;
 function Ut(t, n, e) {
   return this instanceof Ut ? (this.h = +t, this.s = +n, void (this.l = +e)) : arguments.length < 2 ? t instanceof Ut ? new Ut(t.h, t.s, t.l) : Os("" + t, Fs, Ut) : new Ut(t, n, e);
 }
-var Ai = Ut.prototype = new Nn();
+var Ai = Ut.prototype = new Tn();
 Ai.brighter = function(t) {
   return t = Math.pow(0.7, arguments.length ? t : 1), new Ut(this.h, this.s, this.l / t);
 };
@@ -1336,16 +1336,16 @@ function qi(t, n, e) {
   }
   return new wt(u(t + 120), u(t), u(t - 120));
 }
-p.hcl = Lt;
-function Lt(t, n, e) {
-  return this instanceof Lt ? (this.h = +t, this.c = +n, void (this.l = +e)) : arguments.length < 2 ? t instanceof Lt ? new Lt(t.h, t.c, t.l) : t instanceof Ct ? qo(t.l, t.a, t.b) : qo((t = Us((t = p.rgb(t)).r, t.g, t.b)).l, t.a, t.b) : new Lt(t, n, e);
+p.hcl = Rt;
+function Rt(t, n, e) {
+  return this instanceof Rt ? (this.h = +t, this.c = +n, void (this.l = +e)) : arguments.length < 2 ? t instanceof Rt ? new Rt(t.h, t.c, t.l) : t instanceof Ct ? qo(t.l, t.a, t.b) : qo((t = Us((t = p.rgb(t)).r, t.g, t.b)).l, t.a, t.b) : new Rt(t, n, e);
 }
-var Ni = Lt.prototype = new Nn();
+var Ni = Rt.prototype = new Tn();
 Ni.brighter = function(t) {
-  return new Lt(this.h, this.c, Math.min(100, this.l + Sr * (arguments.length ? t : 1)));
+  return new Rt(this.h, this.c, Math.min(100, this.l + Sr * (arguments.length ? t : 1)));
 };
 Ni.darker = function(t) {
-  return new Lt(this.h, this.c, Math.max(0, this.l - Sr * (arguments.length ? t : 1)));
+  return new Rt(this.h, this.c, Math.max(0, this.l - Sr * (arguments.length ? t : 1)));
 };
 Ni.rgb = function() {
   return Ti(this.h, this.c, this.l).rgb();
@@ -1355,24 +1355,24 @@ function Ti(t, n, e) {
 }
 p.lab = Ct;
 function Ct(t, n, e) {
-  return this instanceof Ct ? (this.l = +t, this.a = +n, void (this.b = +e)) : arguments.length < 2 ? t instanceof Ct ? new Ct(t.l, t.a, t.b) : t instanceof Lt ? Ti(t.h, t.c, t.l) : Us((t = wt(t)).r, t.g, t.b) : new Ct(t, n, e);
+  return this instanceof Ct ? (this.l = +t, this.a = +n, void (this.b = +e)) : arguments.length < 2 ? t instanceof Ct ? new Ct(t.l, t.a, t.b) : t instanceof Rt ? Ti(t.h, t.c, t.l) : Us((t = wt(t)).r, t.g, t.b) : new Ct(t, n, e);
 }
-var Sr = 18, Ls = 0.95047, Cs = 1, Ds = 1.08883, Ri = Ct.prototype = new Nn();
-Ri.brighter = function(t) {
+var Sr = 18, Rs = 0.95047, Cs = 1, Ds = 1.08883, Li = Ct.prototype = new Tn();
+Li.brighter = function(t) {
   return new Ct(Math.min(100, this.l + Sr * (arguments.length ? t : 1)), this.a, this.b);
 };
-Ri.darker = function(t) {
+Li.darker = function(t) {
   return new Ct(Math.max(0, this.l - Sr * (arguments.length ? t : 1)), this.a, this.b);
 };
-Ri.rgb = function() {
+Li.rgb = function() {
   return Is(this.l, this.a, this.b);
 };
 function Is(t, n, e) {
   var r = (t + 16) / 116, i = r + n / 500, a = r - e / 200;
-  return i = Fr(i) * Ls, r = Fr(r) * Cs, a = Fr(a) * Ds, new wt(Gr(3.2404542 * i - 1.5371385 * r - 0.4985314 * a), Gr(-0.969266 * i + 1.8760108 * r + 0.041556 * a), Gr(0.0556434 * i - 0.2040259 * r + 1.0572252 * a));
+  return i = Fr(i) * Rs, r = Fr(r) * Cs, a = Fr(a) * Ds, new wt(Gr(3.2404542 * i - 1.5371385 * r - 0.4985314 * a), Gr(-0.969266 * i + 1.8760108 * r + 0.041556 * a), Gr(0.0556434 * i - 0.2040259 * r + 1.0572252 * a));
 }
 function qo(t, n, e) {
-  return t > 0 ? new Lt(Math.atan2(e, n) * nt, Math.sqrt(n * n + e * e), t) : new Lt(NaN, NaN, t);
+  return t > 0 ? new Rt(Math.atan2(e, n) * nt, Math.sqrt(n * n + e * e), t) : new Rt(NaN, NaN, t);
 }
 function Fr(t) {
   return t > 0.206893034 ? t * t * t : (t - 4 / 29) / 7.787037;
@@ -1393,7 +1393,7 @@ function js(t) {
 function kr(t) {
   return js(t) + "";
 }
-var Pr = wt.prototype = new Nn();
+var Pr = wt.prototype = new Tn();
 Pr.brighter = function(t) {
   t = Math.pow(0.7, arguments.length ? t : 1);
   var n = this.r, e = this.g, r = this.b, i = 30;
@@ -1406,9 +1406,9 @@ Pr.hsl = function() {
   return Fs(this.r, this.g, this.b);
 };
 Pr.toString = function() {
-  return "#" + In(this.r) + In(this.g) + In(this.b);
+  return "#" + jn(this.r) + jn(this.g) + jn(this.b);
 };
-function In(t) {
+function jn(t) {
   return t < 16 ? "0" + Math.max(0, t).toString(16) : Math.min(255, t).toString(16);
 }
 function Os(t, n, e) {
@@ -1428,7 +1428,7 @@ function Fs(t, n, e) {
 }
 function Us(t, n, e) {
   t = Hr(t), n = Hr(n), e = Hr(e);
-  var r = Ur((0.4124564 * t + 0.3575761 * n + 0.1804375 * e) / Ls), i = Ur((0.2126729 * t + 0.7151522 * n + 0.072175 * e) / Cs), a = Ur((0.0193339 * t + 0.119192 * n + 0.9503041 * e) / Ds);
+  var r = Ur((0.4124564 * t + 0.3575761 * n + 0.1804375 * e) / Rs), i = Ur((0.2126729 * t + 0.7151522 * n + 0.072175 * e) / Cs), a = Ur((0.0193339 * t + 0.119192 * n + 0.9503041 * e) / Ds);
   return Ct(116 * i - 16, 500 * (r - i), 200 * (i - a));
 }
 function Hr(t) {
@@ -1597,8 +1597,8 @@ function J(t) {
   };
 }
 p.functor = J;
-p.xhr = Li(ot);
-function Li(t) {
+p.xhr = Ri(ot);
+function Ri(t) {
   return function(n, e, r) {
     return arguments.length === 2 && typeof e == "function" && (r = e, e = null), Er(n, e, t, r);
   };
@@ -1855,15 +1855,15 @@ function Yc(t) {
       } else
         w *= m;
       w = v(w, d);
-      var q = w.lastIndexOf("."), R, D;
+      var q = w.lastIndexOf("."), L, D;
       if (q < 0) {
         var A = P ? w.lastIndexOf("e") : -1;
-        A < 0 ? (R = w, D = "") : (R = w.substring(0, A), D = w.substring(A));
+        A < 0 ? (L = w, D = "") : (L = w.substring(0, A), D = w.substring(A));
       } else
-        R = w.substring(0, q), D = n + w.substring(q + 1);
-      !h && M && (R = a(R, 1 / 0));
-      var L = b.length + R.length + D.length + (_ ? 0 : z.length), C = L < g ? new Array(L = g - L + 1).join(s) : "";
-      return _ && (R = a(C + R, C.length ? g - D.length : 1 / 0)), z += b, w = R + D, (l === "<" ? z + w + C : l === ">" ? C + z + w : l === "^" ? C.substring(0, L >>= 1) + z + w + C.substring(L) : z + (_ ? w : C + w)) + S;
+        L = w.substring(0, q), D = n + w.substring(q + 1);
+      !h && M && (L = a(L, 1 / 0));
+      var R = b.length + L.length + D.length + (_ ? 0 : z.length), C = R < g ? new Array(R = g - R + 1).join(s) : "";
+      return _ && (L = a(C + L, C.length ? g - D.length : 1 / 0)), z += b, w = L + D, (l === "<" ? z + w + C : l === ">" ? C + z + w : l === "^" ? C.substring(0, R >>= 1) + z + w + C.substring(R) : z + (_ ? w : C + w)) + S;
     };
   };
 }
@@ -1900,10 +1900,10 @@ function Vc(t) {
   return t + "";
 }
 var U = p.time = {}, ct = Date;
-function Qt() {
+function Vt() {
   this._ = new Date(arguments.length > 1 ? Date.UTC.apply(this, arguments) : arguments[0]);
 }
-Qt.prototype = {
+Vt.prototype = {
   getDate: function() {
     return this._.getUTCDate();
   },
@@ -1966,7 +1966,7 @@ Qt.prototype = {
   }
 };
 var Yt = Date.prototype;
-function Tn(t, n, e) {
+function Ln(t, n, e) {
   function r(l) {
     var c = t(l), f = a(c, 1);
     return l - c < f - l ? c : f;
@@ -1989,8 +1989,8 @@ function Tn(t, n, e) {
   }
   function o(l, c, f) {
     try {
-      ct = Qt;
-      var h = new Qt();
+      ct = Vt;
+      var h = new Vt();
       return h._ = l, u(h, c, f);
     } finally {
       ct = Date;
@@ -2003,15 +2003,15 @@ function Tn(t, n, e) {
 function _e(t) {
   return function(n, e) {
     try {
-      ct = Qt;
-      var r = new Qt();
+      ct = Vt;
+      var r = new Vt();
       return r._ = n, t(r, e)._;
     } finally {
       ct = Date;
     }
   };
 }
-U.year = Tn(function(t) {
+U.year = Ln(function(t) {
   return t = U.day(t), t.setMonth(0, 1), t;
 }, function(t, n) {
   t.setFullYear(t.getFullYear() + n);
@@ -2020,7 +2020,7 @@ U.year = Tn(function(t) {
 });
 U.years = U.year.range;
 U.years.utc = U.year.utc.range;
-U.day = Tn(function(t) {
+U.day = Ln(function(t) {
   var n = new ct(2e3, 0);
   return n.setFullYear(t.getFullYear(), t.getMonth(), t.getDate()), n;
 }, function(t, n) {
@@ -2036,7 +2036,7 @@ U.dayOfYear = function(t) {
 };
 ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"].forEach(function(t, n) {
   n = 7 - n;
-  var e = U[t] = Tn(function(r) {
+  var e = U[t] = Ln(function(r) {
     return (r = U.day(r)).setDate(r.getDate() - (r.getDay() + n) % 7), r;
   }, function(r, i) {
     r.setDate(r.getDate() + Math.floor(i) * 7);
@@ -2056,9 +2056,9 @@ U.weekOfYear = U.sundayOfYear;
 function Zc(t) {
   var n = t.dateTime, e = t.date, r = t.time, i = t.periods, a = t.days, u = t.shortDays, o = t.months, s = t.shortMonths;
   function l(A) {
-    var L = A.length;
+    var R = A.length;
     function C(N) {
-      for (var I = [], F = -1, H = 0, B, $, K; ++F < L; )
+      for (var I = [], F = -1, H = 0, B, $, K; ++F < R; )
         A.charCodeAt(F) === 37 && (I.push(A.slice(H, F)), ($ = No[B = A.charAt(++F)]) != null && (B = A.charAt(++F)), (K = x[B]) && (B = K(N, $ ?? (B === "e" ? " " : "0"))), I.push(B), H = F + 1);
       return I.push(A.slice(H, F)), I.join("");
     }
@@ -2076,18 +2076,18 @@ function Zc(t) {
       if (F != N.length)
         return null;
       "p" in I && (I.H = I.H % 12 + I.p * 12);
-      var H = I.Z != null && ct !== Qt, B = new (H ? Qt : ct)();
+      var H = I.Z != null && ct !== Vt, B = new (H ? Vt : ct)();
       return "j" in I ? B.setFullYear(I.y, 0, I.j) : "W" in I || "U" in I ? ("w" in I || (I.w = "W" in I ? 1 : 0), B.setFullYear(I.y, 0, 1), B.setFullYear(I.y, 0, "W" in I ? (I.w + 6) % 7 + I.W * 7 - (B.getDay() + 5) % 7 : I.w + I.U * 7 - (B.getDay() + 6) % 7)) : B.setFullYear(I.y, I.m, I.d), B.setHours(I.H + (I.Z / 100 | 0), I.M + I.Z % 100, I.S, I.L), H ? B._ : B;
     }, C.toString = function() {
       return A;
     }, C;
   }
-  function c(A, L, C, N) {
-    for (var I, F, H, B = 0, $ = L.length, K = C.length; B < $; ) {
+  function c(A, R, C, N) {
+    for (var I, F, H, B = 0, $ = R.length, K = C.length; B < $; ) {
       if (N >= K)
         return -1;
-      if (I = L.charCodeAt(B++), I === 37) {
-        if (H = L.charAt(B++), F = P[H in No ? L.charAt(B++) : H], !F || (N = F(A, C, N)) < 0)
+      if (I = R.charCodeAt(B++), I === 37) {
+        if (H = R.charAt(B++), F = P[H in No ? R.charAt(B++) : H], !F || (N = F(A, C, N)) < 0)
           return -1;
       } else if (I != C.charCodeAt(N++))
         return -1;
@@ -2095,29 +2095,29 @@ function Zc(t) {
     return N;
   }
   l.utc = function(A) {
-    var L = l(A);
+    var R = l(A);
     function C(N) {
       try {
-        ct = Qt;
+        ct = Vt;
         var I = new ct();
-        return I._ = N, L(I);
+        return I._ = N, R(I);
       } finally {
         ct = Date;
       }
     }
     return C.parse = function(N) {
       try {
-        ct = Qt;
-        var I = L.parse(N);
+        ct = Vt;
+        var I = R.parse(N);
         return I && I._;
       } finally {
         ct = Date;
       }
-    }, C.toString = L.toString, C;
+    }, C.toString = R.toString, C;
   }, l.multi = l.utc.multi = cf;
   var f = p.map(), h = we(a), g = be(a), M = we(u), d = be(u), v = we(o), m = be(o), b = we(s), y = be(s);
-  i.forEach(function(A, L) {
-    f.set(A.toLowerCase(), L);
+  i.forEach(function(A, R) {
+    f.set(A.toLowerCase(), R);
   });
   var x = {
     a: function(A) {
@@ -2133,52 +2133,52 @@ function Zc(t) {
       return o[A.getMonth()];
     },
     c: l(n),
-    d: function(A, L) {
-      return vt(A.getDate(), L, 2);
+    d: function(A, R) {
+      return vt(A.getDate(), R, 2);
     },
-    e: function(A, L) {
-      return vt(A.getDate(), L, 2);
+    e: function(A, R) {
+      return vt(A.getDate(), R, 2);
     },
-    H: function(A, L) {
-      return vt(A.getHours(), L, 2);
+    H: function(A, R) {
+      return vt(A.getHours(), R, 2);
     },
-    I: function(A, L) {
-      return vt(A.getHours() % 12 || 12, L, 2);
+    I: function(A, R) {
+      return vt(A.getHours() % 12 || 12, R, 2);
     },
-    j: function(A, L) {
-      return vt(1 + U.dayOfYear(A), L, 3);
+    j: function(A, R) {
+      return vt(1 + U.dayOfYear(A), R, 3);
     },
-    L: function(A, L) {
-      return vt(A.getMilliseconds(), L, 3);
+    L: function(A, R) {
+      return vt(A.getMilliseconds(), R, 3);
     },
-    m: function(A, L) {
-      return vt(A.getMonth() + 1, L, 2);
+    m: function(A, R) {
+      return vt(A.getMonth() + 1, R, 2);
     },
-    M: function(A, L) {
-      return vt(A.getMinutes(), L, 2);
+    M: function(A, R) {
+      return vt(A.getMinutes(), R, 2);
     },
     p: function(A) {
       return i[+(A.getHours() >= 12)];
     },
-    S: function(A, L) {
-      return vt(A.getSeconds(), L, 2);
+    S: function(A, R) {
+      return vt(A.getSeconds(), R, 2);
     },
-    U: function(A, L) {
-      return vt(U.sundayOfYear(A), L, 2);
+    U: function(A, R) {
+      return vt(U.sundayOfYear(A), R, 2);
     },
     w: function(A) {
       return A.getDay();
     },
-    W: function(A, L) {
-      return vt(U.mondayOfYear(A), L, 2);
+    W: function(A, R) {
+      return vt(U.mondayOfYear(A), R, 2);
     },
     x: l(e),
     X: l(r),
-    y: function(A, L) {
-      return vt(A.getFullYear() % 100, L, 2);
+    y: function(A, R) {
+      return vt(A.getFullYear() % 100, R, 2);
     },
-    Y: function(A, L) {
-      return vt(A.getFullYear() % 1e4, L, 4);
+    Y: function(A, R) {
+      return vt(A.getFullYear() % 1e4, R, 4);
     },
     Z: sf,
     "%": function() {
@@ -2190,10 +2190,10 @@ function Zc(t) {
     b: S,
     B: z,
     c: T,
-    d: Ro,
-    e: Ro,
-    H: Lo,
-    I: Lo,
+    d: Lo,
+    e: Lo,
+    H: Ro,
+    I: Ro,
     j: rf,
     L: uf,
     m: ef,
@@ -2204,43 +2204,43 @@ function Zc(t) {
     w: Xc,
     W: Wc,
     x: q,
-    X: R,
+    X: L,
     y: Jc,
     Y: Kc,
     Z: tf,
     "%": lf
   };
-  function _(A, L, C) {
+  function _(A, R, C) {
     M.lastIndex = 0;
-    var N = M.exec(L.slice(C));
+    var N = M.exec(R.slice(C));
     return N ? (A.w = d.get(N[0].toLowerCase()), C + N[0].length) : -1;
   }
-  function w(A, L, C) {
+  function w(A, R, C) {
     h.lastIndex = 0;
-    var N = h.exec(L.slice(C));
+    var N = h.exec(R.slice(C));
     return N ? (A.w = g.get(N[0].toLowerCase()), C + N[0].length) : -1;
   }
-  function S(A, L, C) {
+  function S(A, R, C) {
     b.lastIndex = 0;
-    var N = b.exec(L.slice(C));
+    var N = b.exec(R.slice(C));
     return N ? (A.m = y.get(N[0].toLowerCase()), C + N[0].length) : -1;
   }
-  function z(A, L, C) {
+  function z(A, R, C) {
     v.lastIndex = 0;
-    var N = v.exec(L.slice(C));
+    var N = v.exec(R.slice(C));
     return N ? (A.m = m.get(N[0].toLowerCase()), C + N[0].length) : -1;
   }
-  function T(A, L, C) {
-    return c(A, x.c.toString(), L, C);
+  function T(A, R, C) {
+    return c(A, x.c.toString(), R, C);
   }
-  function q(A, L, C) {
-    return c(A, x.x.toString(), L, C);
+  function q(A, R, C) {
+    return c(A, x.x.toString(), R, C);
   }
-  function R(A, L, C) {
-    return c(A, x.X.toString(), L, C);
+  function L(A, R, C) {
+    return c(A, x.X.toString(), R, C);
   }
-  function D(A, L, C) {
-    var N = f.get(L.slice(C, C += 2).toLowerCase());
+  function D(A, R, C) {
+    var N = f.get(R.slice(C, C += 2).toLowerCase());
     return N == null ? -1 : (A.p = N, C);
   }
   return l;
@@ -2258,7 +2258,7 @@ function we(t) {
   return new RegExp("^(?:" + t.map(p.requote).join("|") + ")", "i");
 }
 function be(t) {
-  for (var n = new $t(), e = -1, r = t.length; ++e < r; )
+  for (var n = new Wt(), e = -1, r = t.length; ++e < r; )
     n.set(t[e].toLowerCase(), e);
   return n;
 }
@@ -2298,7 +2298,7 @@ function ef(t, n, e) {
   var r = rt.exec(n.slice(e, e + 2));
   return r ? (t.m = r[0] - 1, e + r[0].length) : -1;
 }
-function Ro(t, n, e) {
+function Lo(t, n, e) {
   rt.lastIndex = 0;
   var r = rt.exec(n.slice(e, e + 2));
   return r ? (t.d = +r[0], e + r[0].length) : -1;
@@ -2308,7 +2308,7 @@ function rf(t, n, e) {
   var r = rt.exec(n.slice(e, e + 3));
   return r ? (t.j = +r[0], e + r[0].length) : -1;
 }
-function Lo(t, n, e) {
+function Ro(t, n, e) {
   rt.lastIndex = 0;
   var r = rt.exec(n.slice(e, e + 2));
   return r ? (t.H = +r[0], e + r[0].length) : -1;
@@ -2447,7 +2447,7 @@ function jo(t, n) {
 p.geo.area = function(t) {
   return ir = 0, p.geo.stream(t, Pt), ir;
 };
-var ir, xn = new Ci(), Pt = {
+var ir, Sn = new Ci(), Pt = {
   sphere: function() {
     ir += 4 * V;
   },
@@ -2455,10 +2455,10 @@ var ir, xn = new Ci(), Pt = {
   lineStart: at,
   lineEnd: at,
   polygonStart: function() {
-    xn.reset(), Pt.lineStart = ff;
+    Sn.reset(), Pt.lineStart = ff;
   },
   polygonEnd: function() {
-    var t = 2 * xn;
+    var t = 2 * Sn;
     ir += t < 0 ? 4 * V + t : t, Pt.lineStart = Pt.lineEnd = Pt.point = at;
   }
 };
@@ -2470,20 +2470,20 @@ function ff() {
   function a(u, o) {
     u *= Y, o = o * Y / 2 + V / 4;
     var s = u - e, l = s >= 0 ? 1 : -1, c = l * s, f = Math.cos(o), h = Math.sin(o), g = i * h, M = r * f + g * Math.cos(c), d = g * l * Math.sin(c);
-    xn.add(Math.atan2(d, M)), e = u, r = f, i = h;
+    Sn.add(Math.atan2(d, M)), e = u, r = f, i = h;
   }
   Pt.lineEnd = function() {
     a(t, n);
   };
 }
-function Pn(t) {
+function En(t) {
   var n = t[0], e = t[1], r = Math.cos(e);
   return [r * Math.cos(n), r * Math.sin(n), Math.sin(e)];
 }
 function Se(t, n) {
   return t[0] * n[0] + t[1] * n[1] + t[2] * n[2];
 }
-function Un(t, n) {
+function Gn(t, n) {
   return [t[1] * n[2] - t[2] * n[1], t[2] * n[0] - t[0] * n[2], t[0] * n[1] - t[1] * n[0]];
 }
 function Yr(t, n) {
@@ -2497,7 +2497,7 @@ function or(t) {
   t[0] /= n, t[1] /= n, t[2] /= n;
 }
 function ur(t) {
-  return [Math.atan2(t[1], t[0]), ln(t[2])];
+  return [Math.atan2(t[1], t[0]), cn(t[2])];
 }
 function Ge(t, n) {
   return Q(t[0] - n[0]) < O && Q(t[1] - n[1]) < O;
@@ -2511,27 +2511,27 @@ p.geo.bounds = function() {
       f.point = v, f.lineStart = m, f.lineEnd = b, s = 0, Pt.polygonStart();
     },
     polygonEnd: function() {
-      Pt.polygonEnd(), f.point = h, f.lineStart = M, f.lineEnd = d, xn < 0 ? (t = -(e = 180), n = -(r = 90)) : s > O ? r = 90 : s < -O && (n = -90), c[0] = t, c[1] = e;
+      Pt.polygonEnd(), f.point = h, f.lineStart = M, f.lineEnd = d, Sn < 0 ? (t = -(e = 180), n = -(r = 90)) : s > O ? r = 90 : s < -O && (n = -90), c[0] = t, c[1] = e;
     }
   };
   function h(_, w) {
     l.push(c = [t = _, e = _]), w < n && (n = w), w > r && (r = w);
   }
   function g(_, w) {
-    var S = Pn([_ * Y, w * Y]);
+    var S = En([_ * Y, w * Y]);
     if (o) {
-      var z = Un(o, S), T = [z[1], -z[0], 0], q = Un(T, z);
+      var z = Gn(o, S), T = [z[1], -z[0], 0], q = Gn(T, z);
       or(q), q = ur(q);
-      var R = _ - i, D = R > 0 ? 1 : -1, A = q[0] * nt * D, L = Q(R) > 180;
-      if (L ^ (D * i < A && A < D * _)) {
+      var L = _ - i, D = L > 0 ? 1 : -1, A = q[0] * nt * D, R = Q(L) > 180;
+      if (R ^ (D * i < A && A < D * _)) {
         var C = q[1] * nt;
         C > r && (r = C);
-      } else if (A = (A + 360) % 360 - 180, L ^ (D * i < A && A < D * _)) {
+      } else if (A = (A + 360) % 360 - 180, R ^ (D * i < A && A < D * _)) {
         var C = -q[1] * nt;
         C < n && (n = C);
       } else
         w < n && (n = w), w > r && (r = w);
-      L ? _ < i ? y(t, _) > y(t, e) && (e = _) : y(_, e) > y(t, e) && (t = _) : e >= t ? (_ < t && (t = _), _ > e && (e = _)) : _ > i ? y(t, _) > y(t, e) && (e = _) : y(_, e) > y(t, e) && (t = _);
+      R ? _ < i ? y(t, _) > y(t, e) && (e = _) : y(_, e) > y(t, e) && (t = _) : e >= t ? (_ < t && (t = _), _ > e && (e = _)) : _ > i ? y(t, _) > y(t, e) && (e = _) : y(_, e) > y(t, e) && (t = _);
     } else
       h(_, w);
     o = S, i = _;
@@ -2572,27 +2572,27 @@ p.geo.bounds = function() {
       l.sort(x);
       for (var S = 1, z = l[0], T, q = [z]; S < w; ++S)
         T = l[S], P(T[0], z) || P(T[1], z) ? (y(z[0], T[1]) > y(z[0], z[1]) && (z[1] = T[1]), y(T[0], z[1]) > y(z[0], z[1]) && (z[0] = T[0])) : q.push(z = T);
-      for (var R = -1 / 0, D, w = q.length - 1, S = 0, z = q[w], T; S <= w; z = T, ++S)
-        T = q[S], (D = y(z[1], T[0])) > R && (R = D, t = T[0], e = z[1]);
+      for (var L = -1 / 0, D, w = q.length - 1, S = 0, z = q[w], T; S <= w; z = T, ++S)
+        T = q[S], (D = y(z[1], T[0])) > L && (L = D, t = T[0], e = z[1]);
     }
     return l = c = null, t === 1 / 0 || n === 1 / 0 ? [[NaN, NaN], [NaN, NaN]] : [[t, n], [e, r]];
   };
 }();
 p.geo.centroid = function(t) {
-  ee = sr = En = zn = Vt = cn = fn = Ht = Gn = Hn = an = 0, p.geo.stream(t, Rt);
-  var n = Gn, e = Hn, r = an, i = n * n + e * e + r * r;
-  return i < Ke && (n = cn, e = fn, r = Ht, sr < O && (n = En, e = zn, r = Vt), i = n * n + e * e + r * r, i < Ke) ? [NaN, NaN] : [Math.atan2(e, n) * nt, ln(r / Math.sqrt(i)) * nt];
+  ee = sr = zn = An = Zt = fn = hn = Ht = Hn = Bn = on = 0, p.geo.stream(t, Lt);
+  var n = Hn, e = Bn, r = on, i = n * n + e * e + r * r;
+  return i < Ke && (n = fn, e = hn, r = Ht, sr < O && (n = zn, e = An, r = Zt), i = n * n + e * e + r * r, i < Ke) ? [NaN, NaN] : [Math.atan2(e, n) * nt, cn(r / Math.sqrt(i)) * nt];
 };
-var ee, sr, En, zn, Vt, cn, fn, Ht, Gn, Hn, an, Rt = {
+var ee, sr, zn, An, Zt, fn, hn, Ht, Hn, Bn, on, Lt = {
   sphere: at,
   point: Di,
   lineStart: Oo,
   lineEnd: Vs,
   polygonStart: function() {
-    Rt.lineStart = hf;
+    Lt.lineStart = hf;
   },
   polygonEnd: function() {
-    Rt.lineStart = Oo;
+    Lt.lineStart = Oo;
   }
 };
 function Di(t, n) {
@@ -2601,37 +2601,37 @@ function Di(t, n) {
   ce(e * Math.cos(t), e * Math.sin(t), Math.sin(n));
 }
 function ce(t, n, e) {
-  ++ee, En += (t - En) / ee, zn += (n - zn) / ee, Vt += (e - Vt) / ee;
+  ++ee, zn += (t - zn) / ee, An += (n - An) / ee, Zt += (e - Zt) / ee;
 }
 function Oo() {
   var t, n, e;
-  Rt.point = function(i, a) {
+  Lt.point = function(i, a) {
     i *= Y;
     var u = Math.cos(a *= Y);
-    t = u * Math.cos(i), n = u * Math.sin(i), e = Math.sin(a), Rt.point = r, ce(t, n, e);
+    t = u * Math.cos(i), n = u * Math.sin(i), e = Math.sin(a), Lt.point = r, ce(t, n, e);
   };
   function r(i, a) {
     i *= Y;
     var u = Math.cos(a *= Y), o = u * Math.cos(i), s = u * Math.sin(i), l = Math.sin(a), c = Math.atan2(Math.sqrt((c = n * l - e * s) * c + (c = e * o - t * l) * c + (c = t * s - n * o) * c), t * o + n * s + e * l);
-    sr += c, cn += c * (t + (t = o)), fn += c * (n + (n = s)), Ht += c * (e + (e = l)), ce(t, n, e);
+    sr += c, fn += c * (t + (t = o)), hn += c * (n + (n = s)), Ht += c * (e + (e = l)), ce(t, n, e);
   }
 }
 function Vs() {
-  Rt.point = Di;
+  Lt.point = Di;
 }
 function hf() {
   var t, n, e, r, i;
-  Rt.point = function(u, o) {
-    t = u, n = o, Rt.point = a, u *= Y;
+  Lt.point = function(u, o) {
+    t = u, n = o, Lt.point = a, u *= Y;
     var s = Math.cos(o *= Y);
     e = s * Math.cos(u), r = s * Math.sin(u), i = Math.sin(o), ce(e, r, i);
-  }, Rt.lineEnd = function() {
-    a(t, n), Rt.lineEnd = Vs, Rt.point = Di;
+  }, Lt.lineEnd = function() {
+    a(t, n), Lt.lineEnd = Vs, Lt.point = Di;
   };
   function a(u, o) {
     u *= Y;
-    var s = Math.cos(o *= Y), l = s * Math.cos(u), c = s * Math.sin(u), f = Math.sin(o), h = r * f - i * c, g = i * l - e * f, M = e * c - r * l, d = Math.sqrt(h * h + g * g + M * M), v = e * l + r * c + i * f, m = d && -Rs(v) / d, b = Math.atan2(d, v);
-    Gn += m * h, Hn += m * g, an += m * M, sr += b, cn += b * (e + (e = l)), fn += b * (r + (r = c)), Ht += b * (i + (i = f)), ce(e, r, i);
+    var s = Math.cos(o *= Y), l = s * Math.cos(u), c = s * Math.sin(u), f = Math.sin(o), h = r * f - i * c, g = i * l - e * f, M = e * c - r * l, d = Math.sqrt(h * h + g * g + M * M), v = e * l + r * c + i * f, m = d && -Ls(v) / d, b = Math.atan2(d, v);
+    Hn += m * h, Bn += m * g, on += m * M, sr += b, fn += b * (e + (e = l)), hn += b * (r + (r = c)), Ht += b * (i + (i = f)), ce(e, r, i);
   }
 }
 function Zs(t, n) {
@@ -2822,27 +2822,27 @@ function vf(t, n, e, r) {
 }
 function mf(t, n) {
   var e = t[0], r = t[1], i = [Math.sin(e), -Math.cos(e), 0], a = 0, u = 0;
-  xn.reset();
+  Sn.reset();
   for (var o = 0, s = n.length; o < s; ++o) {
     var l = n[o], c = l.length;
     if (c)
       for (var f = l[0], h = f[0], g = f[1] / 2 + V / 4, M = Math.sin(g), d = Math.cos(g), v = 1; ; ) {
         v === c && (v = 0), t = l[v];
         var m = t[0], b = t[1] / 2 + V / 4, y = Math.sin(b), x = Math.cos(b), P = m - h, _ = P >= 0 ? 1 : -1, w = _ * P, S = w > V, z = M * y;
-        if (xn.add(Math.atan2(z * _ * Math.sin(w), d * x + z * Math.cos(w))), a += S ? P + _ * zt : P, S ^ h >= e ^ m >= e) {
-          var T = Un(Pn(f), Pn(t));
+        if (Sn.add(Math.atan2(z * _ * Math.sin(w), d * x + z * Math.cos(w))), a += S ? P + _ * zt : P, S ^ h >= e ^ m >= e) {
+          var T = Gn(En(f), En(t));
           or(T);
-          var q = Un(i, T);
+          var q = Gn(i, T);
           or(q);
-          var R = (S ^ P >= 0 ? -1 : 1) * ln(q[2]);
-          (r > R || r === R && (T[0] || T[1])) && (u += S ^ P >= 0 ? 1 : -1);
+          var L = (S ^ P >= 0 ? -1 : 1) * cn(q[2]);
+          (r > L || r === L && (T[0] || T[1])) && (u += S ^ P >= 0 ? 1 : -1);
         }
         if (!v++)
           break;
         h = m, M = y, d = x, f = t;
       }
   }
-  return (a < -O || a < O && xn < -O) ^ u & 1;
+  return (a < -O || a < O && Sn < -O) ^ u & 1;
 }
 function yf(t) {
   var n = Math.cos(t), e = n > 0, r = Q(n) > O, i = ya(t, 6 * Y);
@@ -2875,21 +2875,21 @@ function yf(t) {
     };
   }
   function o(l, c, f) {
-    var h = Pn(l), g = Pn(c), M = [1, 0, 0], d = Un(h, g), v = Se(d, d), m = d[0], b = v - m * m;
+    var h = En(l), g = En(c), M = [1, 0, 0], d = Gn(h, g), v = Se(d, d), m = d[0], b = v - m * m;
     if (!b)
       return !f && l;
-    var y = n * v / b, x = -n * m / b, P = Un(M, d), _ = ke(M, y), w = ke(d, x);
+    var y = n * v / b, x = -n * m / b, P = Gn(M, d), _ = ke(M, y), w = ke(d, x);
     Yr(_, w);
     var S = P, z = Se(_, S), T = Se(S, S), q = z * z - T * (Se(_, _) - 1);
     if (!(q < 0)) {
-      var R = Math.sqrt(q), D = ke(S, (-z - R) / T);
+      var L = Math.sqrt(q), D = ke(S, (-z - L) / T);
       if (Yr(D, _), D = ur(D), !f)
         return D;
-      var A = l[0], L = c[0], C = l[1], N = c[1], I;
-      L < A && (I = A, A = L, L = I);
-      var F = L - A, H = Q(F - V) < O, B = H || F < O;
-      if (!H && N < C && (I = C, C = N, N = I), B ? H ? C + N > 0 ^ D[1] < (Q(D[0] - A) < O ? C : N) : C <= D[1] && D[1] <= N : F > V ^ (A <= D[0] && D[0] <= L)) {
-        var $ = ke(S, (-z + R) / T);
+      var A = l[0], R = c[0], C = l[1], N = c[1], I;
+      R < A && (I = A, A = R, R = I);
+      var F = R - A, H = Q(F - V) < O, B = H || F < O;
+      if (!H && N < C && (I = C, C = N, N = I), B ? H ? C + N > 0 ^ D[1] < (Q(D[0] - A) < O ? C : N) : C <= D[1] && D[1] <= N : F > V ^ (A <= D[0] && D[0] <= R)) {
+        var $ = ke(S, (-z + L) / T);
         return Yr($, _), [D, ur($)];
       }
     }
@@ -2972,51 +2972,51 @@ function Js(t, n, e, r) {
     var s = o, l = Ws(), c = Ks(t, n, e, r), f, h, g, M = {
       point: b,
       lineStart: q,
-      lineEnd: R,
+      lineEnd: L,
       polygonStart: function() {
         o = l, f = [], h = [], T = !0;
       },
       polygonEnd: function() {
         o = s, f = p.merge(f);
-        var A = d([t, r]), L = T && A, C = f.length;
-        (L || C) && (o.polygonStart(), L && (o.lineStart(), v(null, null, 1, o), o.lineEnd()), C && Xs(f, a, A, v, o), o.polygonEnd()), f = h = g = null;
+        var A = d([t, r]), R = T && A, C = f.length;
+        (R || C) && (o.polygonStart(), R && (o.lineStart(), v(null, null, 1, o), o.lineEnd()), C && Xs(f, a, A, v, o), o.polygonEnd()), f = h = g = null;
       }
     };
     function d(A) {
-      for (var L = 0, C = h.length, N = A[1], I = 0; I < C; ++I)
+      for (var R = 0, C = h.length, N = A[1], I = 0; I < C; ++I)
         for (var F = 1, H = h[I], B = H.length, $ = H[0], K; F < B; ++F)
-          K = H[F], $[1] <= N ? K[1] > N && ga($, K, A) > 0 && ++L : K[1] <= N && ga($, K, A) < 0 && --L, $ = K;
-      return L !== 0;
+          K = H[F], $[1] <= N ? K[1] > N && ga($, K, A) > 0 && ++R : K[1] <= N && ga($, K, A) < 0 && --R, $ = K;
+      return R !== 0;
     }
-    function v(A, L, C, N) {
+    function v(A, R, C, N) {
       var I = 0, F = 0;
-      if (A == null || (I = i(A, C)) !== (F = i(L, C)) || u(A, L) < 0 ^ C > 0)
+      if (A == null || (I = i(A, C)) !== (F = i(R, C)) || u(A, R) < 0 ^ C > 0)
         do
           N.point(I === 0 || I === 3 ? t : e, I > 1 ? r : n);
         while ((I = (I + C + 4) % 4) !== F);
       else
-        N.point(L[0], L[1]);
+        N.point(R[0], R[1]);
     }
-    function m(A, L) {
-      return t <= A && A <= e && n <= L && L <= r;
+    function m(A, R) {
+      return t <= A && A <= e && n <= R && R <= r;
     }
-    function b(A, L) {
-      m(A, L) && o.point(A, L);
+    function b(A, R) {
+      m(A, R) && o.point(A, R);
     }
     var y, x, P, _, w, S, z, T;
     function q() {
       M.point = D, h && h.push(g = []), z = !0, S = !1, _ = w = NaN;
     }
-    function R() {
+    function L() {
       f && (D(y, x), P && S && l.rejoin(), f.push(l.buffer())), M.point = b, S && o.lineEnd();
     }
-    function D(A, L) {
-      A = Math.max(-Ee, Math.min(Ee, A)), L = Math.max(-Ee, Math.min(Ee, L));
-      var C = m(A, L);
-      if (h && g.push([A, L]), z)
-        y = A, x = L, P = C, z = !1, C && (o.lineStart(), o.point(A, L));
+    function D(A, R) {
+      A = Math.max(-Ee, Math.min(Ee, A)), R = Math.max(-Ee, Math.min(Ee, R));
+      var C = m(A, R);
+      if (h && g.push([A, R]), z)
+        y = A, x = R, P = C, z = !1, C && (o.lineStart(), o.point(A, R));
       else if (C && S)
-        o.point(A, L);
+        o.point(A, R);
       else {
         var N = {
           a: {
@@ -3025,12 +3025,12 @@ function Js(t, n, e, r) {
           },
           b: {
             x: A,
-            y: L
+            y: R
           }
         };
-        c(N) ? (S || (o.lineStart(), o.point(N.a.x, N.a.y)), o.point(N.b.x, N.b.y), C || o.lineEnd(), T = !1) : C && (o.lineStart(), o.point(A, L), T = !1);
+        c(N) ? (S || (o.lineStart(), o.point(N.a.x, N.a.y)), o.point(N.b.x, N.b.y), C || o.lineEnd(), T = !1) : C && (o.lineStart(), o.point(A, R), T = !1);
       }
-      _ = A, w = L, S = C;
+      _ = A, w = R, S = C;
     }
     return M;
   };
@@ -3059,7 +3059,7 @@ function Go(t, n) {
   }
   return u.invert = function(o, s) {
     var l = a - s;
-    return [Math.atan2(o, l) / r, ln((i - (o * o + l * l) * r * r) / (2 * r))];
+    return [Math.atan2(o, l) / r, cn((i - (o * o + l * l) * r * r) / (2 * r))];
   }, u;
 }
 (p.geo.conicEqualArea = function() {
@@ -3114,26 +3114,26 @@ p.geo.albersUsa = function() {
     return a = t.translate(l).clipExtent([[f - 0.455 * c, h - 0.238 * c], [f + 0.455 * c, h + 0.238 * c]]).stream(i).point, u = n.translate([f - 0.307 * c, h + 0.201 * c]).clipExtent([[f - 0.425 * c + O, h + 0.12 * c + O], [f - 0.214 * c - O, h + 0.234 * c - O]]).stream(i).point, o = e.translate([f - 0.205 * c, h + 0.212 * c]).clipExtent([[f - 0.214 * c + O, h + 0.166 * c + O], [f - 0.115 * c - O, h + 0.234 * c - O]]).stream(i).point, s;
   }, s.scale(1070);
 };
-var va, ma, on = {
+var va, ma, un = {
   point: at,
   lineStart: at,
   lineEnd: at,
   polygonStart: function() {
-    ma = 0, on.lineStart = _f;
+    ma = 0, un.lineStart = _f;
   },
   polygonEnd: function() {
-    on.lineStart = on.lineEnd = on.point = at, va += Q(ma / 2);
+    un.lineStart = un.lineEnd = un.point = at, va += Q(ma / 2);
   }
 };
 function _f() {
   var t, n, e, r;
-  on.point = function(a, u) {
-    on.point = i, t = e = a, n = r = u;
+  un.point = function(a, u) {
+    un.point = i, t = e = a, n = r = u;
   };
   function i(a, u) {
     ma += r * a - e * u, e = a, r = u;
   }
-  on.lineEnd = function() {
+  un.lineEnd = function() {
     i(t, n);
   };
 }
@@ -3191,40 +3191,40 @@ function Ho(t) {
   return "m0," + t + "a" + t + "," + t + " 0 1,1 0," + -2 * t + "a" + t + "," + t + " 0 1,1 0," + 2 * t + "z";
 }
 var Dt = {
-  point: An,
+  point: qn,
   lineStart: Bo,
   lineEnd: Yo,
   polygonStart: function() {
     Dt.lineStart = Sf;
   },
   polygonEnd: function() {
-    Dt.point = An, Dt.lineStart = Bo, Dt.lineEnd = Yo;
+    Dt.point = qn, Dt.lineStart = Bo, Dt.lineEnd = Yo;
   }
 };
-function An(t, n) {
-  En += t, zn += n, ++Vt;
+function qn(t, n) {
+  zn += t, An += n, ++Zt;
 }
 function Bo() {
   var t, n;
   Dt.point = function(r, i) {
-    Dt.point = e, An(t = r, n = i);
+    Dt.point = e, qn(t = r, n = i);
   };
   function e(r, i) {
     var a = r - t, u = i - n, o = Math.sqrt(a * a + u * u);
-    cn += o * (t + r) / 2, fn += o * (n + i) / 2, Ht += o, An(t = r, n = i);
+    fn += o * (t + r) / 2, hn += o * (n + i) / 2, Ht += o, qn(t = r, n = i);
   }
 }
 function Yo() {
-  Dt.point = An;
+  Dt.point = qn;
 }
 function Sf() {
   var t, n, e, r;
   Dt.point = function(a, u) {
-    Dt.point = i, An(t = e = a, n = r = u);
+    Dt.point = i, qn(t = e = a, n = r = u);
   };
   function i(a, u) {
     var o = a - e, s = u - r, l = Math.sqrt(o * o + s * s);
-    cn += l * (e + a) / 2, fn += l * (r + u) / 2, Ht += l, l = r * a - e * u, Gn += l * (e + a), Hn += l * (r + u), an += l * 3, An(e = a, r = u);
+    fn += l * (e + a) / 2, hn += l * (r + u) / 2, Ht += l, l = r * a - e * u, Hn += l * (e + a), Bn += l * (r + u), on += l * 3, qn(e = a, r = u);
   }
   Dt.lineEnd = function() {
     i(t, n);
@@ -3294,19 +3294,19 @@ function tl(t) {
       v = NaN, P.point = S, s.lineStart();
     }
     function S(D, A) {
-      var L = Pn([D, A]), C = t(D, A);
-      o(v, m, d, b, y, x, v = C[0], m = C[1], d = D, b = L[0], y = L[1], x = L[2], r, s), s.point(v, m);
+      var R = En([D, A]), C = t(D, A);
+      o(v, m, d, b, y, x, v = C[0], m = C[1], d = D, b = R[0], y = R[1], x = R[2], r, s), s.point(v, m);
     }
     function z() {
       P.point = _, s.lineEnd();
     }
     function T() {
-      w(), P.point = q, P.lineEnd = R;
+      w(), P.point = q, P.lineEnd = L;
     }
     function q(D, A) {
       S(l = D, A), c = v, f = m, h = b, g = y, M = x, P.point = S;
     }
-    function R() {
+    function L() {
       o(v, m, d, b, y, x, c, f, l, h, g, M, r, s), P.lineEnd = z, z();
     }
     return P;
@@ -3314,8 +3314,8 @@ function tl(t) {
   function o(s, l, c, f, h, g, M, d, v, m, b, y, x, P) {
     var _ = M - s, w = d - l, S = _ * _ + w * w;
     if (S > 4 * n && x--) {
-      var z = f + m, T = h + b, q = g + y, R = Math.sqrt(z * z + T * T + q * q), D = Math.asin(q /= R), A = Q(Q(q) - 1) < O || Q(c - v) < O ? (c + v) / 2 : Math.atan2(T, z), L = t(A, D), C = L[0], N = L[1], I = C - s, F = N - l, H = w * I - _ * F;
-      (H * H / S > n || Q((_ * I + w * F) / S - 0.5) > 0.3 || f * m + h * b + g * y < e) && (o(s, l, c, f, h, g, C, N, A, z /= R, T /= R, q, x, P), P.point(C, N), o(C, N, A, z, T, q, M, d, v, m, b, y, x, P));
+      var z = f + m, T = h + b, q = g + y, L = Math.sqrt(z * z + T * T + q * q), D = Math.asin(q /= L), A = Q(Q(q) - 1) < O || Q(c - v) < O ? (c + v) / 2 : Math.atan2(T, z), R = t(A, D), C = R[0], N = R[1], I = C - s, F = N - l, H = w * I - _ * F;
+      (H * H / S > n || Q((_ * I + w * F) / S - 0.5) > 0.3 || f * m + h * b + g * y < e) && (o(s, l, c, f, h, g, C, N, A, z /= L, T /= L, q, x, P), P.point(C, N), o(C, N, A, z, T, q, M, d, v, m, b, y, x, P));
     }
   }
   return i.precision = function(s) {
@@ -3328,9 +3328,9 @@ p.geo.path = function() {
     return s && (typeof t == "function" && i.pointRadius(+t.apply(this, arguments)), (!a || !a.valid) && (a = r(i)), p.geo.stream(s, a)), i.result();
   }
   u.area = function(s) {
-    return va = 0, p.geo.stream(s, r(on)), va;
+    return va = 0, p.geo.stream(s, r(un)), va;
   }, u.centroid = function(s) {
-    return En = zn = Vt = cn = fn = Ht = Gn = Hn = an = 0, p.geo.stream(s, r(Dt)), an ? [Gn / an, Hn / an] : Ht ? [cn / Ht, fn / Ht] : Vt ? [En / Vt, zn / Vt] : [NaN, NaN];
+    return zn = An = Zt = fn = hn = Ht = Hn = Bn = on = 0, p.geo.stream(s, r(Dt)), on ? [Hn / on, Bn / on] : Ht ? [fn / Ht, hn / Ht] : Zt ? [zn / Zt, An / Zt] : [NaN, NaN];
   }, u.bounds = function(s) {
     return fr = hr = -(lr = cr = 1 / 0), p.geo.stream(s, r(wf)), [[lr, cr], [fr, hr]];
   }, u.projection = function(s) {
@@ -3406,9 +3406,9 @@ function el(t, n) {
     }
   };
 }
-p.geo.projection = Mn;
+p.geo.projection = vn;
 p.geo.projectionMutator = ji;
-function Mn(t) {
+function vn(t) {
   return ji(function() {
     return t;
   })();
@@ -3459,7 +3459,7 @@ function oe(t, n) {
   return [t, n];
 }
 (p.geo.equirectangular = function() {
-  return Mn(oe);
+  return vn(oe);
 }).raw = oe.invert = oe;
 p.geo.rotation = function(t) {
   t = Oi(t[0] % 360 * Y, t[1] * Y, t.length > 2 ? t[2] * Y : 0);
@@ -3490,11 +3490,11 @@ function Zo(t, n) {
   var e = Math.cos(t), r = Math.sin(t), i = Math.cos(n), a = Math.sin(n);
   function u(o, s) {
     var l = Math.cos(s), c = Math.cos(o) * l, f = Math.sin(o) * l, h = Math.sin(s), g = h * e + c * r;
-    return [Math.atan2(f * i - g * a, c * e - h * r), ln(g * i + f * a)];
+    return [Math.atan2(f * i - g * a, c * e - h * r), cn(g * i + f * a)];
   }
   return u.invert = function(o, s) {
     var l = Math.cos(s), c = Math.cos(o) * l, f = Math.sin(o) * l, h = Math.sin(s), g = h * i - f * a;
-    return [Math.atan2(f * i + h * a, c * e + g * r), ln(g * e - c * r)];
+    return [Math.atan2(f * i + h * a, c * e + g * r), cn(g * e - c * r)];
   }, u;
 }
 p.geo.circle = function() {
@@ -3528,9 +3528,9 @@ function ya(t, n) {
   };
 }
 function Xo(t, n) {
-  var e = Pn(n);
+  var e = En(n);
   e[0] -= t, or(e);
-  var r = Rs(-e[1]);
+  var r = Ls(-e[1]);
   return ((-e[2] < 0 ? -r : r) + 2 * Math.PI - O) % (2 * Math.PI);
 }
 p.geo.distance = function(t, n) {
@@ -3633,9 +3633,9 @@ function Ef(t, n, e, r) {
   return M.distance = h, M;
 }
 p.geo.length = function(t) {
-  return _a = 0, p.geo.stream(t, Cn), _a;
+  return _a = 0, p.geo.stream(t, Dn), _a;
 };
-var _a, Cn = {
+var _a, Dn = {
   sphere: at,
   point: at,
   lineStart: zf,
@@ -3645,10 +3645,10 @@ var _a, Cn = {
 };
 function zf() {
   var t, n, e;
-  Cn.point = function(i, a) {
-    t = i * Y, n = Math.sin(a *= Y), e = Math.cos(a), Cn.point = r;
-  }, Cn.lineEnd = function() {
-    Cn.point = Cn.lineEnd = at;
+  Dn.point = function(i, a) {
+    t = i * Y, n = Math.sin(a *= Y), e = Math.cos(a), Dn.point = r;
+  }, Dn.lineEnd = function() {
+    Dn.point = Dn.lineEnd = at;
   };
   function r(i, a) {
     var u = Math.sin(a *= Y), o = Math.cos(a), s = Q((i *= Y) - t), l = Math.cos(s);
@@ -3671,14 +3671,14 @@ var Ko = ge(function(t) {
   return 2 * Math.asin(t / 2);
 });
 (p.geo.azimuthalEqualArea = function() {
-  return Mn(Ko);
+  return vn(Ko);
 }).raw = Ko;
 var Jo = ge(function(t) {
   var n = Math.acos(t);
   return n && n / Math.sin(n);
 }, ot);
 (p.geo.azimuthalEquidistant = function() {
-  return Mn(Jo);
+  return vn(Jo);
 }).raw = Jo;
 function tu(t, n) {
   var e = Math.cos(t), r = function(o) {
@@ -3719,7 +3719,7 @@ var eu = ge(function(t) {
   return 1 / t;
 }, Math.atan);
 (p.geo.gnomonic = function() {
-  return Mn(eu);
+  return vn(eu);
 }).raw = eu;
 function gr(t, n) {
   return [t, Math.log(Math.tan(V / 4 + n / 2))];
@@ -3728,7 +3728,7 @@ gr.invert = function(t, n) {
   return [t, 2 * Math.atan(Math.exp(n)) - et];
 };
 function il(t) {
-  var n = Mn(t), e = n.scale, r = n.translate, i = n.clipExtent, a;
+  var n = vn(t), e = n.scale, r = n.translate, i = n.clipExtent, a;
   return n.scale = function() {
     var u = e.apply(n, arguments);
     return u === n ? a ? n.clipExtent(null) : n : u;
@@ -3754,7 +3754,7 @@ var ru = ge(function() {
   return 1;
 }, Math.asin);
 (p.geo.orthographic = function() {
-  return Mn(ru);
+  return vn(ru);
 }).raw = ru;
 var au = ge(function(t) {
   return 1 / (1 + t);
@@ -3762,7 +3762,7 @@ var au = ge(function(t) {
   return 2 * Math.atan(t);
 });
 (p.geo.stereographic = function() {
-  return Mn(au);
+  return vn(au);
 }).raw = au;
 function wa(t, n) {
   return [Math.log(Math.tan(V / 4 + n / 2)), -t];
@@ -3779,14 +3779,14 @@ wa.invert = function(t, n) {
   }, e([0, 0, 90]);
 }).raw = wa;
 p.geom = {};
-function Bn(t) {
+function Yn(t) {
   return t[0];
 }
 function pe(t) {
   return t[1];
 }
 p.geom.hull = function(t) {
-  var n = Bn, e = pe;
+  var n = Yn, e = pe;
   if (arguments.length)
     return r(t);
   function r(i) {
@@ -3855,7 +3855,7 @@ function ou(t) {
   var n = t[0], e = t[t.length - 1];
   return !(n[0] - e[0] || n[1] - e[1]);
 }
-var jn, bn, On, ol = [], Gi, fe, ul = [];
+var On, xn, Fn, ol = [], Gi, fe, ul = [];
 function qf() {
   Ar(this), this.edge = this.site = this.circle = null;
 }
@@ -3864,7 +3864,7 @@ function uu(t) {
   return n.site = t, n;
 }
 function Vr(t) {
-  Fn(t), On.remove(t), ol.push(t), Ar(t);
+  Un(t), Fn.remove(t), ol.push(t), Ar(t);
 }
 function Nf(t) {
   var n = t.circle, e = n.x, r = n.cy, i = {
@@ -3874,20 +3874,20 @@ function Nf(t) {
   Vr(t);
   for (var s = a; s.circle && Q(e - s.circle.x) < O && Q(r - s.circle.cy) < O; )
     a = s.P, o.unshift(s), Vr(s), s = a;
-  o.unshift(s), Fn(s);
+  o.unshift(s), Un(s);
   for (var l = u; l.circle && Q(e - l.circle.x) < O && Q(r - l.circle.cy) < O; )
     u = l.N, o.push(l), Vr(l), l = u;
-  o.push(l), Fn(l);
+  o.push(l), Un(l);
   var c = o.length, f;
   for (f = 1; f < c; ++f)
     l = o[f], s = o[f - 1], pr(l.edge, s.site, l.site, i);
-  s = o[0], l = o[c - 1], l.edge = re(s.site, l.site, null, i), Dn(s), Dn(l);
+  s = o[0], l = o[c - 1], l.edge = re(s.site, l.site, null, i), In(s), In(l);
 }
 function Tf(t) {
-  for (var n = t.x, e = t.y, r, i, a, u, o = On._; o; )
+  for (var n = t.x, e = t.y, r, i, a, u, o = Fn._; o; )
     if (a = sl(o, e) - n, a > O)
       o = o.L;
-    else if (u = n - Rf(o, e), u > O) {
+    else if (u = n - Lf(o, e), u > O) {
       if (!o.R) {
         r = o;
         break;
@@ -3898,21 +3898,21 @@ function Tf(t) {
       break;
     }
   var s = uu(t);
-  if (On.insert(r, s), !(!r && !i)) {
+  if (Fn.insert(r, s), !(!r && !i)) {
     if (r === i) {
-      Fn(r), i = uu(r.site), On.insert(s, i), s.edge = i.edge = re(r.site, s.site), Dn(r), Dn(i);
+      Un(r), i = uu(r.site), Fn.insert(s, i), s.edge = i.edge = re(r.site, s.site), In(r), In(i);
       return;
     }
     if (!i) {
       s.edge = re(r.site, s.site);
       return;
     }
-    Fn(r), Fn(i);
+    Un(r), Un(i);
     var l = r.site, c = l.x, f = l.y, h = t.x - c, g = t.y - f, M = i.site, d = M.x - c, v = M.y - f, m = 2 * (h * v - g * d), b = h * h + g * g, y = d * d + v * v, x = {
       x: (v * b - g * y) / m + c,
       y: (h * y - d * b) / m + f
     };
-    pr(i.edge, l, M, x), s.edge = re(l, t, null, x), i.edge = re(t, M, null, x), Dn(r), Dn(i);
+    pr(i.edge, l, M, x), s.edge = re(l, t, null, x), i.edge = re(t, M, null, x), In(r), In(i);
   }
 }
 function sl(t, n) {
@@ -3929,7 +3929,7 @@ function sl(t, n) {
   var c = o - r, f = 1 / a - 1 / l, h = c / l;
   return f ? (-h + Math.sqrt(h * h - 2 * f * (c * c / (-2 * l) - s + l / 2 + i - a / 2))) / f + r : (r + o) / 2;
 }
-function Rf(t, n) {
+function Lf(t, n) {
   var e = t.N;
   if (e)
     return sl(e, n);
@@ -3944,8 +3944,8 @@ ll.prototype.prepare = function() {
     e = t[n].edge, (!e.b || !e.a) && t.splice(n, 1);
   return t.sort(cl), t.length;
 };
-function Lf(t) {
-  for (var n = t[0][0], e = t[1][0], r = t[0][1], i = t[1][1], a, u, o, s, l = bn, c = l.length, f, h, g, M, d, v; c--; )
+function Rf(t) {
+  for (var n = t[0][0], e = t[1][0], r = t[0][1], i = t[1][1], a, u, o, s, l = xn, c = l.length, f, h, g, M, d, v; c--; )
     if (f = l[c], !(!f || !f.prepare()))
       for (g = f.edges, M = g.length, h = 0; h < M; )
         v = g[h].end(), o = v.x, s = v.y, d = g[++h % M].start(), a = d.x, u = d.y, (Q(o - a) > O || Q(s - u) > O) && (g.splice(h, 0, new dr(jf(f.site, v, Q(o - n) < O && i - s > O ? {
@@ -3968,7 +3968,7 @@ function cl(t, n) {
 function Cf() {
   Ar(this), this.x = this.y = this.arc = this.site = this.cy = null;
 }
-function Dn(t) {
+function In(t) {
   var n = t.P, e = t.N;
   if (!(!n || !e)) {
     var r = n.site, i = t.site, a = e.site;
@@ -3996,12 +3996,12 @@ function Dn(t) {
     }
   }
 }
-function Fn(t) {
+function Un(t) {
   var n = t.circle;
   n && (n.P || (Gi = n.N), fe.remove(n), ul.push(n), Ar(n), t.circle = null);
 }
 function Df(t) {
-  for (var n = jn, e = Ks(t[0][0], t[0][1], t[1][0], t[1][1]), r = n.length, i; r--; )
+  for (var n = On, e = Ks(t[0][0], t[0][1], t[1][0], t[1][1]), r = n.length, i; r--; )
     i = n[r], (!If(i, t) || !e(i) || Q(i.a.x - i.b.x) < O && Q(i.a.y - i.b.y) < O) && (i.a = i.b = null, n.splice(r, 1));
 }
 function If(t, n) {
@@ -4095,11 +4095,11 @@ function fl(t, n) {
 }
 function re(t, n, e, r) {
   var i = new fl(t, n);
-  return jn.push(i), e && pr(i, t, n, e), r && pr(i, n, t, r), bn[t.i].edges.push(new dr(i, t, n)), bn[n.i].edges.push(new dr(i, n, t)), i;
+  return On.push(i), e && pr(i, t, n, e), r && pr(i, n, t, r), xn[t.i].edges.push(new dr(i, t, n)), xn[n.i].edges.push(new dr(i, n, t)), i;
 }
 function jf(t, n, e) {
   var r = new fl(t, null);
-  return r.a = n, r.b = e, jn.push(r), r;
+  return r.a = n, r.b = e, On.push(r), r;
 }
 function pr(t, n, e, r) {
   !t.a && !t.b ? (t.a = r, t.l = n, t.r = e) : t.l === e ? t.b = r : t.a = r;
@@ -4180,25 +4180,25 @@ function su(t) {
 }
 function Zr(t, n) {
   var e = t.sort(Of).pop(), r, i, a;
-  for (jn = [], bn = new Array(t.length), On = new xa(), fe = new xa(); ; )
+  for (On = [], xn = new Array(t.length), Fn = new xa(), fe = new xa(); ; )
     if (a = Gi, e && (!a || e.y < a.y || e.y === a.y && e.x < a.x))
-      (e.x !== r || e.y !== i) && (bn[e.i] = new ll(e), Tf(e), r = e.x, i = e.y), e = t.pop();
+      (e.x !== r || e.y !== i) && (xn[e.i] = new ll(e), Tf(e), r = e.x, i = e.y), e = t.pop();
     else if (a)
       Nf(a.arc);
     else
       break;
-  n && (Df(n), Lf(n));
+  n && (Df(n), Rf(n));
   var u = {
-    cells: bn,
-    edges: jn
+    cells: xn,
+    edges: On
   };
-  return On = fe = jn = bn = null, u;
+  return Fn = fe = On = xn = null, u;
 }
 function Of(t, n) {
   return n.y - t.y || n.x - t.x;
 }
 p.geom.voronoi = function(t) {
-  var n = Bn, e = pe, r = n, i = e, a = ze;
+  var n = Yn, e = pe, r = n, i = e, a = ze;
   if (t)
     return u(t);
   function u(s) {
@@ -4253,7 +4253,7 @@ p.geom.delaunay = function(t) {
   return p.geom.voronoi().triangles(t);
 };
 p.geom.quadtree = function(t, n, e, r, i) {
-  var a = Bn, u = pe, o;
+  var a = Yn, u = pe, o;
   if (o = arguments.length)
     return a = Uf, u = Gf, o === 3 && (i = e, r = n, e = n = 0), s(t);
   function s(l) {
@@ -4270,33 +4270,33 @@ p.geom.quadtree = function(t, n, e, r, i) {
       }
     var w = y - m, S = x - b;
     w > S ? x = b + w : y = m + S;
-    function z(R, D, A, L, C, N, I, F) {
-      if (!(isNaN(A) || isNaN(L)))
-        if (R.leaf) {
-          var H = R.x, B = R.y;
+    function z(L, D, A, R, C, N, I, F) {
+      if (!(isNaN(A) || isNaN(R)))
+        if (L.leaf) {
+          var H = L.x, B = L.y;
           if (H != null)
-            if (Q(H - A) + Q(B - L) < 0.01)
-              T(R, D, A, L, C, N, I, F);
+            if (Q(H - A) + Q(B - R) < 0.01)
+              T(L, D, A, R, C, N, I, F);
             else {
-              var $ = R.point;
-              R.x = R.y = R.point = null, T(R, $, H, B, C, N, I, F), T(R, D, A, L, C, N, I, F);
+              var $ = L.point;
+              L.x = L.y = L.point = null, T(L, $, H, B, C, N, I, F), T(L, D, A, R, C, N, I, F);
             }
           else
-            R.x = A, R.y = L, R.point = D;
+            L.x = A, L.y = R, L.point = D;
         } else
-          T(R, D, A, L, C, N, I, F);
+          T(L, D, A, R, C, N, I, F);
     }
-    function T(R, D, A, L, C, N, I, F) {
-      var H = (C + I) * 0.5, B = (N + F) * 0.5, $ = A >= H, K = L >= B, ft = K << 1 | $;
-      R.leaf = !1, R = R.nodes[ft] || (R.nodes[ft] = lu()), $ ? C = H : I = H, K ? N = B : F = B, z(R, D, A, L, C, N, I, F);
+    function T(L, D, A, R, C, N, I, F) {
+      var H = (C + I) * 0.5, B = (N + F) * 0.5, $ = A >= H, K = R >= B, ft = K << 1 | $;
+      L.leaf = !1, L = L.nodes[ft] || (L.nodes[ft] = lu()), $ ? C = H : I = H, K ? N = B : F = B, z(L, D, A, R, C, N, I, F);
     }
     var q = lu();
-    if (q.add = function(R) {
-      z(q, R, +f(R, ++d), +h(R, d), m, b, y, x);
-    }, q.visit = function(R) {
-      ae(R, q, m, b, y, x);
-    }, q.find = function(R) {
-      return Hf(q, R[0], R[1], m, b, y, x);
+    if (q.add = function(L) {
+      z(q, L, +f(L, ++d), +h(L, d), m, b, y, x);
+    }, q.visit = function(L) {
+      ae(L, q, m, b, y, x);
+    }, q.find = function(L) {
+      return Hf(q, L[0], L[1], m, b, y, x);
     }, d = -1, n == null) {
       for (; ++d < v; )
         z(q, l[d], g[d], M[d], m, b, y, x);
@@ -4371,7 +4371,7 @@ function Sa(t, n) {
   t = p.rgb(t), n = p.rgb(n);
   var e = t.r, r = t.g, i = t.b, a = n.r - e, u = n.g - r, o = n.b - i;
   return function(s) {
-    return "#" + In(Math.round(e + a * s)) + In(Math.round(r + u * s)) + In(Math.round(i + o * s));
+    return "#" + jn(Math.round(e + a * s)) + jn(Math.round(r + u * s)) + jn(Math.round(i + o * s));
   };
 }
 p.interpolateObject = hl;
@@ -4387,8 +4387,8 @@ function hl(t, n) {
     return r;
   };
 }
-p.interpolateNumber = Kt;
-function Kt(t, n) {
+p.interpolateNumber = Jt;
+function Jt(t, n) {
   return t = +t, n = +n, function(e) {
     return t * (1 - e) + n * e;
   };
@@ -4399,7 +4399,7 @@ function gl(t, n) {
   for (t = t + "", n = n + ""; (r = ka.exec(t)) && (i = Xr.exec(n)); )
     (a = i.index) > e && (a = n.slice(e, a), o[u] ? o[u] += a : o[++u] = a), (r = r[0]) === (i = i[0]) ? o[u] ? o[u] += i : o[++u] = i : (o[++u] = null, s.push({
       i: u,
-      x: Kt(r, i)
+      x: Jt(r, i)
     })), e = Xr.lastIndex;
   return e < n.length && (a = n.slice(e), o[u] ? o[u] += a : o[++u] = a), o.length < 2 ? s[0] ? (n = s[0].x, function(l) {
     return n(l) + "";
@@ -4419,7 +4419,7 @@ function Rn(t, n) {
 }
 p.interpolators = [function(t, n) {
   var e = typeof n;
-  return (e === "string" ? Je.has(n.toLowerCase()) || /^(#|rgb\(|hsl\()/i.test(n) ? Sa : gl : n instanceof Nn ? Sa : Array.isArray(n) ? Mr : e === "object" && isNaN(n) ? hl : Kt)(t, n);
+  return (e === "string" ? Je.has(n.toLowerCase()) || /^(#|rgb\(|hsl\()/i.test(n) ? Sa : gl : n instanceof Tn ? Sa : Array.isArray(n) ? Mr : e === "object" && isNaN(n) ? hl : Jt)(t, n);
 }];
 p.interpolateArray = Mr;
 function Mr(t, n) {
@@ -4596,7 +4596,7 @@ var u0 = {
   f: 0
 };
 p.interpolateTransform = ml;
-function Yn(t) {
+function Qn(t) {
   return t.length ? t.pop() + "," : "";
 }
 function s0(t, n, e, r) {
@@ -4604,38 +4604,38 @@ function s0(t, n, e, r) {
     var i = e.push("translate(", null, ",", null, ")");
     r.push({
       i: i - 4,
-      x: Kt(t[0], n[0])
+      x: Jt(t[0], n[0])
     }, {
       i: i - 2,
-      x: Kt(t[1], n[1])
+      x: Jt(t[1], n[1])
     });
   } else
     (n[0] || n[1]) && e.push("translate(" + n + ")");
 }
 function l0(t, n, e, r) {
   t !== n ? (t - n > 180 ? n += 360 : n - t > 180 && (t += 360), r.push({
-    i: e.push(Yn(e) + "rotate(", null, ")") - 2,
-    x: Kt(t, n)
-  })) : n && e.push(Yn(e) + "rotate(" + n + ")");
+    i: e.push(Qn(e) + "rotate(", null, ")") - 2,
+    x: Jt(t, n)
+  })) : n && e.push(Qn(e) + "rotate(" + n + ")");
 }
 function c0(t, n, e, r) {
   t !== n ? r.push({
-    i: e.push(Yn(e) + "skewX(", null, ")") - 2,
-    x: Kt(t, n)
-  }) : n && e.push(Yn(e) + "skewX(" + n + ")");
+    i: e.push(Qn(e) + "skewX(", null, ")") - 2,
+    x: Jt(t, n)
+  }) : n && e.push(Qn(e) + "skewX(" + n + ")");
 }
 function f0(t, n, e, r) {
   if (t[0] !== n[0] || t[1] !== n[1]) {
-    var i = e.push(Yn(e) + "scale(", null, ",", null, ")");
+    var i = e.push(Qn(e) + "scale(", null, ",", null, ")");
     r.push({
       i: i - 4,
-      x: Kt(t[0], n[0])
+      x: Jt(t[0], n[0])
     }, {
       i: i - 2,
-      x: Kt(t[1], n[1])
+      x: Jt(t[1], n[1])
     });
   } else
-    (n[0] !== 1 || n[1] !== 1) && e.push(Yn(e) + "scale(" + n + ")");
+    (n[0] !== 1 || n[1] !== 1) && e.push(Qn(e) + "scale(" + n + ")");
 }
 function ml(t, n) {
   var e = [], r = [];
@@ -4691,11 +4691,11 @@ p.layout.chord = function() {
         v += r[b][y];
       h.push(v), M.push(p.range(i)), d += v;
     }
-    for (u && g.sort(function(q, R) {
-      return u(h[q], h[R]);
-    }), o && M.forEach(function(q, R) {
+    for (u && g.sort(function(q, L) {
+      return u(h[q], h[L]);
+    }), o && M.forEach(function(q, L) {
       q.sort(function(D, A) {
-        return o(r[R][D], r[R][A]);
+        return o(r[L][D], r[L][A]);
       });
     }), d = (zt - a * i) / d, v = 0, b = -1; ++b < i; ) {
       for (m = v, y = -1; ++y < i; ) {
@@ -4754,16 +4754,16 @@ p.layout.force = function() {
   function b(x) {
     return function(P, _, w, S) {
       if (P.point !== x) {
-        var z = P.cx - x.x, T = P.cy - x.y, q = S - _, R = z * z + T * T;
-        if (q * q / h < R) {
-          if (R < c) {
-            var D = P.charge / R;
+        var z = P.cx - x.x, T = P.cy - x.y, q = S - _, L = z * z + T * T;
+        if (q * q / h < L) {
+          if (L < c) {
+            var D = P.charge / L;
             x.px -= z * D, x.py -= T * D;
           }
           return !0;
         }
-        if (P.point && R && R < c) {
-          var D = P.pointCharge / R;
+        if (P.point && L && L < c) {
+          var D = P.pointCharge / L;
           x.px -= z * D, x.py -= T * D;
         }
       }
@@ -4776,12 +4776,12 @@ p.layout.force = function() {
         type: "end",
         alpha: a = 0
       }), !0;
-    var x = g.length, P = M.length, _, w, S, z, T, q, R, D, A;
+    var x = g.length, P = M.length, _, w, S, z, T, q, L, D, A;
     for (w = 0; w < P; ++w)
-      S = M[w], z = S.source, T = S.target, D = T.x - z.x, A = T.y - z.y, (q = D * D + A * A) && (q = a * v[w] * ((q = Math.sqrt(q)) - d[w]) / q, D *= q, A *= q, T.x -= D * (R = z.weight + T.weight ? z.weight / (z.weight + T.weight) : 0.5), T.y -= A * R, z.x += D * (R = 1 - R), z.y += A * R);
-    if ((R = a * f) && (D = r[0] / 2, A = r[1] / 2, w = -1, R))
+      S = M[w], z = S.source, T = S.target, D = T.x - z.x, A = T.y - z.y, (q = D * D + A * A) && (q = a * v[w] * ((q = Math.sqrt(q)) - d[w]) / q, D *= q, A *= q, T.x -= D * (L = z.weight + T.weight ? z.weight / (z.weight + T.weight) : 0.5), T.y -= A * L, z.x += D * (L = 1 - L), z.y += A * L);
+    if ((L = a * f) && (D = r[0] / 2, A = r[1] / 2, w = -1, L))
       for (; ++w < x; )
-        S = g[w], S.x += (D - S.x) * R, S.y += (A - S.y) * R;
+        S = g[w], S.x += (D - S.x) * L, S.y += (A - S.y) * L;
     if (l)
       for (yl(_ = p.geom.quadtree(g), a, m), w = -1; ++w < x; )
         (S = g[w]).fixed || _.visit(b(S));
@@ -4845,7 +4845,7 @@ p.layout.force = function() {
     else
       for (x = 0; x < P; ++x)
         m[x] = l;
-    function q(R, D) {
+    function q(L, D) {
       if (!z) {
         for (z = new Array(P), C = 0; C < P; ++C)
           z[C] = [];
@@ -4854,8 +4854,8 @@ p.layout.force = function() {
           z[A.source.index].push(A.target), z[A.target.index].push(A.source);
         }
       }
-      for (var L = z[x], C = -1, N = L.length, I; ++C < N; )
-        if (!isNaN(I = L[C][R]))
+      for (var R = z[x], C = -1, N = R.length, I; ++C < N; )
+        if (!isNaN(I = R[C][L]))
           return I;
       return Math.random() * D;
     }
@@ -5068,7 +5068,7 @@ function A0(t, n, e) {
 }
 var q0 = p.map({
   "inside-out": function(t) {
-    var n = t.length, e, r, i = t.map(T0), a = t.map(R0), u = p.range(n).sort(function(f, h) {
+    var n = t.length, e, r, i = t.map(T0), a = t.map(L0), u = p.range(n).sort(function(f, h) {
       return i[f] - i[h];
     }), o = 0, s = 0, l = [], c = [];
     for (e = 0; e < n; ++e)
@@ -5138,10 +5138,10 @@ function T0(t) {
     (i = t[n][1]) > r && (e = n, r = i);
   return e;
 }
-function R0(t) {
-  return t.reduce(L0, 0);
+function L0(t) {
+  return t.reduce(R0, 0);
 }
-function L0(t, n) {
+function R0(t, n) {
   return t + n[1];
 }
 p.layout.histogram = function() {
@@ -5517,12 +5517,12 @@ p.random = {
   }
 };
 p.scale = {};
-function Qn(t) {
+function Vn(t) {
   var n = t[0], e = t[t.length - 1];
   return n < e ? [n, e] : [e, n];
 }
 function He(t) {
-  return t.rangeExtent ? t.rangeExtent() : Qn(t.range());
+  return t.rangeExtent ? t.rangeExtent() : Vn(t.range());
 }
 function Y0(t, n, e, r) {
   var i = e(t[0], t[1]), a = r(n[0], n[1]);
@@ -5595,18 +5595,18 @@ function Hi(t, n) {
   return p.rebind(t, n, "range", "rangeRound", "interpolate", "clamp");
 }
 function Pl(t, n) {
-  return vr(t, _u(Vn(t, n)[2])), vr(t, _u(Vn(t, n)[2])), t;
+  return vr(t, _u(Zn(t, n)[2])), vr(t, _u(Zn(t, n)[2])), t;
 }
-function Vn(t, n) {
+function Zn(t, n) {
   n == null && (n = 10);
-  var e = Qn(t), r = e[1] - e[0], i = Math.pow(10, Math.floor(Math.log(r / n) / Math.LN10)), a = n / r * i;
+  var e = Vn(t), r = e[1] - e[0], i = Math.pow(10, Math.floor(Math.log(r / n) / Math.LN10)), a = n / r * i;
   return a <= 0.15 ? i *= 10 : a <= 0.35 ? i *= 5 : a <= 0.75 && (i *= 2), e[0] = Math.ceil(e[0] / i) * i, e[1] = Math.floor(e[1] / i) * i + i * 0.5, e[2] = i, e;
 }
 function Bi(t, n) {
-  return p.range.apply(p, Vn(t, n));
+  return p.range.apply(p, Zn(t, n));
 }
 function Yi(t, n, e) {
-  var r = Vn(t, n);
+  var r = Zn(t, n);
   if (e) {
     var i = Ys.exec(e);
     if (i.shift(), i[8] === "s") {
@@ -5657,7 +5657,7 @@ function El(t, n, e, r) {
     var o = vr(r.map(i), e ? Math : $0);
     return t.domain(o), r = o.map(a), u;
   }, u.ticks = function() {
-    var o = Qn(r), s = [], l = o[0], c = o[1], f = Math.floor(i(l)), h = Math.ceil(i(c)), g = n % 1 ? 2 : n;
+    var o = Vn(r), s = [], l = o[0], c = o[1], f = Math.floor(i(l)), h = Math.ceil(i(c)), g = n % 1 ? 2 : n;
     if (isFinite(h - f)) {
       if (e) {
         for (; f < h; f++)
@@ -5747,7 +5747,7 @@ function Al(t, n) {
   return a.domain = function(o) {
     if (!arguments.length)
       return t;
-    t = [], e = new $t();
+    t = [], e = new Wt();
     for (var s = -1, l = o.length, c; ++s < l; )
       e.has(c = o[s]) || e.set(c, t.push(c));
     return a[n.t].apply(a, n.a);
@@ -5787,7 +5787,7 @@ function Al(t, n) {
   }, a.rangeBand = function() {
     return i;
   }, a.rangeExtent = function() {
-    return Qn(n.a[0]);
+    return Vn(n.a[0]);
   }, a.copy = function() {
     return Al(t, n);
   }, a.domain(t);
@@ -5821,7 +5821,7 @@ function ql(t, n) {
       return n[p.bisect(e, a)];
   }
   return i.domain = function(a) {
-    return arguments.length ? (t = a.map(kn).filter(Xt).sort(Wn), r()) : t;
+    return arguments.length ? (t = a.map(Pn).filter($t).sort(Wn), r()) : t;
   }, i.range = function(a) {
     return arguments.length ? (n = a, r()) : n;
   }, i.quantiles = function() {
@@ -5872,9 +5872,9 @@ function Tl(t, n) {
   }, e;
 }
 p.scale.identity = function() {
-  return Rl([0, 1]);
+  return Ll([0, 1]);
 };
-function Rl(t) {
+function Ll(t) {
   function n(e) {
     return +e;
   }
@@ -5885,7 +5885,7 @@ function Rl(t) {
   }, n.tickFormat = function(e, r) {
     return Yi(t, e, r);
   }, n.copy = function() {
-    return Rl(t);
+    return Ll(t);
   }, n;
 }
 p.svg = {};
@@ -5893,27 +5893,27 @@ function nh() {
   return 0;
 }
 p.svg.arc = function() {
-  var t = eh, n = rh, e = nh, r = qe, i = Ll, a = Cl, u = ah;
+  var t = eh, n = rh, e = nh, r = qe, i = Rl, a = Cl, u = ah;
   function o() {
     var l = Math.max(0, +t.apply(this, arguments)), c = Math.max(0, +n.apply(this, arguments)), f = i.apply(this, arguments) - et, h = a.apply(this, arguments) - et, g = Math.abs(h - f), M = f > h ? 0 : 1;
     if (c < l && (d = c, c = l, l = d), g >= jc)
       return s(c, M) + (l ? s(l, 1 - M) : "") + "Z";
-    var d, v, m, b, y = 0, x = 0, P, _, w, S, z, T, q, R, D = [];
-    if ((b = (+u.apply(this, arguments) || 0) / 2) && (m = r === qe ? Math.sqrt(l * l + c * c) : +r.apply(this, arguments), M || (x *= -1), c && (x = ln(m / c * Math.sin(b))), l && (y = ln(m / l * Math.sin(b)))), c) {
+    var d, v, m, b, y = 0, x = 0, P, _, w, S, z, T, q, L, D = [];
+    if ((b = (+u.apply(this, arguments) || 0) / 2) && (m = r === qe ? Math.sqrt(l * l + c * c) : +r.apply(this, arguments), M || (x *= -1), c && (x = cn(m / c * Math.sin(b))), l && (y = cn(m / l * Math.sin(b)))), c) {
       P = c * Math.cos(f + x), _ = c * Math.sin(f + x), w = c * Math.cos(h - x), S = c * Math.sin(h - x);
       var A = Math.abs(h - f - 2 * x) <= V ? 0 : 1;
       if (x && Ne(P, _, w, S) === M ^ A) {
-        var L = (f + h) / 2;
-        P = c * Math.cos(L), _ = c * Math.sin(L), w = S = null;
+        var R = (f + h) / 2;
+        P = c * Math.cos(R), _ = c * Math.sin(R), w = S = null;
       }
     } else
       P = _ = 0;
     if (l) {
-      z = l * Math.cos(h - y), T = l * Math.sin(h - y), q = l * Math.cos(f + y), R = l * Math.sin(f + y);
+      z = l * Math.cos(h - y), T = l * Math.sin(h - y), q = l * Math.cos(f + y), L = l * Math.sin(f + y);
       var C = Math.abs(f - h + 2 * y) <= V ? 0 : 1;
-      if (y && Ne(z, T, q, R) === 1 - M ^ C) {
+      if (y && Ne(z, T, q, L) === 1 - M ^ C) {
         var N = (f + h) / 2;
-        z = l * Math.cos(N), T = l * Math.sin(N), q = R = null;
+        z = l * Math.cos(N), T = l * Math.sin(N), q = L = null;
       }
     } else
       z = T = 0;
@@ -5921,21 +5921,21 @@ p.svg.arc = function() {
       v = l < c ^ M ? 0 : 1;
       var I = d, F = d;
       if (g < V) {
-        var H = q == null ? [z, T] : w == null ? [P, _] : ba([P, _], [q, R], [w, S], [z, T]), B = P - H[0], $ = _ - H[1], K = w - H[0], ft = S - H[1], Mt = 1 / Math.sin(Math.acos((B * K + $ * ft) / (Math.sqrt(B * B + $ * $) * Math.sqrt(K * K + ft * ft))) / 2), ht = Math.sqrt(H[0] * H[0] + H[1] * H[1]);
+        var H = q == null ? [z, T] : w == null ? [P, _] : ba([P, _], [q, L], [w, S], [z, T]), B = P - H[0], $ = _ - H[1], K = w - H[0], ft = S - H[1], Mt = 1 / Math.sin(Math.acos((B * K + $ * ft) / (Math.sqrt(B * B + $ * $) * Math.sqrt(K * K + ft * ft))) / 2), ht = Math.sqrt(H[0] * H[0] + H[1] * H[1]);
         F = Math.min(d, (l - ht) / (Mt - 1)), I = Math.min(d, (c - ht) / (Mt + 1));
       }
       if (w != null) {
-        var yt = Te(q == null ? [z, T] : [q, R], [P, _], c, I, M), lt = Te([w, S], [z, T], c, I, M);
+        var yt = Te(q == null ? [z, T] : [q, L], [P, _], c, I, M), lt = Te([w, S], [z, T], c, I, M);
         d === I ? D.push("M", yt[0], "A", I, ",", I, " 0 0,", v, " ", yt[1], "A", c, ",", c, " 0 ", 1 - M ^ Ne(yt[1][0], yt[1][1], lt[1][0], lt[1][1]), ",", M, " ", lt[1], "A", I, ",", I, " 0 0,", v, " ", lt[0]) : D.push("M", yt[0], "A", I, ",", I, " 0 1,", v, " ", lt[0]);
       } else
         D.push("M", P, ",", _);
       if (q != null) {
-        var _t = Te([P, _], [q, R], l, -F, M), vn = Te([z, T], w == null ? [P, _] : [w, S], l, -F, M);
-        d === F ? D.push("L", vn[0], "A", F, ",", F, " 0 0,", v, " ", vn[1], "A", l, ",", l, " 0 ", M ^ Ne(vn[1][0], vn[1][1], _t[1][0], _t[1][1]), ",", 1 - M, " ", _t[1], "A", F, ",", F, " 0 0,", v, " ", _t[0]) : D.push("L", vn[0], "A", F, ",", F, " 0 0,", v, " ", _t[0]);
+        var _t = Te([P, _], [q, L], l, -F, M), mn = Te([z, T], w == null ? [P, _] : [w, S], l, -F, M);
+        d === F ? D.push("L", mn[0], "A", F, ",", F, " 0 0,", v, " ", mn[1], "A", l, ",", l, " 0 ", M ^ Ne(mn[1][0], mn[1][1], _t[1][0], _t[1][1]), ",", 1 - M, " ", _t[1], "A", F, ",", F, " 0 0,", v, " ", _t[0]) : D.push("L", mn[0], "A", F, ",", F, " 0 0,", v, " ", _t[0]);
       } else
         D.push("L", z, ",", T);
     } else
-      D.push("M", P, ",", _), w != null && D.push("A", c, ",", c, " 0 ", A, ",", M, " ", w, ",", S), D.push("L", z, ",", T), q != null && D.push("A", l, ",", l, " 0 ", C, ",", 1 - M, " ", q, ",", R);
+      D.push("M", P, ",", _), w != null && D.push("A", c, ",", c, " 0 ", A, ",", M, " ", w, ",", S), D.push("L", z, ",", T), q != null && D.push("A", l, ",", l, " 0 ", C, ",", 1 - M, " ", q, ",", L);
     return D.push("Z"), D.join("");
   }
   function s(l, c) {
@@ -5967,7 +5967,7 @@ function eh(t) {
 function rh(t) {
   return t.outerRadius;
 }
-function Ll(t) {
+function Rl(t) {
   return t.startAngle;
 }
 function Cl(t) {
@@ -5980,11 +5980,11 @@ function Ne(t, n, e, r) {
   return (t - e) * n - (n - r) * t > 0 ? 0 : 1;
 }
 function Te(t, n, e, r, i) {
-  var a = t[0] - n[0], u = t[1] - n[1], o = (i ? r : -r) / Math.sqrt(a * a + u * u), s = o * u, l = -o * a, c = t[0] + s, f = t[1] + l, h = n[0] + s, g = n[1] + l, M = (c + h) / 2, d = (f + g) / 2, v = h - c, m = g - f, b = v * v + m * m, y = e - r, x = c * g - h * f, P = (m < 0 ? -1 : 1) * Math.sqrt(Math.max(0, y * y * b - x * x)), _ = (x * m - v * P) / b, w = (-x * v - m * P) / b, S = (x * m + v * P) / b, z = (-x * v + m * P) / b, T = _ - M, q = w - d, R = S - M, D = z - d;
-  return T * T + q * q > R * R + D * D && (_ = S, w = z), [[_ - s, w - l], [_ * e / y, w * e / y]];
+  var a = t[0] - n[0], u = t[1] - n[1], o = (i ? r : -r) / Math.sqrt(a * a + u * u), s = o * u, l = -o * a, c = t[0] + s, f = t[1] + l, h = n[0] + s, g = n[1] + l, M = (c + h) / 2, d = (f + g) / 2, v = h - c, m = g - f, b = v * v + m * m, y = e - r, x = c * g - h * f, P = (m < 0 ? -1 : 1) * Math.sqrt(Math.max(0, y * y * b - x * x)), _ = (x * m - v * P) / b, w = (-x * v - m * P) / b, S = (x * m + v * P) / b, z = (-x * v + m * P) / b, T = _ - M, q = w - d, L = S - M, D = z - d;
+  return T * T + q * q > L * L + D * D && (_ = S, w = z), [[_ - s, w - l], [_ * e / y, w * e / y]];
 }
 function Dl(t) {
-  var n = Bn, e = pe, r = he, i = It, a = i.key, u = 0.7;
+  var n = Yn, e = pe, r = he, i = It, a = i.key, u = 0.7;
   function o(s) {
     var l = [], c = [], f = -1, h = s.length, g, M = J(n), d = J(e);
     function v() {
@@ -6080,7 +6080,7 @@ function Xi(t, n) {
 function jl(t) {
   if (t.length < 3)
     return It(t);
-  var n = 1, e = t.length, r = t[0], i = r[0], a = r[1], u = [i, i, i, (r = t[1])[0]], o = [a, a, a, r[1]], s = [i, ",", a, "L", Nt(hn, u), ",", Nt(hn, o)];
+  var n = 1, e = t.length, r = t[0], i = r[0], a = r[1], u = [i, i, i, (r = t[1])[0]], o = [a, a, a, r[1]], s = [i, ",", a, "L", Nt(gn, u), ",", Nt(gn, o)];
   for (t.push(t[e - 1]); ++n <= e; )
     r = t[n], u.shift(), u.push(r[0]), o.shift(), o.push(r[1]), $i(s, u, o);
   return t.pop(), s.push("L", r), s.join("");
@@ -6090,14 +6090,14 @@ function lh(t) {
     return It(t);
   for (var n = [], e = -1, r = t.length, i, a = [0], u = [0]; ++e < 3; )
     i = t[e], a.push(i[0]), u.push(i[1]);
-  for (n.push(Nt(hn, a) + "," + Nt(hn, u)), --e; ++e < r; )
+  for (n.push(Nt(gn, a) + "," + Nt(gn, u)), --e; ++e < r; )
     i = t[e], a.shift(), a.push(i[0]), u.shift(), u.push(i[1]), $i(n, a, u);
   return n.join("");
 }
 function ch(t) {
   for (var n, e = -1, r = t.length, i = r + 4, a, u = [], o = []; ++e < 4; )
     a = t[e % r], u.push(a[0]), o.push(a[1]);
-  for (n = [Nt(hn, u), ",", Nt(hn, o)], --e; ++e < i; )
+  for (n = [Nt(gn, u), ",", Nt(gn, o)], --e; ++e < i; )
     a = t[e % r], u.shift(), u.push(a[0]), o.shift(), o.push(a[1]), $i(n, u, o);
   return n.join("");
 }
@@ -6111,9 +6111,9 @@ function fh(t, n) {
 function Nt(t, n) {
   return t[0] * n[0] + t[1] * n[1] + t[2] * n[2] + t[3] * n[3];
 }
-var bu = [0, 2 / 3, 1 / 3, 0], xu = [0, 1 / 3, 2 / 3, 0], hn = [0, 1 / 6, 2 / 3, 1 / 6];
+var bu = [0, 2 / 3, 1 / 3, 0], xu = [0, 1 / 3, 2 / 3, 0], gn = [0, 1 / 6, 2 / 3, 1 / 6];
 function $i(t, n, e) {
-  t.push("C", Nt(bu, n), ",", Nt(bu, e), ",", Nt(xu, n), ",", Nt(xu, e), ",", Nt(hn, n), ",", Nt(hn, e));
+  t.push("C", Nt(bu, n), ",", Nt(bu, e), ",", Nt(xu, n), ",", Nt(xu, e), ",", Nt(gn, n), ",", Nt(gn, e));
 }
 function za(t, n) {
   return (n[1] - t[1]) / (n[0] - t[0]);
@@ -6143,7 +6143,7 @@ function Ol(t) {
   return t;
 }
 function Fl(t) {
-  var n = Bn, e = Bn, r = 0, i = pe, a = he, u = It, o = u.key, s = u, l = "L", c = 0.7;
+  var n = Yn, e = Yn, r = 0, i = pe, a = he, u = It, o = u.key, s = u, l = "L", c = 0.7;
   function f(h) {
     var g = [], M = [], d = [], v = -1, m = h.length, b, y = J(n), x = J(r), P = n === e ? function() {
       return w;
@@ -6187,7 +6187,7 @@ p.svg.area.radial = function() {
   return t.radius = t.x, delete t.x, t.innerRadius = t.x0, delete t.x0, t.outerRadius = t.x1, delete t.x1, t.angle = t.y, delete t.y, t.startAngle = t.y0, delete t.y0, t.endAngle = t.y1, delete t.y1, t;
 };
 p.svg.chord = function() {
-  var t = Fi, n = Ui, e = dh, r = Ll, i = Cl;
+  var t = Fi, n = Ui, e = dh, r = Rl, i = Cl;
   function a(c, f) {
     var h = u(this, t, c, f), g = u(this, n, c, f);
     return "M" + h.p0 + s(h.r, h.p1, h.a1 - h.a0) + (o(h, g) ? l(h.r, h.p1, h.r, h.p0) : l(h.r, h.p1, g.r, g.p0) + s(g.r, g.p1, g.a1 - g.a0) + l(g.r, g.p1, h.r, h.p0)) + "Z";
@@ -6297,18 +6297,18 @@ var Hl = p.map({
     return "M" + -n + "," + -n + "L" + n + "," + -n + " " + n + "," + n + " " + -n + "," + n + "Z";
   },
   "triangle-down": function(t) {
-    var n = Math.sqrt(t / Re), e = n * Re / 2;
+    var n = Math.sqrt(t / Le), e = n * Le / 2;
     return "M0," + e + "L" + n + "," + -e + " " + -n + "," + -e + "Z";
   },
   "triangle-up": function(t) {
-    var n = Math.sqrt(t / Re), e = n * Re / 2;
+    var n = Math.sqrt(t / Le), e = n * Le / 2;
     return "M0," + -e + "L" + n + "," + e + " " + -n + "," + e + "Z";
   }
 });
 p.svg.symbolTypes = Hl.keys();
-var Re = Math.sqrt(3), Su = Math.tan(30 * Y);
+var Le = Math.sqrt(3), Su = Math.tan(30 * Y);
 W.transition = function(t) {
-  for (var n = Sn || ++Yl, e = Ki(t), r = [], i, a, u = Ye || {
+  for (var n = kn || ++Yl, e = Ki(t), r = [], i, a, u = Ye || {
     time: Date.now(),
     ease: Xf,
     delay: 0,
@@ -6333,13 +6333,13 @@ function Bl(t) {
 function Me(t, n, e) {
   return xr(t, it), t.namespace = n, t.id = e, t;
 }
-var it = [], Yl = 0, Sn, Ye;
+var it = [], Yl = 0, kn, Ye;
 it.call = W.call;
 it.empty = W.empty;
 it.node = W.node;
 it.size = W.size;
 p.transition = function(t, n) {
-  return t && t.transition ? Sn ? t.transition(n) : t : p.selection().transition(t);
+  return t && t.transition ? kn ? t.transition(n) : t : p.selection().transition(t);
 };
 p.transition.prototype = it;
 it.select = function(t) {
@@ -6376,7 +6376,7 @@ it.filter = function(t) {
 };
 it.tween = function(t, n) {
   var e = this.id, r = this.namespace;
-  return arguments.length < 2 ? this.node()[r][e].tween.get(t) : Wt(this, n == null ? function(i) {
+  return arguments.length < 2 ? this.node()[r][e].tween.get(t) : Kt(this, n == null ? function(i) {
     i[r][e].tween.remove(t);
   } : function(i) {
     i[r][e].tween.set(t, n);
@@ -6384,7 +6384,7 @@ it.tween = function(t, n) {
 };
 function Wi(t, n, e, r) {
   var i = t.id, a = t.namespace;
-  return Wt(t, typeof e == "function" ? function(u, o, s) {
+  return Kt(t, typeof e == "function" ? function(u, o, s) {
     u[a][i].tween.set(n, r(e.call(u, u.__data__, o, s)));
   } : (e = r(e), function(u) {
     u[a][i].tween.set(n, e);
@@ -6453,7 +6453,7 @@ it.style = function(t, n, e) {
   }
   function a(u) {
     return u == null ? i : (u += "", function() {
-      var o = dn(this).getComputedStyle(this, null).getPropertyValue(t), s;
+      var o = Mn(this).getComputedStyle(this, null).getPropertyValue(t), s;
       return o !== u && (s = Rn(o, u), function(l) {
         this.style.setProperty(t, s(l), e);
       });
@@ -6464,7 +6464,7 @@ it.style = function(t, n, e) {
 it.styleTween = function(t, n, e) {
   arguments.length < 3 && (e = "");
   function r(i, a) {
-    var u = n.call(this, i, a, dn(this).getComputedStyle(this, null).getPropertyValue(t));
+    var u = n.call(this, i, a, Mn(this).getComputedStyle(this, null).getPropertyValue(t));
     return u && function(o) {
       this.style.setProperty(t, u(o), e);
     };
@@ -6488,13 +6488,13 @@ it.remove = function() {
 };
 it.ease = function(t) {
   var n = this.id, e = this.namespace;
-  return arguments.length < 1 ? this.node()[e][n].ease : (typeof t != "function" && (t = p.ease.apply(p, arguments)), Wt(this, function(r) {
+  return arguments.length < 1 ? this.node()[e][n].ease : (typeof t != "function" && (t = p.ease.apply(p, arguments)), Kt(this, function(r) {
     r[e][n].ease = t;
   }));
 };
 it.delay = function(t) {
   var n = this.id, e = this.namespace;
-  return arguments.length < 1 ? this.node()[e][n].delay : Wt(this, typeof t == "function" ? function(r, i, a) {
+  return arguments.length < 1 ? this.node()[e][n].delay : Kt(this, typeof t == "function" ? function(r, i, a) {
     r[e][n].delay = +t.call(r, r.__data__, i, a);
   } : (t = +t, function(r) {
     r[e][n].delay = t;
@@ -6502,7 +6502,7 @@ it.delay = function(t) {
 };
 it.duration = function(t) {
   var n = this.id, e = this.namespace;
-  return arguments.length < 1 ? this.node()[e][n].duration : Wt(this, typeof t == "function" ? function(r, i, a) {
+  return arguments.length < 1 ? this.node()[e][n].duration : Kt(this, typeof t == "function" ? function(r, i, a) {
     r[e][n].duration = Math.max(1, t.call(r, r.__data__, i, a));
   } : (t = Math.max(1, t), function(r) {
     r[e][n].duration = t;
@@ -6511,16 +6511,16 @@ it.duration = function(t) {
 it.each = function(t, n) {
   var e = this.id, r = this.namespace;
   if (arguments.length < 2) {
-    var i = Ye, a = Sn;
+    var i = Ye, a = kn;
     try {
-      Sn = e, Wt(this, function(u, o, s) {
+      kn = e, Kt(this, function(u, o, s) {
         Ye = u[r][e], t.call(u, u.__data__, o, s);
       });
     } finally {
-      Ye = i, Sn = a;
+      Ye = i, kn = a;
     }
   } else
-    Wt(this, function(u) {
+    Kt(this, function(u) {
       var o = u[r][e];
       (o.event || (o.event = p.dispatch("start", "end", "interrupt"))).on(t, n);
     });
@@ -6574,7 +6574,7 @@ function Nr(t, n, e, r, i) {
       return u.event && u.event.end.call(t, t.__data__, n), --a.count ? delete a[r] : delete t[e], 1;
   }
   u || (o = i.time, s = rr(h, 0, o), u = a[r] = {
-    tween: new $t(),
+    tween: new Wt(),
     time: o,
     timer: s,
     delay: i.delay,
@@ -6589,8 +6589,8 @@ p.svg.axis = function() {
     l.each(function() {
       var c = p.select(this), f = this.__chart__ || t, h = this.__chart__ = t.copy(), g = u ?? (h.ticks ? h.ticks.apply(h, a) : h.domain()), M = o ?? (h.tickFormat ? h.tickFormat.apply(h, a) : ot), d = c.selectAll(".tick").data(g, h), v = d.enter().insert("g", ".domain").attr("class", "tick").style("opacity", O), m = p.transition(d.exit()).style("opacity", O).remove(), b = p.transition(d.order()).style("opacity", 1), y = Math.max(e, 0) + i, x, P = He(h), _ = c.selectAll(".domain").data([0]), w = (_.enter().append("path").attr("class", "domain"), p.transition(_));
       v.append("line"), v.append("text");
-      var S = v.select("line"), z = b.select("line"), T = d.select("text").text(M), q = v.select("text"), R = b.select("text"), D = n === "top" || n === "left" ? -1 : 1, A, L, C, N;
-      if (n === "bottom" || n === "top" ? (x = wh, A = "x", C = "y", L = "x2", N = "y2", T.attr("dy", D < 0 ? "0em" : ".71em").style("text-anchor", "middle"), w.attr("d", "M" + P[0] + "," + D * r + "V0H" + P[1] + "V" + D * r)) : (x = bh, A = "y", C = "x", L = "y2", N = "x2", T.attr("dy", ".32em").style("text-anchor", D < 0 ? "end" : "start"), w.attr("d", "M" + D * r + "," + P[0] + "H0V" + P[1] + "H" + D * r)), S.attr(N, D * e), q.attr(C, D * y), z.attr(L, 0).attr(N, D * e), R.attr(A, 0).attr(C, D * y), h.rangeBand) {
+      var S = v.select("line"), z = b.select("line"), T = d.select("text").text(M), q = v.select("text"), L = b.select("text"), D = n === "top" || n === "left" ? -1 : 1, A, R, C, N;
+      if (n === "bottom" || n === "top" ? (x = wh, A = "x", C = "y", R = "x2", N = "y2", T.attr("dy", D < 0 ? "0em" : ".71em").style("text-anchor", "middle"), w.attr("d", "M" + P[0] + "," + D * r + "V0H" + P[1] + "V" + D * r)) : (x = bh, A = "y", C = "x", R = "y2", N = "x2", T.attr("dy", ".32em").style("text-anchor", D < 0 ? "end" : "start"), w.attr("d", "M" + D * r + "," + P[0] + "H0V" + P[1] + "H" + D * r)), S.attr(N, D * e), q.attr(C, D * y), z.attr(R, 0).attr(N, D * e), L.attr(A, 0).attr(C, D * y), h.rangeBand) {
         var I = h, F = I.rangeBand() / 2;
         f = h = function(H) {
           return I(H) + F;
@@ -6669,7 +6669,7 @@ p.svg.brush = function() {
         i: a,
         j: u
       }, b = this.__chart__ || m;
-      this.__chart__ = m, Sn ? p.select(this).transition().each("start.brush", function() {
+      this.__chart__ = m, kn ? p.select(this).transition().each("start.brush", function() {
         a = b.i, u = b.j, r = b.x, i = b.y, v({
           type: "brushstart"
         });
@@ -6710,22 +6710,22 @@ p.svg.brush = function() {
     d.select(".extent").attr("y", i[0]), d.selectAll(".extent,.e>rect,.w>rect").attr("height", i[1] - i[0]);
   }
   function M() {
-    var d = this, v = p.select(p.event.target), m = t.of(d, arguments), b = p.select(d), y = v.datum(), x = !/^(n|s)$/.test(y) && n, P = !/^(e|w)$/.test(y) && e, _ = v.classed("extent"), w = We(d), S, z = p.mouse(d), T, q = p.select(dn(d)).on("keydown.brush", A).on("keyup.brush", L);
+    var d = this, v = p.select(p.event.target), m = t.of(d, arguments), b = p.select(d), y = v.datum(), x = !/^(n|s)$/.test(y) && n, P = !/^(e|w)$/.test(y) && e, _ = v.classed("extent"), w = We(d), S, z = p.mouse(d), T, q = p.select(Mn(d)).on("keydown.brush", A).on("keyup.brush", R);
     if (p.event.changedTouches ? q.on("touchmove.brush", C).on("touchend.brush", I) : q.on("mousemove.brush", C).on("mouseup.brush", I), b.interrupt().selectAll("*").interrupt(), _)
       z[0] = r[0] - z[0], z[1] = i[0] - z[1];
     else if (y) {
-      var R = +/w$/.test(y), D = +/^n/.test(y);
-      T = [r[1 - R] - z[0], i[1 - D] - z[1]], z[0] = r[R], z[1] = i[D];
+      var L = +/w$/.test(y), D = +/^n/.test(y);
+      T = [r[1 - L] - z[0], i[1 - D] - z[1]], z[0] = r[L], z[1] = i[D];
     } else
       p.event.altKey && (S = z.slice());
     b.style("pointer-events", "none").selectAll(".resize").style("display", null), p.select("body").style("cursor", v.style("cursor")), m({
       type: "brushstart"
     }), C();
     function A() {
-      p.event.keyCode == 32 && (_ || (S = null, z[0] -= r[1], z[1] -= i[1], _ = 2), rn());
+      p.event.keyCode == 32 && (_ || (S = null, z[0] -= r[1], z[1] -= i[1], _ = 2), an());
     }
-    function L() {
-      p.event.keyCode == 32 && _ == 2 && (z[0] += r[1], z[1] += i[1], _ = 0, rn());
+    function R() {
+      p.event.keyCode == 32 && _ == 2 && (z[0] += r[1], z[1] += i[1], _ = 0, an());
     }
     function C() {
       var F = p.mouse(d), H = !1;
@@ -6779,7 +6779,7 @@ to.parse = function(t) {
   return isNaN(n) ? null : n;
 };
 to.toString = Vl.toString;
-U.second = Tn(function(t) {
+U.second = Ln(function(t) {
   return new ct(Math.floor(t / 1e3) * 1e3);
 }, function(t, n) {
   t.setTime(t.getTime() + Math.floor(n) * 1e3);
@@ -6788,7 +6788,7 @@ U.second = Tn(function(t) {
 });
 U.seconds = U.second.range;
 U.seconds.utc = U.second.utc.range;
-U.minute = Tn(function(t) {
+U.minute = Ln(function(t) {
   return new ct(Math.floor(t / 6e4) * 6e4);
 }, function(t, n) {
   t.setTime(t.getTime() + Math.floor(n) * 6e4);
@@ -6797,7 +6797,7 @@ U.minute = Tn(function(t) {
 });
 U.minutes = U.minute.range;
 U.minutes.utc = U.minute.utc.range;
-U.hour = Tn(function(t) {
+U.hour = Ln(function(t) {
   var n = t.getTimezoneOffset() / 60;
   return new ct((Math.floor(t / 36e5 - n) + n) * 36e5);
 }, function(t, n) {
@@ -6807,7 +6807,7 @@ U.hour = Tn(function(t) {
 });
 U.hours = U.hour.range;
 U.hours.utc = U.hour.utc.range;
-U.month = Tn(function(t) {
+U.month = Ln(function(t) {
   return t = U.day(t), t.setDate(1), t;
 }, function(t, n) {
   t.setMonth(t.getMonth() + n);
@@ -6821,49 +6821,49 @@ function no(t, n, e) {
     return t(a);
   }
   r.invert = function(a) {
-    return _n(t.invert(a));
+    return wn(t.invert(a));
   }, r.domain = function(a) {
-    return arguments.length ? (t.domain(a), r) : t.domain().map(_n);
+    return arguments.length ? (t.domain(a), r) : t.domain().map(wn);
   };
   function i(a, u) {
-    var o = a[1] - a[0], s = o / u, l = p.bisect(Le, s);
-    return l == Le.length ? [n.year, Vn(a.map(function(c) {
+    var o = a[1] - a[0], s = o / u, l = p.bisect(Re, s);
+    return l == Re.length ? [n.year, Zn(a.map(function(c) {
       return c / 31536e6;
-    }), u)[2]] : l ? n[s / Le[l - 1] < Le[l] / s ? l - 1 : l] : [kh, Vn(a, u)[2]];
+    }), u)[2]] : l ? n[s / Re[l - 1] < Re[l] / s ? l - 1 : l] : [kh, Zn(a, u)[2]];
   }
   return r.nice = function(a, u) {
-    var o = r.domain(), s = Qn(o), l = a == null ? i(s, 10) : typeof a == "number" && i(s, a);
+    var o = r.domain(), s = Vn(o), l = a == null ? i(s, 10) : typeof a == "number" && i(s, a);
     l && (a = l[0], u = l[1]);
     function c(f) {
-      return !isNaN(f) && !a.range(f, _n(+f + 1), u).length;
+      return !isNaN(f) && !a.range(f, wn(+f + 1), u).length;
     }
     return r.domain(vr(o, u > 1 ? {
       floor: function(f) {
         for (; c(f = a.floor(f)); )
-          f = _n(f - 1);
+          f = wn(f - 1);
         return f;
       },
       ceil: function(f) {
         for (; c(f = a.ceil(f)); )
-          f = _n(+f + 1);
+          f = wn(+f + 1);
         return f;
       }
     } : a));
   }, r.ticks = function(a, u) {
-    var o = Qn(r.domain()), s = a == null ? i(o, 10) : typeof a == "number" ? i(o, a) : !a.range && [{
+    var o = Vn(r.domain()), s = a == null ? i(o, 10) : typeof a == "number" ? i(o, a) : !a.range && [{
       range: a
     }, u];
-    return s && (a = s[0], u = s[1]), a.range(o[0], _n(+o[1] + 1), u < 1 ? 1 : u);
+    return s && (a = s[0], u = s[1]), a.range(o[0], wn(+o[1] + 1), u < 1 ? 1 : u);
   }, r.tickFormat = function() {
     return e;
   }, r.copy = function() {
     return no(t.copy(), n, e);
   }, Hi(r, t);
 }
-function _n(t) {
+function wn(t) {
   return new Date(t);
 }
-var Le = [1e3, 5e3, 15e3, 3e4, 6e4, 3e5, 9e5, 18e5, 36e5, 108e5, 216e5, 432e5, 864e5, 1728e5, 6048e5, 2592e6, 7776e6, 31536e6], eo = [[U.second, 1], [U.second, 5], [U.second, 15], [U.second, 30], [U.minute, 1], [U.minute, 5], [U.minute, 15], [U.minute, 30], [U.hour, 1], [U.hour, 3], [U.hour, 6], [U.hour, 12], [U.day, 1], [U.day, 2], [U.week, 1], [U.month, 1], [U.month, 3], [U.year, 1]], Sh = Ji.multi([[".%L", function(t) {
+var Re = [1e3, 5e3, 15e3, 3e4, 6e4, 3e5, 9e5, 18e5, 36e5, 108e5, 216e5, 432e5, 864e5, 1728e5, 6048e5, 2592e6, 7776e6, 31536e6], eo = [[U.second, 1], [U.second, 5], [U.second, 15], [U.second, 30], [U.minute, 1], [U.minute, 5], [U.minute, 15], [U.minute, 30], [U.hour, 1], [U.hour, 3], [U.hour, 6], [U.hour, 12], [U.day, 1], [U.day, 2], [U.week, 1], [U.month, 1], [U.month, 3], [U.year, 1]], Sh = Ji.multi([[".%L", function(t) {
   return t.getMilliseconds();
 }], [":%S", function(t) {
   return t.getSeconds();
@@ -6879,7 +6879,7 @@ var Le = [1e3, 5e3, 15e3, 3e4, 6e4, 3e5, 9e5, 18e5, 36e5, 108e5, 216e5, 432e5, 8
   return t.getMonth();
 }], ["%Y", he]]), kh = {
   range: function(t, n, e) {
-    return p.range(Math.ceil(t / e) * e, +n, e).map(_n);
+    return p.range(Math.ceil(t / e) * e, +n, e).map(wn);
   },
   floor: ot,
   ceil: ot
@@ -6909,7 +6909,7 @@ Zl.year = U.year.utc;
 U.scale.utc = function() {
   return no(p.scale.linear(), Zl, Ph);
 };
-p.text = Li(function(t) {
+p.text = Ri(function(t) {
   return t.responseText;
 });
 p.json = function(t, n) {
@@ -6925,7 +6925,7 @@ function zh(t) {
   var n = dt.createRange();
   return n.selectNode(dt.body), n.createContextualFragment(t.responseText);
 }
-p.xml = Li(function(t) {
+p.xml = Ri(function(t) {
   return t.responseXML;
 });
 var ue = Math.PI / 180, na = 180 / Math.PI;
@@ -7072,7 +7072,7 @@ function Th(t) {
     };
   }, i;
 }
-const un = 1e-6, Rh = un * un, xt = Math.PI, Na = xt / 2, Lh = xt / 180, Ch = 180 / xt;
+const sn = 1e-6, Lh = sn * sn, xt = Math.PI, Na = xt / 2, Rh = xt / 180, Ch = 180 / xt;
 function Dh(t) {
   return t ? t / Math.sin(t) : 1;
 }
@@ -7113,7 +7113,7 @@ function Wl(t) {
     do {
       var c = 0.5 * o, f = Math.cos(c), h = Math.sin(c), g = Math.tan(c), M = Math.log(1 / f);
       o -= l = (2 / g * M - e * g - u) / (-M / (h * h) + 1 - e / (2 * f * f));
-    } while (Math.abs(l) > un && --s > 0);
+    } while (Math.abs(l) > sn && --s > 0);
     var d = Math.sin(o);
     return [Math.atan2(i * d, u * Math.cos(o)), Xl(a * d / u)];
   }, r;
@@ -7129,7 +7129,7 @@ function ao(t, n) {
   return [2 * e * Math.sin(t) * r, Math.sin(n) * r];
 }
 ao.invert = function(t, n) {
-  if (t * t + 4 * n * n > xt * xt + un)
+  if (t * t + 4 * n * n > xt * xt + sn)
     return;
   let e = t, r = n, i = 25;
   do {
@@ -7138,7 +7138,7 @@ ao.invert = function(t, n) {
       break;
     var S = (b * x - m * _) / w, z = (m * P - b * y) / w;
     e -= S, r -= z;
-  } while ((Math.abs(S) > un || Math.abs(z) > un) && --i > 0);
+  } while ((Math.abs(S) > sn || Math.abs(z) > sn) && --i > 0);
   return [e, r];
 };
 function Kl(t) {
@@ -7155,7 +7155,7 @@ function Kl(t) {
     do {
       var h = Math.cos(l), g = Math.sin(l), M = Math.cos(c), d = Math.sin(c), v = 1 + M, m = v * g - o, b = a + d * e - v * n * h - s, y = 0.5 * v * h, x = -g * d, P = 0.5 * n * v * g, _ = e * M + n * h * d, w = x * P - _ * y, S = 0.5 * (b * x - m * _) / w, z = (m * P - b * y) / w;
       l -= S, c -= z;
-    } while ((Math.abs(S) > un || Math.abs(z) > un) && --f > 0);
+    } while ((Math.abs(S) > sn || Math.abs(z) > sn) && --f > 0);
     return r * c > -Math.atan2(Math.cos(l), i) - 1e-3 ? [l * 2, c] : null;
   }, u;
 }
@@ -7170,7 +7170,7 @@ function Gh() {
       for (var c = n * -180; n * c < 180; c += n * 90)
         l.point(c, n * 90);
       for (; n * (c -= t) >= -180; )
-        l.point(c, n * -Math.atan2(Math.cos(c * Lh / 2), e) * Ch);
+        l.point(c, n * -Math.atan2(Math.cos(c * Rh / 2), e) * Ch);
       l.lineEnd(), l.polygonEnd();
     }, s;
   }, i;
@@ -7197,7 +7197,7 @@ oo.invert = function(t, n) {
   do {
     var o = Math.cos(r / 2), s = Math.tan(r / 2);
     r -= a = (e * (r - xt / 4) - Math.log(s) - u) / (e - 0.5 * o * o / s);
-  } while (Math.abs(a) > Rh && --i > 0);
+  } while (Math.abs(a) > Lh && --i > 0);
   return [t / (Math.cos(r) * (e - 1 / Math.sin(r))), yr(n) * r];
 };
 p.geo.project = function(t, n) {
@@ -7441,11 +7441,11 @@ p.geo.baker = function() {
   return Z(oo);
 };
 p.geo.baker.raw = oo;
-var Ru = p.geo.azimuthalEquidistant.raw;
+var Lu = p.geo.azimuthalEquidistant.raw;
 function tc(t) {
   var n = 2 * E / t;
   function e(r, i) {
-    var a = Ru(r, i);
+    var a = Lu(r, i);
     if (Math.abs(r) > j) {
       var u = Math.atan2(a[1], a[0]), o = Math.sqrt(a[0] * a[0] + a[1] * a[1]), s = n * Math.round((u - j) / n) + j, l = Math.atan2(Math.sin(u -= s), 2 - Math.cos(u));
       u = s + X(E / o * Math.sin(l)) - l, a[0] = o * Math.cos(u), a[1] = o * Math.sin(u);
@@ -7458,7 +7458,7 @@ function tc(t) {
       var u = Math.atan2(i, r), o = n * Math.round((u - j) / n) + j, s = u > o ? -1 : 1, l = a * Math.cos(o - u), c = 1 / Math.tan(s * Math.acos((l - E) / Math.sqrt(E * (E - 2 * l) + a * a)));
       u = o + 2 * Math.atan((c + s * Math.sqrt(c * c - 3)) / 3), r = a * Math.cos(u), i = a * Math.sin(u);
     }
-    return Ru.invert(r, i);
+    return Lu.invert(r, i);
   }, e;
 }
 function Zh() {
@@ -7495,10 +7495,10 @@ function so(t, n, e) {
     return [a / (t * Math.cos(o)), X((2 * o + Math.sin(2 * o)) / e)];
   }, i;
 }
-var Xh = nc(E), Zn = so(Math.SQRT2 / j, Math.SQRT2, E);
+var Xh = nc(E), Xn = so(Math.SQRT2 / j, Math.SQRT2, E);
 (p.geo.mollweide = function() {
-  return Z(Zn);
-}).raw = Zn;
+  return Z(Xn);
+}).raw = Xn;
 function Ta(t, n) {
   var e = 2.00276, r = Xh(n);
   return [e * t / (1 / Math.cos(n) + 1.11072 / Math.cos(r)), (n + Math.SQRT2 * Math.sin(r)) / e];
@@ -7519,18 +7519,18 @@ function Kn(t) {
     return arguments.length ? e(n = i * E / 180) : n / E * 180;
   }, r;
 }
-function gn(t, n) {
+function pn(t, n) {
   return [t * Math.cos(n), n];
 }
-gn.invert = function(t, n) {
+pn.invert = function(t, n) {
   return [t / Math.cos(n), n];
 };
 (p.geo.sinusoidal = function() {
-  return Z(gn);
-}).raw = gn;
-function Lu(t) {
+  return Z(pn);
+}).raw = pn;
+function Ru(t) {
   if (!t)
-    return gn;
+    return pn;
   var n = 1 / Math.tan(t);
   function e(r, i) {
     var a = n + t - i, u = a && r * Math.cos(i) / a;
@@ -7542,8 +7542,8 @@ function Lu(t) {
   }, e;
 }
 (p.geo.bonne = function() {
-  return Kn(Lu).parallel(45);
-}).raw = Lu;
+  return Kn(Ru).parallel(45);
+}).raw = Ru;
 function Cu(t) {
   var n = Math.sin(t);
   function e(r, i) {
@@ -7622,17 +7622,17 @@ function Kh(t) {
   return [t[0] * mt, t[1] * mt];
 }
 (p.geo.chamberlin = $h).raw = ec;
-function Ra(t, n) {
+function La(t, n) {
   var e = st(1 - Math.sin(n));
   return [2 / jt * t * e, jt * (1 - e)];
 }
-Ra.invert = function(t, n) {
+La.invert = function(t, n) {
   var e = (e = n / jt - 1) * e;
   return [e > 0 ? t * Math.sqrt(E / e) / 2 : 0, X(1 - e)];
 };
 (p.geo.collignon = function() {
-  return Z(Ra);
-}).raw = Ra;
+  return Z(La);
+}).raw = La;
 function ju(t) {
   var n = Math.tan(t);
   function e(r, i) {
@@ -7649,17 +7649,17 @@ function ju(t) {
 (p.geo.craig = function() {
   return Kn(ju);
 }).raw = ju;
-function La(t, n) {
+function Ra(t, n) {
   var e = Math.sqrt(3);
   return [e * t * (2 * Math.cos(2 * n / 3) - 1) / jt, e * jt * Math.sin(n / 3)];
 }
-La.invert = function(t, n) {
+Ra.invert = function(t, n) {
   var e = Math.sqrt(3), r = 3 * X(n / (e * jt));
   return [jt * t / (e * (2 * Math.cos(2 * r / 3) - 1)), r];
 };
 (p.geo.craster = function() {
-  return Z(La);
-}).raw = La;
+  return Z(Ra);
+}).raw = Ra;
 function Ou(t) {
   var n = Math.cos(t);
   function e(r, i) {
@@ -7766,7 +7766,7 @@ Ua.invert = function(t, n) {
   var r = e[0], i = e[1], a = 20;
   t /= _r, n /= _r;
   do {
-    var u = r / 2, o = i / 2, s = Math.sin(u), l = Math.cos(u), c = Math.sin(o), f = Math.cos(o), h = Math.cos(i), g = Math.sqrt(h), M = c / (f + Math.SQRT2 * l * g), d = M * M, v = Math.sqrt(2 / (1 + d)), m = Math.SQRT2 * f + (l + s) * g, b = Math.SQRT2 * f + (l - s) * g, y = m / b, x = Math.sqrt(y), P = x - 1 / x, _ = x + 1 / x, w = v * P - 2 * Math.log(x) - t, S = v * M * _ - 2 * Math.atan(M) - n, z = c && Math.SQRT1_2 * g * s * d / c, T = (Math.SQRT2 * l * f + g) / (2 * (f + Math.SQRT2 * l * g) * (f + Math.SQRT2 * l * g) * g), q = -0.5 * M * v * v * v, R = q * z, D = q * T, A = (A = 2 * f + Math.SQRT2 * g * (l - s)) * A * x, L = (Math.SQRT2 * l * f * g + h) / A, C = -(Math.SQRT2 * s * c) / (g * A), N = P * R - 2 * L / x + v * (L + L / y), I = P * D - 2 * C / x + v * (C + C / y), F = M * _ * R - 2 * z / (1 + d) + v * _ * z + v * M * (L - L / y), H = M * _ * D - 2 * T / (1 + d) + v * _ * T + v * M * (C - C / y), B = I * F - H * N;
+    var u = r / 2, o = i / 2, s = Math.sin(u), l = Math.cos(u), c = Math.sin(o), f = Math.cos(o), h = Math.cos(i), g = Math.sqrt(h), M = c / (f + Math.SQRT2 * l * g), d = M * M, v = Math.sqrt(2 / (1 + d)), m = Math.SQRT2 * f + (l + s) * g, b = Math.SQRT2 * f + (l - s) * g, y = m / b, x = Math.sqrt(y), P = x - 1 / x, _ = x + 1 / x, w = v * P - 2 * Math.log(x) - t, S = v * M * _ - 2 * Math.atan(M) - n, z = c && Math.SQRT1_2 * g * s * d / c, T = (Math.SQRT2 * l * f + g) / (2 * (f + Math.SQRT2 * l * g) * (f + Math.SQRT2 * l * g) * g), q = -0.5 * M * v * v * v, L = q * z, D = q * T, A = (A = 2 * f + Math.SQRT2 * g * (l - s)) * A * x, R = (Math.SQRT2 * l * f * g + h) / A, C = -(Math.SQRT2 * s * c) / (g * A), N = P * L - 2 * R / x + v * (R + R / y), I = P * D - 2 * C / x + v * (C + C / y), F = M * _ * L - 2 * z / (1 + d) + v * _ * z + v * M * (R - R / y), H = M * _ * D - 2 * T / (1 + d) + v * _ * T + v * M * (C - C / y), B = I * F - H * N;
     if (!B)
       break;
     var $ = (S * I - w * H) / B, K = (w * F - S * N) / B;
@@ -7894,7 +7894,7 @@ function De(t, n, e) {
   return a * 0.5 * i;
 }
 (p.geo.gingery = Jh).raw = rc;
-function Rr(t, n, e, r, i, a, u, o) {
+function Lr(t, n, e, r, i, a, u, o) {
   arguments.length < 8 && (o = 0);
   function s(l, c) {
     if (!c)
@@ -7913,15 +7913,15 @@ function Rr(t, n, e, r, i, a, u, o) {
     return [f, h];
   }, s;
 }
-var Hu = Rr(2.8284, -1.6988, 0.75432, -0.18071, 1.76003, -0.38914, 0.042555);
+var Hu = Lr(2.8284, -1.6988, 0.75432, -0.18071, 1.76003, -0.38914, 0.042555);
 (p.geo.ginzburg4 = function() {
   return Z(Hu);
 }).raw = Hu;
-var Bu = Rr(2.583819, -0.835827, 0.170354, -0.038094, 1.543313, -0.411435, 0.082742);
+var Bu = Lr(2.583819, -0.835827, 0.170354, -0.038094, 1.543313, -0.411435, 0.082742);
 (p.geo.ginzburg5 = function() {
   return Z(Bu);
 }).raw = Bu;
-var Yu = Rr(5 / 6 * E, -0.62636, -0.0344, 0, 1.3493, -0.05524, 0, 0.045);
+var Yu = Lr(5 / 6 * E, -0.62636, -0.0344, 0, 1.3493, -0.05524, 0, 0.045);
 (p.geo.ginzburg6 = function() {
   return Z(Yu);
 }).raw = Yu;
@@ -7945,7 +7945,7 @@ Ba.invert = function(t, n) {
 (p.geo.ginzburg8 = function() {
   return Z(Ba);
 }).raw = Ba;
-var Qu = Rr(2.6516, -0.76534, 0.19123, -0.047094, 1.36289, -0.13965, 0.031762);
+var Qu = Lr(2.6516, -0.76534, 0.19123, -0.047094, 1.36289, -0.13965, 0.031762);
 (p.geo.ginzburg9 = function() {
   return Z(Qu);
 }).raw = Qu;
@@ -8006,19 +8006,19 @@ function t1(t, n) {
     var q = (M + r * st(h * (1 + i) - M * M)) / (1 + i);
     if (t > E / 4)
       return [q, q];
-    var R = q, D = 0.5 * q, A = 50;
-    q = 0.5 * (D + R);
+    var L = q, D = 0.5 * q, A = 50;
+    q = 0.5 * (D + L);
     do {
-      var L = Math.sqrt(h - q * q), C = q * (z + w * L) + S * X(q / g) - T;
+      var R = Math.sqrt(h - q * q), C = q * (z + w * R) + S * X(q / g) - T;
       if (!C)
         break;
-      C < 0 ? D = q : R = q, q = 0.5 * (D + R);
-    } while (Math.abs(R - D) > G && --A > 0);
+      C < 0 ? D = q : L = q, q = 0.5 * (D + L);
+    } while (Math.abs(L - D) > G && --A > 0);
   } else {
     var q = G, A = 25, N;
     do {
-      var I = q * q, L = st(h - I), F = z + w * L, C = q * F + S * X(q / g) - T, H = F + (S - w * I) / L;
-      q -= N = L ? C / H : 0;
+      var I = q * q, R = st(h - I), F = z + w * R, C = q * F + S * X(q / g) - T, H = F + (S - w * I) / R;
+      q -= N = R ? C / H : 0;
     } while (Math.abs(N) > G && --A > 0);
   }
   return [q, -M - r * st(h - q * q)];
@@ -8261,21 +8261,21 @@ function l1() {
   }, e;
 }
 (p.geo.hill = l1).raw = lc;
-var Lr = 0.7109889596207567, Xn = 0.0528035274542;
+var Rr = 0.7109889596207567, $n = 0.0528035274542;
 function Va(t, n) {
-  return n > -Lr ? (t = Zn(t, n), t[1] += Xn, t) : gn(t, n);
+  return n > -Rr ? (t = Xn(t, n), t[1] += $n, t) : pn(t, n);
 }
 Va.invert = function(t, n) {
-  return n > -Lr ? Zn.invert(t, n - Xn) : gn.invert(t, n);
+  return n > -Rr ? Xn.invert(t, n - $n) : pn.invert(t, n);
 };
 (p.geo.sinuMollweide = function() {
   return Z(Va).rotate([-20, -55]);
 }).raw = Va;
 function Za(t, n) {
-  return Math.abs(n) > Lr ? (t = Zn(t, n), t[1] -= n > 0 ? Xn : -Xn, t) : gn(t, n);
+  return Math.abs(n) > Rr ? (t = Xn(t, n), t[1] -= n > 0 ? $n : -$n, t) : pn(t, n);
 }
 Za.invert = function(t, n) {
-  return Math.abs(n) > Lr ? Zn.invert(t, n + (n > 0 ? Xn : -Xn)) : gn.invert(t, n);
+  return Math.abs(n) > Rr ? Xn.invert(t, n + (n > 0 ? $n : -$n)) : pn.invert(t, n);
 };
 (p.geo.homolosine = function() {
   return Z(Za);
@@ -9217,7 +9217,7 @@ const E1 = {
 }, A1 = {
   show: !0,
   // Show stars
-  limit: 6,
+  limit: 5,
   // Show only stars brighter than limit magnitude
   colors: !0,
   // Show stars in spectral colors, if not use fill-style
@@ -9252,7 +9252,7 @@ const E1 = {
   // Scale size (radius) of star circle in pixels
   exponent: -0.28,
   // Scale exponent for star size, larger = more linear
-  data: "stars.8"
+  data: "stars.6"
   // Data source for stellar data
 }, q1 = {
   show: !0,
@@ -9370,13 +9370,13 @@ const E1 = {
   }
   // Show supergalactic plane
   //mars: { show: false, stroke:"#cc0000", width:1.3, opacity:.7 }
-}, R1 = {
+}, L1 = {
   fill: "#120450",
   opacity: 1,
   stroke: "#120450",
   // Outline
   thickness: 1.5
-}, L1 = {
+}, R1 = {
   show: !1,
   stroke: "#cccccc",
   // Line
@@ -9417,17 +9417,17 @@ const E1 = {
   planets: q1,
   constellations: N1,
   lines: T1,
-  background: R1,
-  horizon: L1,
+  background: L1,
+  horizon: R1,
   daylight: C1
-}, en = Math.PI / 180, I1 = {
+}, rn = Math.PI / 180, I1 = {
   equatorial: [0, 0, 0],
-  ecliptic: [-90, 23.4393, 90].map((t) => t * en),
-  "inverse ecliptic": [90, 23.4393, -90].map((t) => t * en),
-  galactic: [-167.1405, 62.8717, 122.9319].map((t) => t * en),
-  "inverse galactic": [122.9319, 62.8717, -167.1405].map((t) => t * en),
-  supergalactic: [283.7542, 74.2911, 26.4504].map((t) => t * en),
-  "inverse supergalactic": [26.4504, 74.2911, 283.7542].map((t) => t * en)
+  ecliptic: [-90, 23.4393, 90].map((t) => t * rn),
+  "inverse ecliptic": [90, 23.4393, -90].map((t) => t * rn),
+  galactic: [-167.1405, 62.8717, 122.9319].map((t) => t * rn),
+  "inverse galactic": [122.9319, 62.8717, -167.1405].map((t) => t * rn),
+  supergalactic: [283.7542, 74.2911, 26.4504].map((t) => t * rn),
+  "inverse supergalactic": [26.4504, 74.2911, 283.7542].map((t) => t * rn)
 }, j1 = {
   equatorial: [0, 90],
   ecliptic: [-90, 66.5607],
@@ -9454,7 +9454,7 @@ function O1(t, n) {
   return u % Math.PI === 0 ? (h = o + Math.cos(u) * s, h > Math.PI / 2 && (h = Math.PI - h), h < -Math.PI / 2 && (h = -Math.PI - h)) : (i = Math.sin(o) * Math.cos(s) + Math.cos(o) * Math.sin(s) * Math.cos(u), Math.abs(i) > 0.99 ? (h = Math.abs(Math.acos(Math.sqrt(e * e + r * r))), i < 0 && (h *= -1)) : h = Math.asin(i)), [f, h];
 }
 function dc(t, n) {
-  return O1(t.map((e) => e * en), n).map((e) => e / en);
+  return O1(t.map((e) => e * rn), n).map((e) => e / rn);
 }
 function mi(t, n) {
   return t.map((e) => dc(e, n));
@@ -9462,7 +9462,7 @@ function mi(t, n) {
 function ns(t, n) {
   return t.map((e) => mi(e, n));
 }
-function $n(t, n, e) {
+function Qt(t, n, e) {
   if (e === "equatorial")
     return n;
   let r = [];
@@ -9487,7 +9487,7 @@ function $n(t, n, e) {
   return r;
 }
 const Ve = function(t) {
-  return [(t.rightAscension > 12 ? t.rightAscension - 24 : t.rightAscension) * _c.DEG2H, t.declination, 0];
+  return [(t.rightAscension > 12 ? t.rightAscension - 24 : t.rightAscension) * _c.H2DEG, t.declination, 0];
 }, es = function(t, n, e) {
   const r = wc.getJulianDay(t), i = bc.transformHorizontalToEquatorial(r, n.altitude, n.azimuth, e.longitude, e.latitude);
   return Ve(i);
@@ -9500,14 +9500,14 @@ function rs(t, n, e) {
   for (var i = 0; i < n.length; i++)
     switch (n[i]) {
       case "center":
-        t === "lat" ? r = r.concat(nn(t, e.center[0], "N", e.transform)) : r = r.concat(nn(t, e.center[1], "S", e.transform));
+        t === "lat" ? r = r.concat(en(t, e.center[0], "N", e.transform)) : r = r.concat(en(t, e.center[1], "S", e.transform));
         break;
       case "outline":
-        t === "lon" ? (r = r.concat(nn(t, e.center[1] - 89.99, "S", e.transform)), r = r.concat(nn(t, e.center[1] + 89.99, "N", e.transform))) : (r = r.concat(nn(t, e.center[0] - 179.99, "E", e.transform)), r = r.concat(nn(t, e.center[0] + 179.99, "W", e.transform)));
+        t === "lon" ? (r = r.concat(en(t, e.center[1] - 89.99, "S", e.transform)), r = r.concat(en(t, e.center[1] + 89.99, "N", e.transform))) : (r = r.concat(en(t, e.center[0] - 179.99, "E", e.transform)), r = r.concat(en(t, e.center[0] + 179.99, "W", e.transform)));
         break;
       default:
         if (Number.isFinite(n[i])) {
-          t === "lat" ? r = r.concat(nn(t, n[i], "N", e.transform)) : r = r.concat(nn(t, n[i], "S", e.transform));
+          t === "lat" ? r = r.concat(en(t, n[i], "N", e.transform)) : r = r.concat(en(t, n[i], "S", e.transform));
           break;
         }
     }
@@ -9521,7 +9521,7 @@ function F1(t) {
   }
   return n;
 }
-function nn(t, n, e, r) {
+function en(t, n, e, r) {
   var i, a, u, o, s, l = t, c = [], f = n;
   r === "equatorial" && l === "lon" && (l = "ra"), l === "ra" ? (i = 0, a = 23, u = 1) : l === "lon" ? (i = 0, a = 350, u = 10) : (i = -80, a = 80, u = 10);
   for (var h = i; h <= a; h += u) {
@@ -9552,7 +9552,7 @@ const U1 = function(t, n) {
     if (e.transformerKey !== "equatorial" && ((i = e.data[r]) != null && i.features)) {
       const a = JSON.parse(JSON.stringify(e.data[r]));
       return a.features.forEach((u) => {
-        u.geometry.coordinates = $n(u.geometry.type, u.geometry.coordinates, e.transformerKey);
+        u.geometry.coordinates = Qt(u.geometry.type, u.geometry.coordinates, e.transformerKey);
       }), a;
     } else
       return e.data[r];
@@ -9563,7 +9563,7 @@ const U1 = function(t, n) {
     if (e.data[r] = i, e.transformerKey !== "equatorial" && ((a = e.data[r]) != null && a.features)) {
       const u = JSON.parse(JSON.stringify(e.data[r]));
       return u.features.forEach((o) => {
-        o.geometry.coordinates = $n(o.geometry.type, o.geometry.coordinates, e.transformerKey);
+        o.geometry.coordinates = Qt(o.geometry.type, o.geometry.coordinates, e.transformerKey);
       }), u;
     } else
       return e.data[r];
@@ -9571,8 +9571,8 @@ const U1 = function(t, n) {
 }, k = Math.PI / 180;
 var Oe = {
   elements: function(t) {
-    var n = (t.jd - 2451545) / 36525, e = n * n, r = n * e, i = n * r, a = e * 1e-4, u = r * 1e-6, o = i * 1e-8, s = 3400.4 * Math.cos(k * (235.7004 + 890534.223 * n - 32.601 * a + 3.664 * u - 1.769 * o)) - 635.6 * Math.cos(k * (100.737 + 413335.3554 * n - 122.571 * a - 10.684 * u + 5.028 * o)) - 235.6 * Math.cos(k * (134.9634 + 477198.8676 * n + 89.97 * a + 14.348 * u - 6.797 * o)) + 218.1 * Math.cos(k * (238.1713 + 854535.1727 * n - 31.065 * a + 3.623 * u - 1.769 * o)) + 181 * Math.cos(k * (10.6638 + 13677330907e-4 * n + 57.37 * a + 18.011 * u - 8.566 * o)) - 39.9 * Math.cos(k * (103.2079 + 377336.3051 * n - 121.035 * a - 10.724 * u + 5.028 * o)) - 38.4 * Math.cos(k * (233.2295 + 926533.2733 * n - 34.136 * a + 3.705 * u - 1.769 * o)) + 33.8 * Math.cos(k * (336.4374 + 13038695784e-4 * n - 155.171 * a - 7.02 * u + 3.259 * o)) + 28.8 * Math.cos(k * (111.4008 + 17810684461e-4 * n - 65.201 * a + 7.328 * u - 3.538 * o)) + 12.6 * Math.cos(k * (13.1347 + 13317340404e-4 * n + 58.906 * a + 17.971 * u - 8.566 * o)) + 11.4 * Math.cos(k * (186.5442 + 966404.0351 * n - 68.058 * a - 0.567 * u + 0.232 * o)) - 11.1 * Math.cos(k * (222.5657 - 441199.8173 * n - 91.506 * a - 14.307 * u + 6.797 * o)) - 10.2 * Math.cos(k * (269.9268 + 954397.7353 * n + 179.941 * a + 28.695 * u - 13.594 * o)) + 9.7 * Math.cos(k * (145.6272 + 18449319583e-4 * n + 147.34 * a + 32.359 * u - 15.363 * o)) + 9.6 * Math.cos(k * (240.6422 + 818536.1225 * n - 29.529 * a + 3.582 * u - 1.769 * o)) + 8 * Math.cos(k * (297.8502 + 445267.1115 * n - 16.3 * a + 1.832 * u - 0.884 * o)) - 6.2 * Math.cos(k * (132.4925 + 513197.9179 * n + 88.434 * a + 14.388 * u - 6.797 * o)) + 6 * Math.cos(k * (173.5506 + 13358013346e-4 * n - 48.901 * a + 5.496 * u - 2.653 * o)) + 3.7 * Math.cos(k * (113.8717 + 17450693958e-4 * n - 63.665 * a + 7.287 * u - 3.538 * o)) + 3.6 * Math.cos(k * (338.9083 + 12678705281e-4 * n - 153.636 * a - 7.061 * u + 3.259 * o)) + 3.2 * Math.cos(k * (246.3642 + 22582673137e-4 * n + 24.769 * a + 21.675 * u - 10.335 * o)) - 3 * Math.cos(k * (8.1929 + 1403732141e-3 * n + 55.834 * a + 18.052 * u - 8.566 * o)) + 2.3 * Math.cos(k * (98.2661 + 449334.4057 * n - 124.107 * a - 10.643 * u + 5.028 * o)) - 2.2 * Math.cos(k * (357.5291 + 35999.0503 * n - 1.536 * a + 0.041 * u + 0 * o)) - 2 * Math.cos(k * (38.5872 + 858602.4669 * n - 138.871 * a - 8.852 * u + 4.144 * o)) - 1.8 * Math.cos(k * (105.6788 + 341337.2548 * n - 119.499 * a - 10.765 * u + 5.028 * o)) - 1.7 * Math.cos(k * (201.474 + 826670.7108 * n - 245.142 * a - 21.367 * u + 10.057 * o)) + 1.6 * Math.cos(k * (184.1196 + 401329.0556 * n + 125.428 * a + 18.579 * u - 8.798 * o)) - 1.4 * Math.cos(k * (308.4192 - 489205.1674 * n + 158.029 * a + 14.915 * u - 7.029 * o)) + 1.3 * Math.cos(k * (325.7736 - 63863.5122 * n - 212.541 * a - 25.031 * u + 11.826 * o)), l = -0.55 * Math.cos(k * (238.2 + 854535.2 * n)) + 0.1 * Math.cos(k * (103.2 + 377336.3 * n)) + 0.1 * Math.cos(k * (233.2 + 926533.3 * n)), c = 383397.6 + s + l * n, f = 0.014217 * Math.cos(k * (100.737 + 413335.3554 * n - 122.571 * a - 10.684 * u + 5.028 * o)) + 8551e-6 * Math.cos(k * (325.7736 - 63863.5122 * n - 212.541 * a - 25.031 * u + 11.826 * o)) - 1383e-6 * Math.cos(k * (134.9634 + 477198.8676 * n + 89.97 * a + 14.348 * u - 6.797 * o)) + 1353e-6 * Math.cos(k * (10.6638 + 13677330907e-4 * n + 57.37 * a + 18.011 * u - 8.566 * o)) - 1146e-6 * Math.cos(k * (66.5106 + 349471.8432 * n - 335.112 * a - 35.715 * u + 16.854 * o)) - 915e-6 * Math.cos(k * (201.474 + 826670.7108 * n - 245.142 * a - 21.367 * u + 10.057 * o)) + 869e-6 * Math.cos(k * (103.2079 + 377336.3051 * n - 121.035 * a - 10.724 * u + 5.028 * o)) - 628e-6 * Math.cos(k * (235.7004 + 890534.223 * n - 32.601 * a + 3.664 * u - 1.769 * o)) - 393e-6 * Math.cos(k * (291.5472 - 127727.0245 * n - 425.082 * a - 50.062 * u + 23.651 * o)) + 284e-6 * Math.cos(k * (328.2445 - 99862.5625 * n - 211.005 * a - 25.072 * u + 11.826 * o)) - 278e-6 * Math.cos(k * (162.8868 - 31931.7561 * n - 106.271 * a - 12.516 * u + 5.913 * o)) - 24e-5 * Math.cos(k * (269.9268 + 954397.7353 * n + 179.941 * a + 28.695 * u - 13.594 * o)) + 23e-5 * Math.cos(k * (111.4008 + 17810684461e-4 * n - 65.201 * a + 7.328 * u - 3.538 * o)) + 229e-6 * Math.cos(k * (167.2476 + 762807.1986 * n - 457.683 * a - 46.398 * u + 21.882 * o)) - 202e-6 * Math.cos(k * (83.3826 - 12006.2998 * n + 247.999 * a + 29.262 * u - 13.826 * o)) + 19e-5 * Math.cos(k * (190.8102 - 541062.3799 * n - 302.511 * a - 39.379 * u + 18.623 * o)) + 177e-6 * Math.cos(k * (357.5291 + 35999.0503 * n - 1.536 * a + 0.041 * u + 0 * o)) + 153e-6 * Math.cos(k * (32.2842 + 285608.3309 * n - 547.653 * a - 60.746 * u + 28.679 * o)) - 137e-6 * Math.cos(k * (44.8902 + 14315966029e-4 * n + 269.911 * a + 43.043 * u - 20.392 * o)) + 122e-6 * Math.cos(k * (145.6272 + 18449319583e-4 * n + 147.34 * a + 32.359 * u - 15.363 * o)) + 116e-6 * Math.cos(k * (302.211 + 12400060662e-4 * n - 367.713 * a - 32.051 * u + 15.085 * o)) - 111e-6 * Math.cos(k * (203.9449 + 790671.6605 * n - 243.606 * a - 21.408 * u + 10.057 * o)) - 108e-6 * Math.cos(k * (68.9815 + 313472.7929 * n - 333.576 * a - 35.756 * u + 16.854 * o)) + 96e-6 * Math.cos(k * (336.4374 + 13038695784e-4 * n - 155.171 * a - 7.02 * u + 3.259 * o)) - 9e-5 * Math.cos(k * (98.2661 + 449334.4057 * n - 124.107 * a - 10.643 * u + 5.028 * o)) + 9e-5 * Math.cos(k * (13.1347 + 13317340404e-4 * n + 58.906 * a + 17.971 * u - 8.566 * o)) + 56e-6 * Math.cos(k * (55.8468 - 10182612475e-4 * n - 392.482 * a - 53.726 * u + 25.42 * o)) - 56e-6 * Math.cos(k * (238.1713 + 854535.1727 * n - 31.065 * a + 3.623 * u - 1.769 * o)) + 52e-6 * Math.cos(k * (308.4192 - 489205.1674 * n + 158.029 * a + 14.915 * u - 7.029 * o)) - 5e-5 * Math.cos(k * (133.0212 + 698943.6863 * n - 670.224 * a - 71.429 * u + 33.708 * o)) - 49e-6 * Math.cos(k * (267.9846 + 1176142554e-3 * n - 580.254 * a - 57.082 * u + 26.911 * o)) - 49e-6 * Math.cos(k * (184.1196 + 401329.0556 * n + 125.428 * a + 18.579 * u - 8.798 * o)) - 45e-6 * Math.cos(k * (49.1562 - 75869.812 * n + 35.458 * a + 4.231 * u - 2.001 * o)) + 44e-6 * Math.cos(k * (257.3208 - 191590.5367 * n - 637.623 * a - 75.093 * u + 35.477 * o)) + 42e-6 * Math.cos(k * (105.6788 + 341337.2548 * n - 119.499 * a - 10.765 * u + 5.028 * o)) + 42e-6 * Math.cos(k * (160.4159 + 4067.2942 * n - 107.806 * a - 12.475 * u + 5.913 * o)) + 4e-5 * Math.cos(k * (246.3642 + 22582673137e-4 * n + 24.769 * a + 21.675 * u - 10.335 * o)) - 4e-5 * Math.cos(k * (156.5838 - 604925.8921 * n - 515.053 * a - 64.41 * u + 30.448 * o)) + 36e-6 * Math.cos(k * (169.7185 + 726808.1483 * n - 456.147 * a - 46.439 * u + 21.882 * o)) + 29e-6 * Math.cos(k * (113.8717 + 17450693958e-4 * n - 63.665 * a + 7.287 * u - 3.538 * o)) - 29e-6 * Math.cos(k * (297.8502 + 445267.1115 * n - 16.3 * a + 1.832 * u - 0.884 * o)) - 28e-6 * Math.cos(k * (294.0181 - 163726.0747 * n - 423.546 * a - 50.103 * u + 23.651 * o)) + 27e-6 * Math.cos(k * (263.6238 + 381403.5993 * n - 228.841 * a - 23.199 * u + 10.941 * o)) - 26e-6 * Math.cos(k * (358.0578 + 221744.8187 * n - 760.194 * a - 85.777 * u + 40.505 * o)) - 26e-6 * Math.cos(k * (8.1929 + 1403732141e-3 * n + 55.834 * a + 18.052 * u - 8.566 * o)), h = -22e-4 * Math.cos(k * (103.2 + 377336.3 * n)), g = 0.055544 + f + 1e-3 * n * h, M = 11776e-7 * Math.cos(k * (49.1562 - 75869.812 * n + 35.458 * a + 4.231 * u - 2.001 * o)) - 971e-7 * Math.cos(k * (235.7004 + 890534.223 * n - 32.601 * a + 3.664 * u - 1.769 * o)) + 908e-7 * Math.cos(k * (186.5442 + 966404.0351 * n - 68.058 * a - 0.567 * u + 0.232 * o)) + 623e-7 * Math.cos(k * (83.3826 - 12006.2998 * n + 247.999 * a + 29.262 * u - 13.826 * o)) + 483e-7 * Math.cos(k * (51.6271 - 111868.8623 * n + 36.994 * a + 4.19 * u - 2.001 * o)) + 348e-7 * Math.cos(k * (100.737 + 413335.3554 * n - 122.571 * a - 10.684 * u + 5.028 * o)) - 316e-7 * Math.cos(k * (308.4192 - 489205.1674 * n + 158.029 * a + 14.915 * u - 7.029 * o)) - 253e-7 * Math.cos(k * (46.6853 - 39870.7617 * n + 33.922 * a + 4.272 * u - 2.001 * o)) - 141e-7 * Math.cos(k * (274.1928 - 553068.6797 * n - 54.513 * a - 10.116 * u + 4.797 * o)) + 127e-7 * Math.cos(k * (325.7736 - 63863.5122 * n - 212.541 * a - 25.031 * u + 11.826 * o)) + 117e-7 * Math.cos(k * (184.1196 + 401329.0556 * n + 125.428 * a + 18.579 * u - 8.798 * o)) - 78e-7 * Math.cos(k * (98.3124 - 151739.624 * n + 70.916 * a + 8.462 * u - 4.001 * o)) - 63e-7 * Math.cos(k * (238.1713 + 854535.1727 * n - 31.065 * a + 3.623 * u - 1.769 * o)) + 63e-7 * Math.cos(k * (134.9634 + 477198.8676 * n + 89.97 * a + 14.348 * u - 6.797 * o)) + 36e-7 * Math.cos(k * (321.5076 + 14436029027e-4 * n + 21.912 * a + 13.78 * u - 6.566 * o)) - 35e-7 * Math.cos(k * (10.6638 + 13677330907e-4 * n + 57.37 * a + 18.011 * u - 8.566 * o)) + 24e-7 * Math.cos(k * (149.8932 + 337465.5434 * n - 87.113 * a - 6.453 * u + 3.028 * o)) + 24e-7 * Math.cos(k * (170.9849 - 930404.9848 * n + 66.523 * a + 0.608 * u - 0.232 * o)), d = -0.0203 * Math.cos(k * (125 - 1934.1 * n)) + 34e-4 * Math.cos(k * (220.2 - 1935.5 * n)), v = 0.0449858 + M + 1e-3 * d, m = -15.448 * Math.sin(k * (100.737 + 413335.3554 * n - 122.571 * a - 10.684 * u + 5.028 * o)) - 9.642 * Math.sin(k * (325.7736 - 63863.5122 * n - 212.541 * a - 25.031 * u + 11.826 * o)) - 2.721 * Math.sin(k * (134.9634 + 477198.8676 * n + 89.97 * a + 14.348 * u - 6.797 * o)) + 2.607 * Math.sin(k * (66.5106 + 349471.8432 * n - 335.112 * a - 35.715 * u + 16.854 * o)) + 2.085 * Math.sin(k * (201.474 + 826670.7108 * n - 245.142 * a - 21.367 * u + 10.057 * o)) + 1.477 * Math.sin(k * (10.6638 + 13677330907e-4 * n + 57.37 * a + 18.011 * u - 8.566 * o)) + 0.968 * Math.sin(k * (291.5472 - 127727.0245 * n - 425.082 * a - 50.062 * u + 23.651 * o)) - 0.949 * Math.sin(k * (103.2079 + 377336.3051 * n - 121.035 * a - 10.724 * u + 5.028 * o)) - 0.703 * Math.sin(k * (167.2476 + 762807.1986 * n - 457.683 * a - 46.398 * u + 21.882 * o)) - 0.66 * Math.sin(k * (235.7004 + 890534.223 * n - 32.601 * a + 3.664 * u - 1.769 * o)) - 0.577 * Math.sin(k * (190.8102 - 541062.3799 * n - 302.511 * a - 39.379 * u + 18.623 * o)) - 0.524 * Math.sin(k * (269.9268 + 954397.7353 * n + 179.941 * a + 28.695 * u - 13.594 * o)) - 0.482 * Math.sin(k * (32.2842 + 285608.3309 * n - 547.653 * a - 60.746 * u + 28.679 * o)) + 0.452 * Math.sin(k * (357.5291 + 35999.0503 * n - 1.536 * a + 0.041 * u + 0 * o)) - 0.381 * Math.sin(k * (302.211 + 12400060662e-4 * n - 367.713 * a - 32.051 * u + 15.085 * o)) - 0.342 * Math.sin(k * (328.2445 - 99862.5625 * n - 211.005 * a - 25.072 * u + 11.826 * o)) - 0.312 * Math.sin(k * (44.8902 + 14315966029e-4 * n + 269.911 * a + 43.043 * u - 20.392 * o)) + 0.282 * Math.sin(k * (162.8868 - 31931.7561 * n - 106.271 * a - 12.516 * u + 5.913 * o)) + 0.255 * Math.sin(k * (203.9449 + 790671.6605 * n - 243.606 * a - 21.408 * u + 10.057 * o)) + 0.252 * Math.sin(k * (68.9815 + 313472.7929 * n - 333.576 * a - 35.756 * u + 16.854 * o)) - 0.211 * Math.sin(k * (83.3826 - 12006.2998 * n + 247.999 * a + 29.262 * u - 13.826 * o)) + 0.193 * Math.sin(k * (267.9846 + 1176142554e-3 * n - 580.254 * a - 57.082 * u + 26.911 * o)) + 0.191 * Math.sin(k * (133.0212 + 698943.6863 * n - 670.224 * a - 71.429 * u + 33.708 * o)) - 0.184 * Math.sin(k * (55.8468 - 10182612475e-4 * n - 392.482 * a - 53.726 * u + 25.42 * o)) + 0.182 * Math.sin(k * (145.6272 + 18449319583e-4 * n + 147.34 * a + 32.359 * u - 15.363 * o)) - 0.158 * Math.sin(k * (257.3208 - 191590.5367 * n - 637.623 * a - 75.093 * u + 35.477 * o)) + 0.148 * Math.sin(k * (156.5838 - 604925.8921 * n - 515.053 * a - 64.41 * u + 30.448 * o)) - 0.111 * Math.sin(k * (169.7185 + 726808.1483 * n - 456.147 * a - 46.439 * u + 21.882 * o)) + 0.101 * Math.sin(k * (13.1347 + 13317340404e-4 * n + 58.906 * a + 17.971 * u - 8.566 * o)) + 0.1 * Math.sin(k * (358.0578 + 221744.8187 * n - 760.194 * a - 85.777 * u + 40.505 * o)) + 0.087 * Math.sin(k * (98.2661 + 449334.4057 * n - 124.107 * a - 10.643 * u + 5.028 * o)) + 0.08 * Math.sin(k * (42.948 + 16533414216e-4 * n - 490.283 * a - 42.734 * u + 20.113 * o)) + 0.08 * Math.sin(k * (222.5657 - 441199.8173 * n - 91.506 * a - 14.307 * u + 6.797 * o)) + 0.077 * Math.sin(k * (294.0181 - 163726.0747 * n - 423.546 * a - 50.103 * u + 23.651 * o)) - 0.073 * Math.sin(k * (280.8834 - 14954601151e-4 * n - 482.452 * a - 68.074 * u + 32.217 * o)) - 0.071 * Math.sin(k * (304.6819 + 12040070159e-4 * n - 366.177 * a - 32.092 * u + 15.085 * o)) - 0.069 * Math.sin(k * (233.7582 + 11122790417e-4 * n - 792.795 * a - 82.113 * u + 38.736 * o)) - 0.067 * Math.sin(k * (34.7551 + 249609.2807 * n - 546.117 * a - 60.787 * u + 28.679 * o)) - 0.067 * Math.sin(k * (263.6238 + 381403.5993 * n - 228.841 * a - 23.199 * u + 10.941 * o)) + 0.055 * Math.sin(k * (21.6203 - 10821247597e-4 * n - 605.023 * a - 78.757 * u + 37.246 * o)) + 0.055 * Math.sin(k * (308.4192 - 489205.1674 * n + 158.029 * a + 14.915 * u - 7.029 * o)) - 0.054 * Math.sin(k * (8.7216 + 15894779094e-4 * n - 702.824 * a - 67.766 * u + 31.939 * o)) - 0.052 * Math.sin(k * (179.8536 + 19087954705e-4 * n + 359.881 * a + 57.39 * u - 27.189 * o)) - 0.05 * Math.sin(k * (98.7948 + 635080.1741 * n - 882.765 * a - 96.461 * u + 45.533 * o)) - 0.049 * Math.sin(k * (128.6604 - 95795.2683 * n - 318.812 * a - 37.547 * u + 17.738 * o)) - 0.047 * Math.sin(k * (17.3544 + 425341.6552 * n - 370.57 * a - 39.946 * u + 18.854 * o)) - 0.044 * Math.sin(k * (160.4159 + 4067.2942 * n - 107.806 * a - 12.475 * u + 5.913 * o)) - 0.043 * Math.sin(k * (238.1713 + 854535.1727 * n - 31.065 * a + 3.623 * u - 1.769 * o)) + 0.042 * Math.sin(k * (270.4555 + 11401435037e-4 * n - 578.718 * a - 57.123 * u + 26.911 * o)) - 0.042 * Math.sin(k * (132.4925 + 513197.9179 * n + 88.434 * a + 14.388 * u - 6.797 * o)) - 0.041 * Math.sin(k * (122.3573 - 668789.4043 * n - 727.594 * a - 89.441 * u + 42.274 * o)) - 0.04 * Math.sin(k * (105.6788 + 341337.2548 * n - 119.499 * a - 10.765 * u + 5.028 * o)) + 0.038 * Math.sin(k * (135.4921 + 662944.6361 * n - 668.688 * a - 71.47 * u + 33.708 * o)) - 0.037 * Math.sin(k * (242.391 - 51857.2124 * n - 460.54 * a - 54.293 * u + 25.652 * o)) + 0.036 * Math.sin(k * (336.4374 + 13038695784e-4 * n - 155.171 * a - 7.02 * u + 3.259 * o)) + 0.035 * Math.sin(k * (223.0943 - 255454.0489 * n - 850.164 * a - 100.124 * u + 47.302 * o)) - 0.034 * Math.sin(k * (193.2811 - 577061.4302 * n - 300.976 * a - 39.419 * u + 18.623 * o)) + 0.031 * Math.sin(k * (87.6023 - 918398.685 * n - 181.476 * a - 28.654 * u + 13.594 * o)), b = 2.4 * Math.sin(k * (103.2 + 377336.3 * n)), y = 83.353 + 4069.0137 * n - 103.238 * a - 12.492 * u + 5.263 * o + m + 1e-3 * n * b, x = -1.4979 * Math.sin(k * (49.1562 - 75869.812 * n + 35.458 * a + 4.231 * u - 2.001 * o)) - 0.15 * Math.sin(k * (357.5291 + 35999.0503 * n - 1.536 * a + 0.041 * u + 0 * o)) - 0.1226 * Math.sin(k * (235.7004 + 890534.223 * n - 32.601 * a + 3.664 * u - 1.769 * o)) + 0.1176 * Math.sin(k * (186.5442 + 966404.0351 * n - 68.058 * a - 0.567 * u + 0.232 * o)) - 0.0801 * Math.sin(k * (83.3826 - 12006.2998 * n + 247.999 * a + 29.262 * u - 13.826 * o)) - 0.0616 * Math.sin(k * (51.6271 - 111868.8623 * n + 36.994 * a + 4.19 * u - 2.001 * o)) + 0.049 * Math.sin(k * (100.737 + 413335.3554 * n - 122.571 * a - 10.684 * u + 5.028 * o)) + 0.0409 * Math.sin(k * (308.4192 - 489205.1674 * n + 158.029 * a + 14.915 * u - 7.029 * o)) + 0.0327 * Math.sin(k * (134.9634 + 477198.8676 * n + 89.97 * a + 14.348 * u - 6.797 * o)) + 0.0324 * Math.sin(k * (46.6853 - 39870.7617 * n + 33.922 * a + 4.272 * u - 2.001 * o)) + 0.0196 * Math.sin(k * (98.3124 - 151739.624 * n + 70.916 * a + 8.462 * u - 4.001 * o)) + 0.018 * Math.sin(k * (274.1928 - 553068.6797 * n - 54.513 * a - 10.116 * u + 4.797 * o)) + 0.015 * Math.sin(k * (325.7736 - 63863.5122 * n - 212.541 * a - 25.031 * u + 11.826 * o)) - 0.015 * Math.sin(k * (184.1196 + 401329.0556 * n + 125.428 * a + 18.579 * u - 8.798 * o)) - 78e-4 * Math.sin(k * (238.1713 + 854535.1727 * n - 31.065 * a + 3.623 * u - 1.769 * o)) - 45e-4 * Math.sin(k * (10.6638 + 13677330907e-4 * n + 57.37 * a + 18.011 * u - 8.566 * o)) + 44e-4 * Math.sin(k * (321.5076 + 14436029027e-4 * n + 21.912 * a + 13.78 * u - 6.566 * o)) - 42e-4 * Math.sin(k * (162.8868 - 31931.7561 * n - 106.271 * a - 12.516 * u + 5.913 * o)) - 31e-4 * Math.sin(k * (170.9849 - 930404.9848 * n + 66.523 * a + 0.608 * u - 0.232 * o)) + 31e-4 * Math.sin(k * (103.2079 + 377336.3051 * n - 121.035 * a - 10.724 * u + 5.028 * o)) + 29e-4 * Math.sin(k * (222.612 - 10422738471e-4 * n + 103.516 * a + 4.798 * u - 2.232 * o)) + 28e-4 * Math.sin(k * (184.0733 + 10024030853e-4 * n - 69.594 * a - 0.526 * u + 0.232 * o)), P = 25.9 * Math.sin(k * (125 - 1934.1 * n)) - 4.3 * Math.sin(k * (220.2 - 1935.5 * n)), _ = 0.38 * Math.sin(k * (357.5 + 35999.1 * n)), w = 125.0446 - 1934.13618 * n + 20.762 * a + 2.139 * u - 1.65 * o + x + 1e-3 * (P + _ * n), S = -0.92581 * Math.sin(k * (235.7004 + 890534.223 * n - 32.601 * a + 3.664 * u - 1.769 * o)) + 0.33262 * Math.sin(k * (100.737 + 413335.3554 * n - 122.571 * a - 10.684 * u + 5.028 * o)) - 0.18402 * Math.sin(k * (357.5291 + 35999.0503 * n - 1.536 * a + 0.041 * u + 0 * o)) + 0.11007 * Math.sin(k * (134.9634 + 477198.8676 * n + 89.97 * a + 14.348 * u - 6.797 * o)) - 0.06055 * Math.sin(k * (238.1713 + 854535.1727 * n - 31.065 * a + 3.623 * u - 1.769 * o)) + 0.04741 * Math.sin(k * (325.7736 - 63863.5122 * n - 212.541 * a - 25.031 * u + 11.826 * o)) - 0.03086 * Math.sin(k * (10.6638 + 13677330907e-4 * n + 57.37 * a + 18.011 * u - 8.566 * o)) + 0.02184 * Math.sin(k * (103.2079 + 377336.3051 * n - 121.035 * a - 10.724 * u + 5.028 * o)) + 0.01645 * Math.sin(k * (49.1562 - 75869.812 * n + 35.458 * a + 4.231 * u - 2.001 * o)) + 0.01022 * Math.sin(k * (233.2295 + 926533.2733 * n - 34.136 * a + 3.705 * u - 1.769 * o)) - 756e-5 * Math.sin(k * (336.4374 + 13038695784e-4 * n - 155.171 * a - 7.02 * u + 3.259 * o)) - 53e-4 * Math.sin(k * (222.5657 - 441199.8173 * n - 91.506 * a - 14.307 * u + 6.797 * o)) - 496e-5 * Math.sin(k * (162.8868 - 31931.7561 * n - 106.271 * a - 12.516 * u + 5.913 * o)) - 472e-5 * Math.sin(k * (297.8502 + 445267.1115 * n - 16.3 * a + 1.832 * u - 0.884 * o)) - 271e-5 * Math.sin(k * (240.6422 + 818536.1225 * n - 29.529 * a + 3.582 * u - 1.769 * o)) + 264e-5 * Math.sin(k * (132.4925 + 513197.9179 * n + 88.434 * a + 14.388 * u - 6.797 * o)) - 254e-5 * Math.sin(k * (186.5442 + 966404.0351 * n - 68.058 * a - 0.567 * u + 0.232 * o)) + 234e-5 * Math.sin(k * (269.9268 + 954397.7353 * n + 179.941 * a + 28.695 * u - 13.594 * o)) - 22e-4 * Math.sin(k * (13.1347 + 13317340404e-4 * n + 58.906 * a + 17.971 * u - 8.566 * o)) - 202e-5 * Math.sin(k * (355.0582 + 71998.1006 * n - 3.072 * a + 0.082 * u + 0 * o)) + 167e-5 * Math.sin(k * (328.2445 - 99862.5625 * n - 211.005 * a - 25.072 * u + 11.826 * o)) - 143e-5 * Math.sin(k * (173.5506 + 13358013346e-4 * n - 48.901 * a + 5.496 * u - 2.653 * o)) - 121e-5 * Math.sin(k * (98.2661 + 449334.4057 * n - 124.107 * a - 10.643 * u + 5.028 * o)) - 116e-5 * Math.sin(k * (145.6272 + 18449319583e-4 * n + 147.34 * a + 32.359 * u - 15.363 * o)) + 102e-5 * Math.sin(k * (105.6788 + 341337.2548 * n - 119.499 * a - 10.765 * u + 5.028 * o)) - 9e-4 * Math.sin(k * (184.1196 + 401329.0556 * n + 125.428 * a + 18.579 * u - 8.798 * o)) - 86e-5 * Math.sin(k * (338.9083 + 12678705281e-4 * n - 153.636 * a - 7.061 * u + 3.259 * o)) - 78e-5 * Math.sin(k * (111.4008 + 17810684461e-4 * n - 65.201 * a + 7.328 * u - 3.538 * o)) + 69e-5 * Math.sin(k * (323.3027 - 27864.4619 * n - 214.077 * a - 24.99 * u + 11.826 * o)) + 66e-5 * Math.sin(k * (51.6271 - 111868.8623 * n + 36.994 * a + 4.19 * u - 2.001 * o)) + 65e-5 * Math.sin(k * (38.5872 + 858602.4669 * n - 138.871 * a - 8.852 * u + 4.144 * o)) - 6e-4 * Math.sin(k * (83.3826 - 12006.2998 * n + 247.999 * a + 29.262 * u - 13.826 * o)) + 54e-5 * Math.sin(k * (201.474 + 826670.7108 * n - 245.142 * a - 21.367 * u + 10.057 * o)) - 52e-5 * Math.sin(k * (308.4192 - 489205.1674 * n + 158.029 * a + 14.915 * u - 7.029 * o)) + 48e-5 * Math.sin(k * (8.1929 + 1403732141e-3 * n + 55.834 * a + 18.052 * u - 8.566 * o)) - 41e-5 * Math.sin(k * (46.6853 - 39870.7617 * n + 33.922 * a + 4.272 * u - 2.001 * o)) - 33e-5 * Math.sin(k * (274.1928 - 553068.6797 * n - 54.513 * a - 10.116 * u + 4.797 * o)) + 3e-4 * Math.sin(k * (160.4159 + 4067.2942 * n - 107.806 * a - 12.475 * u + 5.913 * o)), z = 3.96 * Math.sin(k * (119.7 + 131.8 * n)) + 1.96 * Math.sin(k * (125 - 1934.1 * n)), T = 0.463 * Math.sin(k * (357.5 + 35999.1 * n)) + 0.152 * Math.sin(k * (238.2 + 854535.2 * n)) - 0.071 * Math.sin(k * (27.8 + 131.8 * n)) - 0.055 * Math.sin(k * (103.2 + 377336.3 * n)) - 0.026 * Math.sin(k * (233.2 + 926533.3 * n)), q = 14 * Math.sin(k * (357.5 + 35999.1 * n)) + 5 * Math.sin(k * (238.2 + 854535.2 * n)), R = 218.31665 + 481267.88134 * n - 13.268 * a + 1.856 * u - 1.534 * o + S + 1e-3 * (z + T * n + q * a);
-    return t.a = c, t.e = g, t.i = 2 * Math.asin(v), t.w = gt.normalize(k * (y - w)), t.N = gt.normalize(k * w), t.M = gt.normalize(k * (R - y)), t;
+    var n = (t.jd - 2451545) / 36525, e = n * n, r = n * e, i = n * r, a = e * 1e-4, u = r * 1e-6, o = i * 1e-8, s = 3400.4 * Math.cos(k * (235.7004 + 890534.223 * n - 32.601 * a + 3.664 * u - 1.769 * o)) - 635.6 * Math.cos(k * (100.737 + 413335.3554 * n - 122.571 * a - 10.684 * u + 5.028 * o)) - 235.6 * Math.cos(k * (134.9634 + 477198.8676 * n + 89.97 * a + 14.348 * u - 6.797 * o)) + 218.1 * Math.cos(k * (238.1713 + 854535.1727 * n - 31.065 * a + 3.623 * u - 1.769 * o)) + 181 * Math.cos(k * (10.6638 + 13677330907e-4 * n + 57.37 * a + 18.011 * u - 8.566 * o)) - 39.9 * Math.cos(k * (103.2079 + 377336.3051 * n - 121.035 * a - 10.724 * u + 5.028 * o)) - 38.4 * Math.cos(k * (233.2295 + 926533.2733 * n - 34.136 * a + 3.705 * u - 1.769 * o)) + 33.8 * Math.cos(k * (336.4374 + 13038695784e-4 * n - 155.171 * a - 7.02 * u + 3.259 * o)) + 28.8 * Math.cos(k * (111.4008 + 17810684461e-4 * n - 65.201 * a + 7.328 * u - 3.538 * o)) + 12.6 * Math.cos(k * (13.1347 + 13317340404e-4 * n + 58.906 * a + 17.971 * u - 8.566 * o)) + 11.4 * Math.cos(k * (186.5442 + 966404.0351 * n - 68.058 * a - 0.567 * u + 0.232 * o)) - 11.1 * Math.cos(k * (222.5657 - 441199.8173 * n - 91.506 * a - 14.307 * u + 6.797 * o)) - 10.2 * Math.cos(k * (269.9268 + 954397.7353 * n + 179.941 * a + 28.695 * u - 13.594 * o)) + 9.7 * Math.cos(k * (145.6272 + 18449319583e-4 * n + 147.34 * a + 32.359 * u - 15.363 * o)) + 9.6 * Math.cos(k * (240.6422 + 818536.1225 * n - 29.529 * a + 3.582 * u - 1.769 * o)) + 8 * Math.cos(k * (297.8502 + 445267.1115 * n - 16.3 * a + 1.832 * u - 0.884 * o)) - 6.2 * Math.cos(k * (132.4925 + 513197.9179 * n + 88.434 * a + 14.388 * u - 6.797 * o)) + 6 * Math.cos(k * (173.5506 + 13358013346e-4 * n - 48.901 * a + 5.496 * u - 2.653 * o)) + 3.7 * Math.cos(k * (113.8717 + 17450693958e-4 * n - 63.665 * a + 7.287 * u - 3.538 * o)) + 3.6 * Math.cos(k * (338.9083 + 12678705281e-4 * n - 153.636 * a - 7.061 * u + 3.259 * o)) + 3.2 * Math.cos(k * (246.3642 + 22582673137e-4 * n + 24.769 * a + 21.675 * u - 10.335 * o)) - 3 * Math.cos(k * (8.1929 + 1403732141e-3 * n + 55.834 * a + 18.052 * u - 8.566 * o)) + 2.3 * Math.cos(k * (98.2661 + 449334.4057 * n - 124.107 * a - 10.643 * u + 5.028 * o)) - 2.2 * Math.cos(k * (357.5291 + 35999.0503 * n - 1.536 * a + 0.041 * u + 0 * o)) - 2 * Math.cos(k * (38.5872 + 858602.4669 * n - 138.871 * a - 8.852 * u + 4.144 * o)) - 1.8 * Math.cos(k * (105.6788 + 341337.2548 * n - 119.499 * a - 10.765 * u + 5.028 * o)) - 1.7 * Math.cos(k * (201.474 + 826670.7108 * n - 245.142 * a - 21.367 * u + 10.057 * o)) + 1.6 * Math.cos(k * (184.1196 + 401329.0556 * n + 125.428 * a + 18.579 * u - 8.798 * o)) - 1.4 * Math.cos(k * (308.4192 - 489205.1674 * n + 158.029 * a + 14.915 * u - 7.029 * o)) + 1.3 * Math.cos(k * (325.7736 - 63863.5122 * n - 212.541 * a - 25.031 * u + 11.826 * o)), l = -0.55 * Math.cos(k * (238.2 + 854535.2 * n)) + 0.1 * Math.cos(k * (103.2 + 377336.3 * n)) + 0.1 * Math.cos(k * (233.2 + 926533.3 * n)), c = 383397.6 + s + l * n, f = 0.014217 * Math.cos(k * (100.737 + 413335.3554 * n - 122.571 * a - 10.684 * u + 5.028 * o)) + 8551e-6 * Math.cos(k * (325.7736 - 63863.5122 * n - 212.541 * a - 25.031 * u + 11.826 * o)) - 1383e-6 * Math.cos(k * (134.9634 + 477198.8676 * n + 89.97 * a + 14.348 * u - 6.797 * o)) + 1353e-6 * Math.cos(k * (10.6638 + 13677330907e-4 * n + 57.37 * a + 18.011 * u - 8.566 * o)) - 1146e-6 * Math.cos(k * (66.5106 + 349471.8432 * n - 335.112 * a - 35.715 * u + 16.854 * o)) - 915e-6 * Math.cos(k * (201.474 + 826670.7108 * n - 245.142 * a - 21.367 * u + 10.057 * o)) + 869e-6 * Math.cos(k * (103.2079 + 377336.3051 * n - 121.035 * a - 10.724 * u + 5.028 * o)) - 628e-6 * Math.cos(k * (235.7004 + 890534.223 * n - 32.601 * a + 3.664 * u - 1.769 * o)) - 393e-6 * Math.cos(k * (291.5472 - 127727.0245 * n - 425.082 * a - 50.062 * u + 23.651 * o)) + 284e-6 * Math.cos(k * (328.2445 - 99862.5625 * n - 211.005 * a - 25.072 * u + 11.826 * o)) - 278e-6 * Math.cos(k * (162.8868 - 31931.7561 * n - 106.271 * a - 12.516 * u + 5.913 * o)) - 24e-5 * Math.cos(k * (269.9268 + 954397.7353 * n + 179.941 * a + 28.695 * u - 13.594 * o)) + 23e-5 * Math.cos(k * (111.4008 + 17810684461e-4 * n - 65.201 * a + 7.328 * u - 3.538 * o)) + 229e-6 * Math.cos(k * (167.2476 + 762807.1986 * n - 457.683 * a - 46.398 * u + 21.882 * o)) - 202e-6 * Math.cos(k * (83.3826 - 12006.2998 * n + 247.999 * a + 29.262 * u - 13.826 * o)) + 19e-5 * Math.cos(k * (190.8102 - 541062.3799 * n - 302.511 * a - 39.379 * u + 18.623 * o)) + 177e-6 * Math.cos(k * (357.5291 + 35999.0503 * n - 1.536 * a + 0.041 * u + 0 * o)) + 153e-6 * Math.cos(k * (32.2842 + 285608.3309 * n - 547.653 * a - 60.746 * u + 28.679 * o)) - 137e-6 * Math.cos(k * (44.8902 + 14315966029e-4 * n + 269.911 * a + 43.043 * u - 20.392 * o)) + 122e-6 * Math.cos(k * (145.6272 + 18449319583e-4 * n + 147.34 * a + 32.359 * u - 15.363 * o)) + 116e-6 * Math.cos(k * (302.211 + 12400060662e-4 * n - 367.713 * a - 32.051 * u + 15.085 * o)) - 111e-6 * Math.cos(k * (203.9449 + 790671.6605 * n - 243.606 * a - 21.408 * u + 10.057 * o)) - 108e-6 * Math.cos(k * (68.9815 + 313472.7929 * n - 333.576 * a - 35.756 * u + 16.854 * o)) + 96e-6 * Math.cos(k * (336.4374 + 13038695784e-4 * n - 155.171 * a - 7.02 * u + 3.259 * o)) - 9e-5 * Math.cos(k * (98.2661 + 449334.4057 * n - 124.107 * a - 10.643 * u + 5.028 * o)) + 9e-5 * Math.cos(k * (13.1347 + 13317340404e-4 * n + 58.906 * a + 17.971 * u - 8.566 * o)) + 56e-6 * Math.cos(k * (55.8468 - 10182612475e-4 * n - 392.482 * a - 53.726 * u + 25.42 * o)) - 56e-6 * Math.cos(k * (238.1713 + 854535.1727 * n - 31.065 * a + 3.623 * u - 1.769 * o)) + 52e-6 * Math.cos(k * (308.4192 - 489205.1674 * n + 158.029 * a + 14.915 * u - 7.029 * o)) - 5e-5 * Math.cos(k * (133.0212 + 698943.6863 * n - 670.224 * a - 71.429 * u + 33.708 * o)) - 49e-6 * Math.cos(k * (267.9846 + 1176142554e-3 * n - 580.254 * a - 57.082 * u + 26.911 * o)) - 49e-6 * Math.cos(k * (184.1196 + 401329.0556 * n + 125.428 * a + 18.579 * u - 8.798 * o)) - 45e-6 * Math.cos(k * (49.1562 - 75869.812 * n + 35.458 * a + 4.231 * u - 2.001 * o)) + 44e-6 * Math.cos(k * (257.3208 - 191590.5367 * n - 637.623 * a - 75.093 * u + 35.477 * o)) + 42e-6 * Math.cos(k * (105.6788 + 341337.2548 * n - 119.499 * a - 10.765 * u + 5.028 * o)) + 42e-6 * Math.cos(k * (160.4159 + 4067.2942 * n - 107.806 * a - 12.475 * u + 5.913 * o)) + 4e-5 * Math.cos(k * (246.3642 + 22582673137e-4 * n + 24.769 * a + 21.675 * u - 10.335 * o)) - 4e-5 * Math.cos(k * (156.5838 - 604925.8921 * n - 515.053 * a - 64.41 * u + 30.448 * o)) + 36e-6 * Math.cos(k * (169.7185 + 726808.1483 * n - 456.147 * a - 46.439 * u + 21.882 * o)) + 29e-6 * Math.cos(k * (113.8717 + 17450693958e-4 * n - 63.665 * a + 7.287 * u - 3.538 * o)) - 29e-6 * Math.cos(k * (297.8502 + 445267.1115 * n - 16.3 * a + 1.832 * u - 0.884 * o)) - 28e-6 * Math.cos(k * (294.0181 - 163726.0747 * n - 423.546 * a - 50.103 * u + 23.651 * o)) + 27e-6 * Math.cos(k * (263.6238 + 381403.5993 * n - 228.841 * a - 23.199 * u + 10.941 * o)) - 26e-6 * Math.cos(k * (358.0578 + 221744.8187 * n - 760.194 * a - 85.777 * u + 40.505 * o)) - 26e-6 * Math.cos(k * (8.1929 + 1403732141e-3 * n + 55.834 * a + 18.052 * u - 8.566 * o)), h = -22e-4 * Math.cos(k * (103.2 + 377336.3 * n)), g = 0.055544 + f + 1e-3 * n * h, M = 11776e-7 * Math.cos(k * (49.1562 - 75869.812 * n + 35.458 * a + 4.231 * u - 2.001 * o)) - 971e-7 * Math.cos(k * (235.7004 + 890534.223 * n - 32.601 * a + 3.664 * u - 1.769 * o)) + 908e-7 * Math.cos(k * (186.5442 + 966404.0351 * n - 68.058 * a - 0.567 * u + 0.232 * o)) + 623e-7 * Math.cos(k * (83.3826 - 12006.2998 * n + 247.999 * a + 29.262 * u - 13.826 * o)) + 483e-7 * Math.cos(k * (51.6271 - 111868.8623 * n + 36.994 * a + 4.19 * u - 2.001 * o)) + 348e-7 * Math.cos(k * (100.737 + 413335.3554 * n - 122.571 * a - 10.684 * u + 5.028 * o)) - 316e-7 * Math.cos(k * (308.4192 - 489205.1674 * n + 158.029 * a + 14.915 * u - 7.029 * o)) - 253e-7 * Math.cos(k * (46.6853 - 39870.7617 * n + 33.922 * a + 4.272 * u - 2.001 * o)) - 141e-7 * Math.cos(k * (274.1928 - 553068.6797 * n - 54.513 * a - 10.116 * u + 4.797 * o)) + 127e-7 * Math.cos(k * (325.7736 - 63863.5122 * n - 212.541 * a - 25.031 * u + 11.826 * o)) + 117e-7 * Math.cos(k * (184.1196 + 401329.0556 * n + 125.428 * a + 18.579 * u - 8.798 * o)) - 78e-7 * Math.cos(k * (98.3124 - 151739.624 * n + 70.916 * a + 8.462 * u - 4.001 * o)) - 63e-7 * Math.cos(k * (238.1713 + 854535.1727 * n - 31.065 * a + 3.623 * u - 1.769 * o)) + 63e-7 * Math.cos(k * (134.9634 + 477198.8676 * n + 89.97 * a + 14.348 * u - 6.797 * o)) + 36e-7 * Math.cos(k * (321.5076 + 14436029027e-4 * n + 21.912 * a + 13.78 * u - 6.566 * o)) - 35e-7 * Math.cos(k * (10.6638 + 13677330907e-4 * n + 57.37 * a + 18.011 * u - 8.566 * o)) + 24e-7 * Math.cos(k * (149.8932 + 337465.5434 * n - 87.113 * a - 6.453 * u + 3.028 * o)) + 24e-7 * Math.cos(k * (170.9849 - 930404.9848 * n + 66.523 * a + 0.608 * u - 0.232 * o)), d = -0.0203 * Math.cos(k * (125 - 1934.1 * n)) + 34e-4 * Math.cos(k * (220.2 - 1935.5 * n)), v = 0.0449858 + M + 1e-3 * d, m = -15.448 * Math.sin(k * (100.737 + 413335.3554 * n - 122.571 * a - 10.684 * u + 5.028 * o)) - 9.642 * Math.sin(k * (325.7736 - 63863.5122 * n - 212.541 * a - 25.031 * u + 11.826 * o)) - 2.721 * Math.sin(k * (134.9634 + 477198.8676 * n + 89.97 * a + 14.348 * u - 6.797 * o)) + 2.607 * Math.sin(k * (66.5106 + 349471.8432 * n - 335.112 * a - 35.715 * u + 16.854 * o)) + 2.085 * Math.sin(k * (201.474 + 826670.7108 * n - 245.142 * a - 21.367 * u + 10.057 * o)) + 1.477 * Math.sin(k * (10.6638 + 13677330907e-4 * n + 57.37 * a + 18.011 * u - 8.566 * o)) + 0.968 * Math.sin(k * (291.5472 - 127727.0245 * n - 425.082 * a - 50.062 * u + 23.651 * o)) - 0.949 * Math.sin(k * (103.2079 + 377336.3051 * n - 121.035 * a - 10.724 * u + 5.028 * o)) - 0.703 * Math.sin(k * (167.2476 + 762807.1986 * n - 457.683 * a - 46.398 * u + 21.882 * o)) - 0.66 * Math.sin(k * (235.7004 + 890534.223 * n - 32.601 * a + 3.664 * u - 1.769 * o)) - 0.577 * Math.sin(k * (190.8102 - 541062.3799 * n - 302.511 * a - 39.379 * u + 18.623 * o)) - 0.524 * Math.sin(k * (269.9268 + 954397.7353 * n + 179.941 * a + 28.695 * u - 13.594 * o)) - 0.482 * Math.sin(k * (32.2842 + 285608.3309 * n - 547.653 * a - 60.746 * u + 28.679 * o)) + 0.452 * Math.sin(k * (357.5291 + 35999.0503 * n - 1.536 * a + 0.041 * u + 0 * o)) - 0.381 * Math.sin(k * (302.211 + 12400060662e-4 * n - 367.713 * a - 32.051 * u + 15.085 * o)) - 0.342 * Math.sin(k * (328.2445 - 99862.5625 * n - 211.005 * a - 25.072 * u + 11.826 * o)) - 0.312 * Math.sin(k * (44.8902 + 14315966029e-4 * n + 269.911 * a + 43.043 * u - 20.392 * o)) + 0.282 * Math.sin(k * (162.8868 - 31931.7561 * n - 106.271 * a - 12.516 * u + 5.913 * o)) + 0.255 * Math.sin(k * (203.9449 + 790671.6605 * n - 243.606 * a - 21.408 * u + 10.057 * o)) + 0.252 * Math.sin(k * (68.9815 + 313472.7929 * n - 333.576 * a - 35.756 * u + 16.854 * o)) - 0.211 * Math.sin(k * (83.3826 - 12006.2998 * n + 247.999 * a + 29.262 * u - 13.826 * o)) + 0.193 * Math.sin(k * (267.9846 + 1176142554e-3 * n - 580.254 * a - 57.082 * u + 26.911 * o)) + 0.191 * Math.sin(k * (133.0212 + 698943.6863 * n - 670.224 * a - 71.429 * u + 33.708 * o)) - 0.184 * Math.sin(k * (55.8468 - 10182612475e-4 * n - 392.482 * a - 53.726 * u + 25.42 * o)) + 0.182 * Math.sin(k * (145.6272 + 18449319583e-4 * n + 147.34 * a + 32.359 * u - 15.363 * o)) - 0.158 * Math.sin(k * (257.3208 - 191590.5367 * n - 637.623 * a - 75.093 * u + 35.477 * o)) + 0.148 * Math.sin(k * (156.5838 - 604925.8921 * n - 515.053 * a - 64.41 * u + 30.448 * o)) - 0.111 * Math.sin(k * (169.7185 + 726808.1483 * n - 456.147 * a - 46.439 * u + 21.882 * o)) + 0.101 * Math.sin(k * (13.1347 + 13317340404e-4 * n + 58.906 * a + 17.971 * u - 8.566 * o)) + 0.1 * Math.sin(k * (358.0578 + 221744.8187 * n - 760.194 * a - 85.777 * u + 40.505 * o)) + 0.087 * Math.sin(k * (98.2661 + 449334.4057 * n - 124.107 * a - 10.643 * u + 5.028 * o)) + 0.08 * Math.sin(k * (42.948 + 16533414216e-4 * n - 490.283 * a - 42.734 * u + 20.113 * o)) + 0.08 * Math.sin(k * (222.5657 - 441199.8173 * n - 91.506 * a - 14.307 * u + 6.797 * o)) + 0.077 * Math.sin(k * (294.0181 - 163726.0747 * n - 423.546 * a - 50.103 * u + 23.651 * o)) - 0.073 * Math.sin(k * (280.8834 - 14954601151e-4 * n - 482.452 * a - 68.074 * u + 32.217 * o)) - 0.071 * Math.sin(k * (304.6819 + 12040070159e-4 * n - 366.177 * a - 32.092 * u + 15.085 * o)) - 0.069 * Math.sin(k * (233.7582 + 11122790417e-4 * n - 792.795 * a - 82.113 * u + 38.736 * o)) - 0.067 * Math.sin(k * (34.7551 + 249609.2807 * n - 546.117 * a - 60.787 * u + 28.679 * o)) - 0.067 * Math.sin(k * (263.6238 + 381403.5993 * n - 228.841 * a - 23.199 * u + 10.941 * o)) + 0.055 * Math.sin(k * (21.6203 - 10821247597e-4 * n - 605.023 * a - 78.757 * u + 37.246 * o)) + 0.055 * Math.sin(k * (308.4192 - 489205.1674 * n + 158.029 * a + 14.915 * u - 7.029 * o)) - 0.054 * Math.sin(k * (8.7216 + 15894779094e-4 * n - 702.824 * a - 67.766 * u + 31.939 * o)) - 0.052 * Math.sin(k * (179.8536 + 19087954705e-4 * n + 359.881 * a + 57.39 * u - 27.189 * o)) - 0.05 * Math.sin(k * (98.7948 + 635080.1741 * n - 882.765 * a - 96.461 * u + 45.533 * o)) - 0.049 * Math.sin(k * (128.6604 - 95795.2683 * n - 318.812 * a - 37.547 * u + 17.738 * o)) - 0.047 * Math.sin(k * (17.3544 + 425341.6552 * n - 370.57 * a - 39.946 * u + 18.854 * o)) - 0.044 * Math.sin(k * (160.4159 + 4067.2942 * n - 107.806 * a - 12.475 * u + 5.913 * o)) - 0.043 * Math.sin(k * (238.1713 + 854535.1727 * n - 31.065 * a + 3.623 * u - 1.769 * o)) + 0.042 * Math.sin(k * (270.4555 + 11401435037e-4 * n - 578.718 * a - 57.123 * u + 26.911 * o)) - 0.042 * Math.sin(k * (132.4925 + 513197.9179 * n + 88.434 * a + 14.388 * u - 6.797 * o)) - 0.041 * Math.sin(k * (122.3573 - 668789.4043 * n - 727.594 * a - 89.441 * u + 42.274 * o)) - 0.04 * Math.sin(k * (105.6788 + 341337.2548 * n - 119.499 * a - 10.765 * u + 5.028 * o)) + 0.038 * Math.sin(k * (135.4921 + 662944.6361 * n - 668.688 * a - 71.47 * u + 33.708 * o)) - 0.037 * Math.sin(k * (242.391 - 51857.2124 * n - 460.54 * a - 54.293 * u + 25.652 * o)) + 0.036 * Math.sin(k * (336.4374 + 13038695784e-4 * n - 155.171 * a - 7.02 * u + 3.259 * o)) + 0.035 * Math.sin(k * (223.0943 - 255454.0489 * n - 850.164 * a - 100.124 * u + 47.302 * o)) - 0.034 * Math.sin(k * (193.2811 - 577061.4302 * n - 300.976 * a - 39.419 * u + 18.623 * o)) + 0.031 * Math.sin(k * (87.6023 - 918398.685 * n - 181.476 * a - 28.654 * u + 13.594 * o)), b = 2.4 * Math.sin(k * (103.2 + 377336.3 * n)), y = 83.353 + 4069.0137 * n - 103.238 * a - 12.492 * u + 5.263 * o + m + 1e-3 * n * b, x = -1.4979 * Math.sin(k * (49.1562 - 75869.812 * n + 35.458 * a + 4.231 * u - 2.001 * o)) - 0.15 * Math.sin(k * (357.5291 + 35999.0503 * n - 1.536 * a + 0.041 * u + 0 * o)) - 0.1226 * Math.sin(k * (235.7004 + 890534.223 * n - 32.601 * a + 3.664 * u - 1.769 * o)) + 0.1176 * Math.sin(k * (186.5442 + 966404.0351 * n - 68.058 * a - 0.567 * u + 0.232 * o)) - 0.0801 * Math.sin(k * (83.3826 - 12006.2998 * n + 247.999 * a + 29.262 * u - 13.826 * o)) - 0.0616 * Math.sin(k * (51.6271 - 111868.8623 * n + 36.994 * a + 4.19 * u - 2.001 * o)) + 0.049 * Math.sin(k * (100.737 + 413335.3554 * n - 122.571 * a - 10.684 * u + 5.028 * o)) + 0.0409 * Math.sin(k * (308.4192 - 489205.1674 * n + 158.029 * a + 14.915 * u - 7.029 * o)) + 0.0327 * Math.sin(k * (134.9634 + 477198.8676 * n + 89.97 * a + 14.348 * u - 6.797 * o)) + 0.0324 * Math.sin(k * (46.6853 - 39870.7617 * n + 33.922 * a + 4.272 * u - 2.001 * o)) + 0.0196 * Math.sin(k * (98.3124 - 151739.624 * n + 70.916 * a + 8.462 * u - 4.001 * o)) + 0.018 * Math.sin(k * (274.1928 - 553068.6797 * n - 54.513 * a - 10.116 * u + 4.797 * o)) + 0.015 * Math.sin(k * (325.7736 - 63863.5122 * n - 212.541 * a - 25.031 * u + 11.826 * o)) - 0.015 * Math.sin(k * (184.1196 + 401329.0556 * n + 125.428 * a + 18.579 * u - 8.798 * o)) - 78e-4 * Math.sin(k * (238.1713 + 854535.1727 * n - 31.065 * a + 3.623 * u - 1.769 * o)) - 45e-4 * Math.sin(k * (10.6638 + 13677330907e-4 * n + 57.37 * a + 18.011 * u - 8.566 * o)) + 44e-4 * Math.sin(k * (321.5076 + 14436029027e-4 * n + 21.912 * a + 13.78 * u - 6.566 * o)) - 42e-4 * Math.sin(k * (162.8868 - 31931.7561 * n - 106.271 * a - 12.516 * u + 5.913 * o)) - 31e-4 * Math.sin(k * (170.9849 - 930404.9848 * n + 66.523 * a + 0.608 * u - 0.232 * o)) + 31e-4 * Math.sin(k * (103.2079 + 377336.3051 * n - 121.035 * a - 10.724 * u + 5.028 * o)) + 29e-4 * Math.sin(k * (222.612 - 10422738471e-4 * n + 103.516 * a + 4.798 * u - 2.232 * o)) + 28e-4 * Math.sin(k * (184.0733 + 10024030853e-4 * n - 69.594 * a - 0.526 * u + 0.232 * o)), P = 25.9 * Math.sin(k * (125 - 1934.1 * n)) - 4.3 * Math.sin(k * (220.2 - 1935.5 * n)), _ = 0.38 * Math.sin(k * (357.5 + 35999.1 * n)), w = 125.0446 - 1934.13618 * n + 20.762 * a + 2.139 * u - 1.65 * o + x + 1e-3 * (P + _ * n), S = -0.92581 * Math.sin(k * (235.7004 + 890534.223 * n - 32.601 * a + 3.664 * u - 1.769 * o)) + 0.33262 * Math.sin(k * (100.737 + 413335.3554 * n - 122.571 * a - 10.684 * u + 5.028 * o)) - 0.18402 * Math.sin(k * (357.5291 + 35999.0503 * n - 1.536 * a + 0.041 * u + 0 * o)) + 0.11007 * Math.sin(k * (134.9634 + 477198.8676 * n + 89.97 * a + 14.348 * u - 6.797 * o)) - 0.06055 * Math.sin(k * (238.1713 + 854535.1727 * n - 31.065 * a + 3.623 * u - 1.769 * o)) + 0.04741 * Math.sin(k * (325.7736 - 63863.5122 * n - 212.541 * a - 25.031 * u + 11.826 * o)) - 0.03086 * Math.sin(k * (10.6638 + 13677330907e-4 * n + 57.37 * a + 18.011 * u - 8.566 * o)) + 0.02184 * Math.sin(k * (103.2079 + 377336.3051 * n - 121.035 * a - 10.724 * u + 5.028 * o)) + 0.01645 * Math.sin(k * (49.1562 - 75869.812 * n + 35.458 * a + 4.231 * u - 2.001 * o)) + 0.01022 * Math.sin(k * (233.2295 + 926533.2733 * n - 34.136 * a + 3.705 * u - 1.769 * o)) - 756e-5 * Math.sin(k * (336.4374 + 13038695784e-4 * n - 155.171 * a - 7.02 * u + 3.259 * o)) - 53e-4 * Math.sin(k * (222.5657 - 441199.8173 * n - 91.506 * a - 14.307 * u + 6.797 * o)) - 496e-5 * Math.sin(k * (162.8868 - 31931.7561 * n - 106.271 * a - 12.516 * u + 5.913 * o)) - 472e-5 * Math.sin(k * (297.8502 + 445267.1115 * n - 16.3 * a + 1.832 * u - 0.884 * o)) - 271e-5 * Math.sin(k * (240.6422 + 818536.1225 * n - 29.529 * a + 3.582 * u - 1.769 * o)) + 264e-5 * Math.sin(k * (132.4925 + 513197.9179 * n + 88.434 * a + 14.388 * u - 6.797 * o)) - 254e-5 * Math.sin(k * (186.5442 + 966404.0351 * n - 68.058 * a - 0.567 * u + 0.232 * o)) + 234e-5 * Math.sin(k * (269.9268 + 954397.7353 * n + 179.941 * a + 28.695 * u - 13.594 * o)) - 22e-4 * Math.sin(k * (13.1347 + 13317340404e-4 * n + 58.906 * a + 17.971 * u - 8.566 * o)) - 202e-5 * Math.sin(k * (355.0582 + 71998.1006 * n - 3.072 * a + 0.082 * u + 0 * o)) + 167e-5 * Math.sin(k * (328.2445 - 99862.5625 * n - 211.005 * a - 25.072 * u + 11.826 * o)) - 143e-5 * Math.sin(k * (173.5506 + 13358013346e-4 * n - 48.901 * a + 5.496 * u - 2.653 * o)) - 121e-5 * Math.sin(k * (98.2661 + 449334.4057 * n - 124.107 * a - 10.643 * u + 5.028 * o)) - 116e-5 * Math.sin(k * (145.6272 + 18449319583e-4 * n + 147.34 * a + 32.359 * u - 15.363 * o)) + 102e-5 * Math.sin(k * (105.6788 + 341337.2548 * n - 119.499 * a - 10.765 * u + 5.028 * o)) - 9e-4 * Math.sin(k * (184.1196 + 401329.0556 * n + 125.428 * a + 18.579 * u - 8.798 * o)) - 86e-5 * Math.sin(k * (338.9083 + 12678705281e-4 * n - 153.636 * a - 7.061 * u + 3.259 * o)) - 78e-5 * Math.sin(k * (111.4008 + 17810684461e-4 * n - 65.201 * a + 7.328 * u - 3.538 * o)) + 69e-5 * Math.sin(k * (323.3027 - 27864.4619 * n - 214.077 * a - 24.99 * u + 11.826 * o)) + 66e-5 * Math.sin(k * (51.6271 - 111868.8623 * n + 36.994 * a + 4.19 * u - 2.001 * o)) + 65e-5 * Math.sin(k * (38.5872 + 858602.4669 * n - 138.871 * a - 8.852 * u + 4.144 * o)) - 6e-4 * Math.sin(k * (83.3826 - 12006.2998 * n + 247.999 * a + 29.262 * u - 13.826 * o)) + 54e-5 * Math.sin(k * (201.474 + 826670.7108 * n - 245.142 * a - 21.367 * u + 10.057 * o)) - 52e-5 * Math.sin(k * (308.4192 - 489205.1674 * n + 158.029 * a + 14.915 * u - 7.029 * o)) + 48e-5 * Math.sin(k * (8.1929 + 1403732141e-3 * n + 55.834 * a + 18.052 * u - 8.566 * o)) - 41e-5 * Math.sin(k * (46.6853 - 39870.7617 * n + 33.922 * a + 4.272 * u - 2.001 * o)) - 33e-5 * Math.sin(k * (274.1928 - 553068.6797 * n - 54.513 * a - 10.116 * u + 4.797 * o)) + 3e-4 * Math.sin(k * (160.4159 + 4067.2942 * n - 107.806 * a - 12.475 * u + 5.913 * o)), z = 3.96 * Math.sin(k * (119.7 + 131.8 * n)) + 1.96 * Math.sin(k * (125 - 1934.1 * n)), T = 0.463 * Math.sin(k * (357.5 + 35999.1 * n)) + 0.152 * Math.sin(k * (238.2 + 854535.2 * n)) - 0.071 * Math.sin(k * (27.8 + 131.8 * n)) - 0.055 * Math.sin(k * (103.2 + 377336.3 * n)) - 0.026 * Math.sin(k * (233.2 + 926533.3 * n)), q = 14 * Math.sin(k * (357.5 + 35999.1 * n)) + 5 * Math.sin(k * (238.2 + 854535.2 * n)), L = 218.31665 + 481267.88134 * n - 13.268 * a + 1.856 * u - 1.534 * o + S + 1e-3 * (z + T * n + q * a);
+    return t.a = c, t.e = g, t.i = 2 * Math.asin(v), t.w = gt.normalize(k * (y - w)), t.N = gt.normalize(k * w), t.M = gt.normalize(k * (L - y)), t;
   },
   corr: function(t, n) {
     var e = gt.normalize(n.M + Math.PI), r = gt.normalize(n.w + Math.PI), i = t.M + t.w, a = i + t.N - e - r, u = -0.022234 * Math.sin(t.M - 2 * a) + // Evection
@@ -9584,7 +9584,7 @@ var Oe = {
     return t.dec += o, t.age = gt.normalize(t.l - n.l + Math.PI), t.phase = 0.5 * (1 - Math.cos(t.age)), t;
   }
 };
-const wn = Math.PI / 180;
+const bn = Math.PI / 180;
 function sa(t) {
   if (t) {
     var n = t.split(".");
@@ -9620,7 +9620,7 @@ const gt = {
   },
   spherical: function(t) {
     const n = Math.sqrt(t.x * t.x + t.y * t.y + t.z * t.z), e = Math.atan(t.y / t.x), r = Math.acos(t.z / n);
-    return [e / wn, r / wn, n];
+    return [e / bn, r / bn, n];
   },
   distance: function(t, n) {
     return Math.acos(Math.sin(t[1]) * Math.sin(n[1]) + Math.cos(t[1]) * Math.cos(n[1]) * Math.cos(t[0] - n[0]));
@@ -9690,7 +9690,7 @@ const gt = {
     if (!arguments.length || arguments[0] === void 0)
       return o;
     for (var S = 0; S < Fe.length; S++)
-      w = Fe[S], w in _ && (e[w] = _[w], w === "a" || w === "e" ? e[w] *= 1 : w !== "ref" && w !== "ep" && (e[w] *= wn), "d" + w in _ && (w = "d" + w, e[w] = _[w], w === "da" || w === "de" ? e[w] *= 1 : e[w] *= wn));
+      w = Fe[S], w in _ && (e[w] = _[w], w === "a" || w === "e" ? e[w] *= 1 : w !== "ref" && w !== "ep" && (e[w] *= bn), "d" + w in _ && (w = "d" + w, e[w] = _[w], w === "da" || w === "de" ? e[w] *= 1 : e[w] *= bn));
     return o;
   }, o.params = function(_) {
     if (!arguments.length)
@@ -9713,22 +9713,22 @@ const gt = {
     return T;
   }
   function f() {
-    var _ = r.ephemeris, w, S, z, T, q = _.e, R = _.M, D = 1e-8, A = 0, L = 1.9, C = !1, N = 0;
-    if (!R)
+    var _ = r.ephemeris, w, S, z, T, q = _.e, L = _.M, D = 1e-8, A = 0, R = 1.9, C = !1, N = 0;
+    if (!L)
       return 0;
-    if (q < 1 && ((R < -Math.PI || R > Math.PI) && (T = gt.normalize0(R), A = R - T, R = T), q < 0.9)) {
-      w = Math.atan2(Math.sin(R), Math.cos(R) - q);
+    if (q < 1 && ((L < -Math.PI || L > Math.PI) && (T = gt.normalize0(L), A = L - T, L = T), q < 0.9)) {
+      w = Math.atan2(Math.sin(L), Math.cos(L) - q);
       do
-        S = (w - q * Math.sin(w) - R) / (1 - q * Math.cos(w)), w -= S;
+        S = (w - q * Math.sin(w) - L) / (1 - q * Math.cos(w)), w -= S;
       while (Math.abs(S) > D);
       return w;
     }
-    if (R < 0 && (R = -R, C = !0), w = R, D = D * Math.abs(1 - q), D < 1e-15 && (D = 1e-15), (q > 0.8 && R < Math.PI / 3 || q > 1) && (z = R / Math.abs(1 - q), z * z > 6 * Math.abs(1 - q) && (R < Math.PI ? z = Math.pow(6 * R, 1 / 3) : z = gt.asinh(R / q)), w = z), q > 1 && R > 4 && (w = Math.log(R)), q < 1)
-      for (; Math.abs(L) > D; )
-        N++ > 8 ? S = c(w, q) - R : S = w - q * Math.sin(w) - R, L = -S / (1 - q * Math.cos(w)), w += L;
+    if (L < 0 && (L = -L, C = !0), w = L, D = D * Math.abs(1 - q), D < 1e-15 && (D = 1e-15), (q > 0.8 && L < Math.PI / 3 || q > 1) && (z = L / Math.abs(1 - q), z * z > 6 * Math.abs(1 - q) && (L < Math.PI ? z = Math.pow(6 * L, 1 / 3) : z = gt.asinh(L / q)), w = z), q > 1 && L > 4 && (w = Math.log(L)), q < 1)
+      for (; Math.abs(R) > D; )
+        N++ > 8 ? S = c(w, q) - L : S = w - q * Math.sin(w) - L, R = -S / (1 - q * Math.cos(w)), w += R;
     else
-      for (; Math.abs(L) > D; )
-        N++ > 7 ? S = -c(w, q) - R : S = q * gt.sinh(w) - w - R, L = -S / (q * gt.cosh(w) - 1), w += L;
+      for (; Math.abs(R) > D; )
+        N++ > 7 ? S = -c(w, q) - L : S = q * gt.sinh(w) - w - L, R = -S / (q * gt.cosh(w) - 1), w += R;
     return C ? A - w : A + w;
   }
   function h() {
@@ -9750,9 +9750,9 @@ const gt = {
     _.tx = w.x, _.ty = w.y, _.tz = w.z;
   }
   function d(_) {
-    let w = r.ephemeris, S = _.ephemeris, z = (23.439292 - 0.0130042 * w.cy - 1667e-10 * w.cy * w.cy + 5028e-10 * w.cy * w.cy * w.cy) * wn, T = Math.sin(z), q = Math.cos(z);
-    var R = i === "lun" ? { x: 0, y: 0, z: 0 } : { x: S.x, y: S.y, z: S.z };
-    w.xeq = w.x - R.x, w.yeq = (w.y - R.y) * q - (w.z - R.z) * T, w.zeq = (w.y - R.y) * T + (w.z - R.z) * q, w.ra = gt.normalize(Math.atan2(w.yeq, w.xeq)), w.dec = Math.atan2(w.zeq, Math.sqrt(w.xeq * w.xeq + w.yeq * w.yeq)), i === "lun" && (w = P(w, S)), w.pos = [w.ra / wn, w.dec / wn], w.rt = Math.sqrt(w.xeq * w.xeq + w.yeq * w.yeq + w.zeq * w.zeq), i !== "sol" && (w.mag = v());
+    let w = r.ephemeris, S = _.ephemeris, z = (23.439292 - 0.0130042 * w.cy - 1667e-10 * w.cy * w.cy + 5028e-10 * w.cy * w.cy * w.cy) * bn, T = Math.sin(z), q = Math.cos(z);
+    var L = i === "lun" ? { x: 0, y: 0, z: 0 } : { x: S.x, y: S.y, z: S.z };
+    w.xeq = w.x - L.x, w.yeq = (w.y - L.y) * q - (w.z - L.z) * T, w.zeq = (w.y - L.y) * T + (w.z - L.z) * q, w.ra = gt.normalize(Math.atan2(w.yeq, w.xeq)), w.dec = Math.atan2(w.zeq, Math.sqrt(w.xeq * w.xeq + w.yeq * w.yeq)), i === "lun" && (w = P(w, S)), w.pos = [w.ra / bn, w.dec / bn], w.rt = Math.sqrt(w.xeq * w.xeq + w.yeq * w.yeq + w.zeq * w.zeq), i !== "sol" && (w.mag = v());
   }
   function v() {
     var _ = r.ephemeris, w = _.r, S = _.rt, z = Math.acos((w * w + S * S - 1) / (2 * w * S)), T = 0.666 * ((1 - z / Math.PI) * Math.cos(z) + 1 / Math.PI * Math.sin(z)), q = r.H * 1 + 5 * Math.log(w * S) * Math.LOG10E - 2.5 * Math.log(T) * Math.LOG10E;
@@ -9770,8 +9770,8 @@ const gt = {
     var w = _.getUTCFullYear(), S = _.getUTCMonth() + 1, z = _.getUTCDate(), T = (_.getUTCHours() - 12 + _.getUTCMinutes() / 60 + _.getUTCSeconds() / 3600) / 24, q = -4799;
     if (w < q)
       return -1;
-    var R = Math.floor((14 - S) / 12), D = w + 4800 - R, A = S + 12 * R - 3, L = z + Math.floor((153 * A + 2) / 5) + 365 * D + Math.floor(D / 4) - Math.floor(D / 100) + Math.floor(D / 400) - 32045;
-    return L + T;
+    var L = Math.floor((14 - S) / 12), D = w + 4800 - L, A = S + 12 * L - 3, R = z + Math.floor((153 * A + 2) / 5) + 365 * D + Math.floor(D / 4) - Math.floor(D / 100) + Math.floor(D / 400) - 32045;
+    return R + T;
   }
   function x(_) {
     if (typeof Oe < "u")
@@ -9867,13 +9867,13 @@ const Mc = function() {
       return i = o, u;
   }, u;
 };
-function pn(t, n) {
+function dn(t, n) {
   return t.projection.clip && p.geo.distance(t.config.center, n) > Math.PI / 2 ? 0 : 1;
 }
-function qn(t, n) {
+function Nn(t, n) {
   t.ctx.fillStyle = n.fill || null, t.ctx.strokeStyle = n.stroke || null, t.ctx.lineWidth = n.width || null, t.ctx.globalAlpha = n.opacity !== null ? n.opacity : 1, t.ctx.font = n.font || null, "dash" in n ? t.ctx.setLineDash(n.dash) : t.ctx.setLineDash([]), t.ctx.beginPath();
 }
-function Zt(t, n) {
+function Xt(t, n) {
   t.ctx.fillStyle = n.fill, t.ctx.textAlign = n.align || "left", t.ctx.textBaseline = n.baseline || "bottom", t.ctx.globalAlpha = n.opacity !== null ? n.opacity : 1, t.ctx.font = n.font;
 }
 function os(t, n, e) {
@@ -9959,7 +9959,7 @@ function ag(t) {
 }
 function vc(t) {
   for (let n in t.config.lines)
-    n !== "graticule" && t.container.append("path").datum(p.geo.circle().angle([90]).origin($n("Point", j1[n], t.config.transform))).attr("class", n);
+    n !== "graticule" && t.container.append("path").datum(p.geo.circle().angle([90]).origin(Qt("Point", j1[n], t.config.transform))).attr("class", n);
 }
 function ig(t, n) {
   t.container.selectAll(t.parentElement + " .mway").data(n.features).enter().append("path").attr("class", "mw");
@@ -10001,13 +10001,14 @@ function hg(t) {
   };
 }
 function yi(t) {
-  t.ctx.clearRect(0, 0, t.setup.canvas.w, t.setup.canvas.h);
+  var n;
+  (n = t.ctx) == null || n.clearRect(0, 0, t.setup.canvas.w, t.setup.canvas.h);
 }
 function Mo(t, n) {
   var r, i;
   (r = t.ctx) == null || r.save();
   const e = t.mapGeoProjection.rotate();
-  t.mapGeoProjection.rotate([0, 0, 0]), qn(t, t.config.background), t.container.selectAll(t.parentElement + " .outline").attr("d", t.map), n === !0 ? (t.ctx.globalAlpha = 1, t.ctx.stroke()) : t.ctx.fill(), t.mapGeoProjection.rotate(e), (i = t.ctx) == null || i.restore();
+  t.mapGeoProjection.rotate([0, 0, 0]), Nn(t, t.config.background), t.container.selectAll(t.parentElement + " .outline").attr("d", t.map), n === !0 ? (t.ctx.globalAlpha = 1, t.ctx.stroke()) : t.ctx.fill(), t.mapGeoProjection.rotate(e), (i = t.ctx) == null || i.restore();
 }
 async function gg(t) {
   var n, e;
@@ -10017,30 +10018,30 @@ async function gg(t) {
       ig(t, r);
     }
     (n = t.ctx) == null || n.save(), t.container.selectAll(t.parentElement + " .mw").each(function(r) {
-      qn(t, t.config.mw.style), t.map(r), t.ctx.fill();
+      Nn(t, t.config.mw.style), t.map(r), t.ctx.fill();
     }), t.config.transform !== "supergalactic" && t.config.background.opacity > 0.95 && t.container.selectAll(t.parentElement + " .mwbg").each(function(r) {
-      qn(t, t.config.background), t.map(r), t.ctx.fill();
+      Nn(t, t.config.background), t.map(r), t.ctx.fill();
     }), (e = t.ctx) == null || e.restore();
   }
 }
 function pg(t) {
   var n, e;
-  vc(t), (n = t.ctx) == null || n.save();
+  t.started || vc(t), (n = t.ctx) == null || n.save();
   for (let r in t.config.lines)
-    t.config.lines[r].show && (qn(t, t.config.lines[r]), t.container.selectAll(t.parentElement + " ." + r).attr("d", t.map), t.ctx.stroke());
+    t.config.lines[r].show && (Nn(t, t.config.lines[r]), t.container.selectAll(t.parentElement + " ." + r).attr("d", t.map), t.ctx.stroke());
   (e = t.ctx) == null || e.restore();
 }
 function dg(t) {
   var n, e;
-  (n = t.ctx) == null || n.save(), "lon" in t.config.lines.graticule && (Zt(t, t.config.lines.graticule.lon), t.container.selectAll(t.parentElement + " .graticule_lon").each(function(r) {
+  (n = t.ctx) == null || n.save(), "lon" in t.config.lines.graticule && (Xt(t, t.config.lines.graticule.lon), t.container.selectAll(t.parentElement + " .graticule_lon").each(function(r) {
     const i = r.properties;
-    if (pn(t, r.geometry.coordinates)) {
+    if (dn(t, r.geometry.coordinates)) {
       const a = t.mapGeoProjection(r.geometry.coordinates);
       ss(t, a, i.orientation), t.ctx.fillText(i.value, a[0], a[1]);
     }
-  })), "lat" in t.config.lines.graticule && (Zt(t, t.config.lines.graticule.lat), t.container.selectAll(t.parentElement + " .graticule_lat").each(function(r) {
+  })), "lat" in t.config.lines.graticule && (Xt(t, t.config.lines.graticule.lat), t.container.selectAll(t.parentElement + " .graticule_lat").each(function(r) {
     const i = r.properties;
-    if (pn(t, r.geometry.coordinates)) {
+    if (dn(t, r.geometry.coordinates)) {
       var a = t.mapGeoProjection(r.geometry.coordinates);
       ss(t, a, i.orientation), t.ctx.fillText(i.value, a[0], a[1]);
     }
@@ -10054,7 +10055,7 @@ async function Mg(t) {
       ug(t, r);
     }
     t.container.selectAll(t.parentElement + " .boundaryline").each(function(r) {
-      qn(t, t.config.constellations.boundStyle), t.map(r), t.ctx.stroke();
+      Nn(t, t.config.constellations.boundStyle), t.map(r), t.ctx.stroke();
     }), t.ctx.setLineDash([]);
   }
   if (t.config.constellations.lines) {
@@ -10072,9 +10073,9 @@ async function Mg(t) {
       const r = await t.dataLoader.getRemoteData("constellations");
       og(t, r);
     }
-    Zt(t, t.config.constellations.nameStyle), t.container.selectAll(t.parentElement + " .constname").each(function(r) {
+    Xt(t, t.config.constellations.nameStyle), t.container.selectAll(t.parentElement + " .constname").each(function(r) {
       const i = r.properties;
-      if (pn(t, r.geometry.coordinates)) {
+      if (dn(t, r.geometry.coordinates)) {
         os(t, i.rank, t.config.constellations.nameStyle);
         var a = t.mapGeoProjection(r.geometry.coordinates);
         t.ctx.fillText(J1(t, r), a[0], a[1]);
@@ -10090,11 +10091,11 @@ async function vg(t) {
       const r = await t.dataLoader.getRemoteData(t.config.stars.data);
       lg(t, r);
     }
-    await t.dataLoader.getRemoteData("starnames"), (n = t.ctx) == null || n.save(), qn(t, t.config.stars.style), t.container.selectAll(t.parentElement + " .star").each(function(r) {
+    await t.dataLoader.getRemoteData("starnames"), (n = t.ctx) == null || n.save(), Nn(t, t.config.stars.style), t.container.selectAll(t.parentElement + " .star").each(function(r) {
       const i = r.properties;
-      if (pn(t, r.geometry.coordinates) && i.mag <= t.config.stars.limit) {
+      if (dn(t, r.geometry.coordinates) && i.mag <= t.config.stars.limit) {
         const a = t.mapGeoProjection(r.geometry.coordinates), u = W1(t, i);
-        t.ctx.fillStyle = K1(t, i), t.ctx.beginPath(), t.ctx.arc(a[0], a[1], u, 0, 2 * Math.PI), t.ctx.closePath(), t.ctx.fill(), t.dataLoader.data.starnames && (t.config.stars.designation && i.mag <= t.config.stars.designationLimit * t.drawParams.adapt && (Zt(t, t.config.stars.designationStyle), t.ctx.fillText(X1(t, r.id), a[0] + u, a[1])), t.config.stars.propername && i.mag <= t.config.stars.propernameLimit * t.drawParams.adapt && (Zt(t, t.config.stars.propernameStyle), t.ctx.fillText($1(t, r.id), a[0] - u, a[1])));
+        t.ctx.fillStyle = K1(t, i), t.ctx.beginPath(), t.ctx.arc(a[0], a[1], u, 0, 2 * Math.PI), t.ctx.closePath(), t.ctx.fill(), t.dataLoader.data.starnames && (t.config.stars.designation && i.mag <= t.config.stars.designationLimit * t.drawParams.adapt && (Xt(t, t.config.stars.designationStyle), t.ctx.fillText(X1(t, r.id), a[0] + u, a[1])), t.config.stars.propername && i.mag <= t.config.stars.propernameLimit * t.drawParams.adapt && (Xt(t, t.config.stars.propernameStyle), t.ctx.fillText($1(t, r.id), a[0] - u, a[1])));
       }
     }), (e = t.ctx) == null || e.restore();
   }
@@ -10108,11 +10109,11 @@ async function mg(t) {
     }
     await t.dataLoader.getRemoteData("dsonames"), (n = t.ctx) == null || n.save(), t.container.selectAll(t.parentElement + " .dso").each(function(r) {
       const i = r.properties;
-      if (pn(t, r.geometry.coordinates) && us(t, i, t.config.dsos.limit)) {
+      if (dn(t, r.geometry.coordinates) && us(t, i, t.config.dsos.limit)) {
         const a = t.mapGeoProjection(r.geometry.coordinates), u = i.type;
-        qn(t, t.config.dsos.colors ? t.config.dsos.symbols[u] : t.config.dsos.style);
+        Nn(t, t.config.dsos.colors ? t.config.dsos.symbols[u] : t.config.dsos.style);
         const o = Y1(t, i, a);
-        "stroke" in t.config.dsos.symbols[u] ? t.ctx.stroke() : t.ctx.fill(), t.config.dsos.names && us(t, i, t.config.dsos.nameLimit * t.drawParams.adapt) && (Zt(t, t.config.dsos.nameStyle), t.config.dsos.colors && (t.ctx.fillStyle = t.config.dsos.symbols[u].fill), t.ctx.fillText(Z1(t, r), a[0] + o, a[1] - o));
+        "stroke" in t.config.dsos.symbols[u] ? t.ctx.stroke() : t.ctx.fill(), t.config.dsos.names && us(t, i, t.config.dsos.nameLimit * t.drawParams.adapt) && (Xt(t, t.config.dsos.nameStyle), t.config.dsos.colors && (t.ctx.fillStyle = t.config.dsos.symbols[u].fill), t.ctx.fillText(Z1(t, r), a[0] + o, a[1] - o));
       }
     }), (e = t.ctx) == null || e.restore();
   }
@@ -10129,12 +10130,12 @@ async function yg(t) {
   (r = t.ctx) == null || r.save(), t.container.selectAll(t.parentElement + " .planet").each(function(a) {
     const u = a.id();
     let o = 12 * t.drawParams.adapt;
-    const s = a(n).equatorial(e), l = $n("Point", s.ephemeris.pos, t.config.transform), c = Mc();
-    if (pn(t, l)) {
+    const s = a(n).equatorial(e), l = Qt("Point", s.ephemeris.pos, t.config.transform), c = Mc();
+    if (dn(t, l)) {
       const h = t.mapGeoProjection(l), g = t.config.planets.symbols[u];
-      if (t.config.planets.symbolType === "letter" ? (Zt(t, t.config.planets.symbolStyle), t.ctx.fillStyle = g.fill, t.ctx.fillText(g.letter, h[0], h[1])) : u === "lun" ? ("size" in g && Number.isFinite(g.size) && (o = g.size * t.drawParams.adapt), t.ctx.fillStyle = g.fill, c.type("crescent").size(o * o).age(s.ephemeris.age).position(h)(t.ctx)) : t.config.planets.symbolType === "disk" ? (o = "size" in g && Number.isFinite(g.size) ? g.size * t.drawParams.adapt : tg(t, s.ephemeris), t.ctx.fillStyle = g.fill, c.type("circle").size(o * o).position(h)(t.ctx), t.ctx.fill()) : t.config.planets.symbolType === "symbol" && (Zt(t, t.config.planets.symbolStyle), t.ctx.font = ng(t, t.config.planets.symbolStyle.font), t.ctx.fillStyle = g.fill, t.ctx.fillText(g[t.config.planets.symbolType], h[0], h[1])), t.config.planets.names) {
+      if (t.config.planets.symbolType === "letter" ? (Xt(t, t.config.planets.symbolStyle), t.ctx.fillStyle = g.fill, t.ctx.fillText(g.letter, h[0], h[1])) : u === "lun" ? ("size" in g && Number.isFinite(g.size) && (o = g.size * t.drawParams.adapt), t.ctx.fillStyle = g.fill, c.type("crescent").size(o * o).age(s.ephemeris.age).position(h)(t.ctx)) : t.config.planets.symbolType === "disk" ? (o = "size" in g && Number.isFinite(g.size) ? g.size * t.drawParams.adapt : tg(t, s.ephemeris), t.ctx.fillStyle = g.fill, c.type("circle").size(o * o).position(h)(t.ctx), t.ctx.fill()) : t.config.planets.symbolType === "symbol" && (Xt(t, t.config.planets.symbolStyle), t.ctx.font = ng(t, t.config.planets.symbolStyle.font), t.ctx.fillStyle = g.fill, t.ctx.fillText(g[t.config.planets.symbolType], h[0], h[1])), t.config.planets.names) {
         var f = s[t.config.planets.namesType];
-        Zt(t, t.config.planets.nameStyle), t.ctx.fillStyle = g.fill, t.ctx.fillText(f, h[0] - o / 2, h[1] + o / 2);
+        Xt(t, t.config.planets.nameStyle), t.ctx.fillStyle = g.fill, t.ctx.fillText(f, h[0] - o / 2, h[1] + o / 2);
       }
     }
   }), (i = t.ctx) == null || i.restore();
@@ -10151,49 +10152,46 @@ const cs = function(t, n, e, r, i, a, u = {}) {
   t.fillText(r, n, e), t.restore();
 };
 function _g(t) {
-  var u, o;
-  const n = "__custom__points__";
+  var i, a;
   t.container.selectAll(t.parentElement + " .custompoints").remove();
-  const e = t.dataLoader.getData(n, t.customData.points);
-  ls(t, ".custompoints", "custompoints", e);
-  const r = "__custom__lines__";
-  t.container.selectAll(t.parentElement + " .customlines").remove();
-  const i = t.dataLoader.getData(r, t.customData.lines);
-  ls(t, ".customlines", "customlines", i);
-  const a = {
+  const n = t.dataLoader.getData("__custom__points__", t.customData.points);
+  ls(t, ".cpoints", "custompoints", n), t.container.selectAll(t.parentElement + " .customlines").remove();
+  const e = t.dataLoader.getData("__custom__lines__", t.customData.lines);
+  ls(t, ".clines", "customlines", e);
+  const r = {
     fillStyle: "yellow",
     lineWidth: 3,
     strokeStyle: "yellow"
   };
-  (u = t.ctx) == null || u.save(), t.container.selectAll(t.parentElement + " .custompoints").each(function(s) {
-    if (pn(t, s.geometry.coordinates)) {
-      const l = s.properties, c = { ...a, ...l.style };
-      for (const M of Object.keys(c))
-        t.ctx[M] = c[M];
-      const f = t.mapGeoProjection(s.geometry.coordinates);
-      t.ctx.beginPath(), t.ctx.arc(f[0], f[1], l.dim, 0, 2 * Math.PI), t.ctx.closePath(), t.ctx.fill();
-      const [h, g] = [t.ctx.measureText(l.name).width + 4, 14];
-      cs(t.ctx, f[0] - 10 - h, f[1] - 2, h + 8, g, 3, { strokeStyle: "white" }), fs(t.ctx, f[0] - h / 2 - 6, f[1] + g - 6, l.name, { textAlign: "center", fillStyle: "black" });
+  (i = t.ctx) == null || i.save(), t.container.selectAll(t.parentElement + " .custompoints").each(function(u) {
+    if (dn(t, u.geometry.coordinates)) {
+      const o = u.properties, s = { ...r, ...o.style };
+      for (const h of Object.keys(s))
+        t.ctx[h] = s[h];
+      const l = t.mapGeoProjection(u.geometry.coordinates);
+      t.ctx.beginPath(), t.ctx.arc(l[0], l[1], o.dim, 0, 2 * Math.PI), t.ctx.closePath(), t.ctx.fill();
+      const [c, f] = [t.ctx.measureText(o.name).width + 4, 14];
+      cs(t.ctx, l[0] - 10 - c, l[1] - 2, c + 8, f, 3, { strokeStyle: "white" }), fs(t.ctx, l[0] - c / 2 - 6, l[1] + f - 6, o.name, { textAlign: "center", fillStyle: "black" });
     }
-  }), t.container.selectAll(t.parentElement + " .customlines").each(function(s) {
+  }), t.container.selectAll(t.parentElement + " .customlines").each(function(u) {
     t.ctx.beginPath();
-    const l = s.properties, c = { ...a, ...l.style };
-    for (const v of Object.keys(c))
-      t.ctx[v] = c[v];
-    s.geometry.coordinates.forEach((v) => {
-      v.forEach((m, b) => {
-        if (pn(t, s.geometry.coordinates)) {
-          const y = t.mapGeoProjection(m);
-          b === 0 ? t.ctx.moveTo(y[0], y[1]) : t.ctx.lineTo(y[0], y[1]);
+    const o = u.properties, s = { ...r, ...o.style };
+    for (const M of Object.keys(s))
+      t.ctx[M] = s[M];
+    u.geometry.coordinates.forEach((M) => {
+      M.forEach((d, v) => {
+        if (dn(t, u.geometry.coordinates)) {
+          const m = t.mapGeoProjection(d);
+          v === 0 ? t.ctx.moveTo(m[0], m[1]) : t.ctx.lineTo(m[0], m[1]);
         }
       });
     }), t.ctx.stroke();
-    const h = { ...a, ...l.style };
-    for (const v of Object.keys(h))
-      t.ctx[v] = h[v];
-    const g = t.mapGeoProjection(l.nameCoordinates), [M, d] = [t.ctx.measureText(l.name).width + 4, 14];
-    cs(t.ctx, g[0] - 10 - M, g[1] - 2, M + 8, d, 3, { strokeStyle: "white" }), fs(t.ctx, g[0] - M / 2 - 6, g[1] + d - 6, l.name, { textAlign: "center", fillStyle: "black" });
-  }), (o = t.ctx) == null || o.restore();
+    const c = { ...r, ...o.style };
+    for (const M of Object.keys(c))
+      t.ctx[M] = c[M];
+    const f = t.mapGeoProjection(o.nameCoordinates), [h, g] = [t.ctx.measureText(o.name).width + 4, 14];
+    cs(t.ctx, f[0] - 10 - h, f[1] - 2, h + 8, g, 3, { strokeStyle: "white" }), fs(t.ctx, f[0] - h / 2 - 6, f[1] + g - 6, o.name, { textAlign: "center", fillStyle: "black" });
+  }), (a = t.ctx) == null || a.restore();
 }
 function la(t, n) {
   return Math.round(Math.pow(10, n) * t) / Math.pow(10, n);
@@ -10306,7 +10304,9 @@ const Ag = function(t) {
     setLocation: () => null,
     setDate: () => null,
     addCustomPointsAndRedraw: () => null,
+    clearCustomPointsAndRedraw: () => null,
     addCustomLinesAndRedraw: () => null,
+    clearCustomLinesAndRedraw: () => null,
     clearAllCustomData: () => null
   };
   return e.start = async function() {
@@ -10337,7 +10337,7 @@ const Ag = function(t) {
     }), o;
   }, e.setDate = async function(r) {
     if (e.date = r, e.config.follow === "zenith") {
-      const i = { altitude: 90, azimuth: 0 }, a = $n(
+      const i = { altitude: 90, azimuth: 0 }, a = Qt(
         "Point",
         es(e.date, i, e.location),
         e.config.transform
@@ -10347,7 +10347,7 @@ const Ag = function(t) {
       await e.redraw();
   }, e.setLocation = async function(r, i) {
     if (e.location = r || { latitude: 0, longitude: 0 }, e.date = i || e.date, e.config.follow === "zenith") {
-      const a = { altitude: 90, azimuth: 0 }, u = $n(
+      const a = { altitude: 90, azimuth: 0 }, u = Qt(
         "Point",
         es(e.date, a, r),
         e.config.transform
@@ -10366,25 +10366,39 @@ const Ag = function(t) {
       },
       geometry: {
         type: "Point",
-        coordinates: Ve(i.coordinates)
+        coordinates: Qt(
+          "Point",
+          Ve(i.coordinates),
+          e.dataLoader.transformerKey
+        )
       }
     }))), await e.redraw();
+  }, e.clearCustomPointsAndRedraw = async function() {
+    e.customData.points.features = [], await e.redraw();
   }, e.addCustomLinesAndRedraw = async function(r) {
     e.customData.lines.features.push(...r.map((i) => ({
       type: "Feature",
       id: i.name,
       properties: {
         name: i.name,
-        nameCoordinates: Ve(i.nameCoordinates),
+        nameCoordinates: Qt(
+          "Point",
+          Ve(i.nameCoordinates),
+          e.dataLoader.transformerKey
+        ),
         style: i.options
       },
       geometry: {
         type: "MultiLineString",
-        coordinates: [
-          i.coordinatesList.map(Ve)
-        ]
+        coordinates: Qt(
+          "MultiLineString",
+          i.coordinatesList.map(Ve),
+          e.dataLoader.transformerKey
+        )
       }
     }))), await e.redraw();
+  }, e.clearCustomLinesAndRedraw = async function() {
+    e.customData.lines.features = [], await e.redraw();
   }, e.clearAllCustomData = async function() {
     e.customData = ts, await e.redraw();
   }, e;

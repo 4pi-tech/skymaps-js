@@ -69,6 +69,8 @@ export interface Skymap {
   setLocation: Function
   setDate: Function
   addCustomPointsAndRedraw: Function
+  clearCustomPointsAndRedraw: Function
   addCustomLinesAndRedraw: Function
+  clearCustomLinesAndRedraw: Function
   clearAllCustomData: Function
 }
