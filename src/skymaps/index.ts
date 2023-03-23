@@ -208,10 +208,15 @@ const makeSkymap = function (override: object) {
         },
         geometry: {
           type: 'Point',
-          coordinates: getEquatorialShiftedDegreesFromEquatorial(p.coordinates)
+          coordinates: transformCoordinates(
+            'Point',
+            getEquatorialShiftedDegreesFromEquatorial(p.coordinates),
+            skymap.dataLoader.transformerKey
+          )
         }
       }
     }))
+
     await skymap.redraw()
   }
 
@@ -222,14 +227,20 @@ const makeSkymap = function (override: object) {
         id: l.name,
         properties: {
           name: l.name,
-          nameCoordinates: getEquatorialShiftedDegreesFromEquatorial(l.nameCoordinates),
+          nameCoordinates: transformCoordinates(
+            'Point',
+            getEquatorialShiftedDegreesFromEquatorial(l.nameCoordinates),
+            skymap.dataLoader.transformerKey
+          ),
           style: l.options
         },
         geometry: {
           type: 'MultiLineString',
-          coordinates: [
-            l.coordinatesList.map(getEquatorialShiftedDegreesFromEquatorial)
-          ]
+          coordinates: transformCoordinates(
+            'MultiLineString',
+            l.coordinatesList.map(getEquatorialShiftedDegreesFromEquatorial),
+            skymap.dataLoader.transformerKey
+          )
         }
       }
     }))
