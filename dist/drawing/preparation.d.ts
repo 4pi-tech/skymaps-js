@@ -11,4 +11,5 @@ export declare function prepareStarsDrawing(sm: Skymap, data: GeoJsonData): void
 export declare function prepareDSOsDrawing(sm: Skymap, data: GeoJsonData): void;
 export declare function preparePlanetsDrawing(sm: Skymap, data: any): void;
 export declare function prepareCustomDrawing(sm: Skymap, className: string, attrName: string, data: GeoJsonData): void;
+export declare function clearPlanetsDrawing(sm: Skymap): void;
 //# sourceMappingURL=preparation.d.ts.map
