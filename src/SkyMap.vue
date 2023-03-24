@@ -10,8 +10,7 @@
     <button @click="setDayMinus">-1d</button>
     <button @click="setNow">set now</button>
     <button @click="setDayPlus">+1d</button>
-  </div>
-  <div>
+    &nbsp;&nbsp;
     <button @click="setZoomMinus">-1z</button>
     <button @click="setZoom">set 2000</button>
     <button @click="setZoomPlus">+1z</button>
@@ -19,8 +18,12 @@
   <div>
     <button @click="addPoint">addPoint</button>
     <button @click="clearPoints">clearPoints</button>
+    &nbsp;&nbsp;
     <button @click="addLine">addLine</button>
     <button @click="clearLines">clearLines</button>
+  </div>
+  <div>
+    <button @click="randomizePlanets">randomizePlanets</button>
   </div>
 </template>
 
@@ -89,8 +92,16 @@
     newSkymap0.clearCustomPointsAndRedraw()
   }
 
-  function clearLines() {
+  function clearLines () {
     newSkymap0.clearCustomLinesAndRedraw()
+  }
+
+  const planetKeys = ['sol', 'mer', 'ven', 'ter', 'lun', 'mar', 'jup', 'sat', 'ura', 'nep', 'cer', 'plu']
+
+  function randomizePlanets () {
+    newSkymap0.config.planets.which = planetKeys.filter(k => k === 'ter' || Math.random() > 0.4)
+    console.log(newSkymap0.config.planets.which)
+    newSkymap0.redraw()
   }
 
   function addLine () {

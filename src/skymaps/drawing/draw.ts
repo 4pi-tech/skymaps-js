@@ -29,6 +29,7 @@ import {
   starSize
 } from './helpers'
 import {
+  clearPlanetsDrawing,
   prepareConstellationBordersDrawing,
   prepareConstellationLinesDrawing,
   prepareConstellationNamesDrawing,
@@ -323,12 +324,14 @@ export async function drawPlanets (sm: Skymap) {
     return
   }
 
-  if (!sm.dataLoader.hasData('planets') || !sm.started) {
-    const remotePlanetsData = await sm.dataLoader.getRemoteData('planets')
-    const { data, origin } = preparePlanetKeplerData(remotePlanetsData, sm.config)
-    preparePlanetsDrawing(sm, data)
+  const remotePlanetsData = await sm.dataLoader.getRemoteData('planets')
+  const { data, origin } = preparePlanetKeplerData(remotePlanetsData, sm.config)
+  if (origin && !sm.dataLoader.data.origin) {
     sm.dataLoader.data.origin = origin
   }
+
+  clearPlanetsDrawing(sm)
+  preparePlanetsDrawing(sm, data)
 
   const dt = sm.date
   const o = sm.dataLoader.data.origin(dt).spherical()

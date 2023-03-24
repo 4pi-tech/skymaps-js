@@ -152,3 +152,8 @@ export function prepareCustomDrawing (sm: Skymap, className: string, attrName: s
     .append('path')
     .attr('class', attrName)
 }
+
+
+export function clearPlanetsDrawing (sm: Skymap) {
+  sm.container.selectAll(sm.parentElement + ' .planet').remove()
+}
