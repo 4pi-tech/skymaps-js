@@ -148,7 +148,6 @@ export async function rotate (sm: Skymap, config: any) {
   // .transition()
   // .duration(0)
   // .tween('center', async function () {
-  //   sm.config.orientationfixed = oof
   //   const rotation = getAngles(sm.config.center)
   //   sm.mapGeoProjection.rotate(rotation)
   //   await sm.redraw()
@@ -157,6 +156,8 @@ export async function rotate (sm: Skymap, config: any) {
   // It draws a second time at the end, which makes line more fat
   // It triggers some error in the console, as if a call to a Tweens was going beyond index
   // It prevents (maybe because of the error just above) the next animation!
+
+  sm.config.orientationfixed = oof
 
   return interval
 }
