@@ -92,7 +92,6 @@ export async function rotate (sm: Skymap, config: any) {
     keep = true // keep latitude fixed if equal
   }
 
-  sm.config = { ...sm.config, ...config }
   const d = expRound(d3.geo.distance(originalCenter, sm.config.center), 2)
   const o = d3.geo.distance([originalCenter[2], 0], [sm.config.center![2], 0])
 
