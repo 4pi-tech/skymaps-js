@@ -100,7 +100,6 @@
 
   function randomizePlanets () {
     newSkymap0.config.planets.which = planetKeys.filter(k => k === 'ter' || Math.random() > 0.4)
-    console.log(newSkymap0.config.planets.which)
     newSkymap0.redraw()
   }
 
