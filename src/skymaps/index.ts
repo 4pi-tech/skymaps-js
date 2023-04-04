@@ -127,12 +127,12 @@ const makeSkymap = function (override: object) {
     await skymap.zoomTo(this.mapGeoProjection.scale() * factor)
   }
 
-  skymap.zoomTo = async function (scale: number) {
+  skymap.zoomTo = async function (scale: number, disableAnimation?: boolean) {
     const ext = this.geoZoom.scaleExtent()
     const sc0 = this.mapGeoProjection.scale()
     const sc1 = Math.min(Math.max(ext[0], scale), ext[1])
 
-    if (skymap.config.disableAnimations) {
+    if (skymap.config.disableAnimations || disableAnimation) {
       skymap.mapGeoProjection.scale(sc1)
       skymap.geoZoom.scale(sc1)
       await skymap.redraw()
