@@ -10226,24 +10226,23 @@ async function kg(t) {
   Ze(t), await t.redraw();
 }
 async function hs(t, n) {
-  const e = t.config.center || [0, 0, 0], r = t.mapGeoProjection.rotate(), i = t.mapGeoProjection.scale();
-  t.config.orientationfixed;
-  let a = w1, u = !1, o = null, s = null, l = null;
-  la(r[1], 1) === -la(n.center[1], 1) && (u = !0), t.config = { ...t.config, ...n };
-  const c = la(p.geo.distance(e, t.config.center), 2), f = p.geo.distance([e[2], 0], [t.config.center[2], 0]);
-  if (c < Ju && f < Ju || t.config.disableAnimations) {
-    const g = br(t.config.center);
-    return t.mapGeoProjection.rotate(g), await t.redraw(), 0;
+  const e = t.config.center || [0, 0, 0], r = t.mapGeoProjection.rotate(), i = t.mapGeoProjection.scale(), a = t.config.orientationfixed;
+  let u = w1, o = !1, s = null, l = null, c = null;
+  la(r[1], 1) === -la(t.config.center[1], 1) && (o = !0);
+  const f = la(p.geo.distance(e, t.config.center), 2), h = p.geo.distance([e[2], 0], [t.config.center[2], 0]);
+  if (f < Ju && h < Ju || t.config.disableAnimations) {
+    const v = br(t.config.center);
+    return t.mapGeoProjection.rotate(v), await t.redraw(), 0;
   }
-  const h = t.projection.scale * t.setup.container.w / 1024;
-  return i > h * _1 ? s = p.interpolateNumber(i, h) : s = () => i, f === 0 ? l = () => r[2] : l = bg(e[2], t.config.center[2]), c > 3.14 && (t.config.center[0] -= 0.01), t.config.orientationfixed = !1, c === 0 ? o = () => t.config.center : o = p.geo.interpolate(e, t.config.center), a = c !== 0 ? a * c : a * f, p.select({}).transition().duration(a).tween("center", function() {
-    return async function(g) {
-      var v = br(o(g));
-      v[2] = l(g);
-      const d = g < 0.5 ? s(g) : s(1 - g);
-      u && (v[1] = r[1]), t.mapGeoProjection.scale(d), t.mapGeoProjection.rotate(v), await t.redraw();
+  const g = t.projection.scale * t.setup.container.w / 1024;
+  return i > g * _1 ? l = p.interpolateNumber(i, g) : l = () => i, h === 0 ? c = () => r[2] : c = bg(e[2], t.config.center[2]), f > 3.14 && (t.config.center[0] -= 0.01), t.config.orientationfixed = !1, f === 0 ? s = () => t.config.center : s = p.geo.interpolate(e, t.config.center), u = f !== 0 ? u * f : u * h, p.select({}).transition().duration(u).tween("center", function() {
+    return async function(v) {
+      var d = br(s(v));
+      d[2] = c(v);
+      const M = v < 0.5 ? l(v) : l(1 - v);
+      o && (d[1] = r[1]), t.mapGeoProjection.scale(M), t.mapGeoProjection.rotate(d), await t.redraw();
     };
-  }), a;
+  }), t.config.orientationfixed = a, u;
 }
 function Pg(t) {
   if (t.config.interactive && (!t.geoZoom || !t.parentElement))
@@ -10336,24 +10335,24 @@ const qg = function(t) {
         e.mapGeoProjection.scale(c), await e.redraw();
       };
     }), o;
-  }, e.setDate = async function(r) {
+  }, e.setDate = async function(r, i) {
     if (e.date = r, e.config.follow === "zenith") {
-      const i = { altitude: 90, azimuth: 0 }, a = Qt(
-        "Point",
-        es(e.date, i, e.location),
-        e.config.transform
-      );
-      a[2] = 0, await hs(this, { center: a });
-    } else
-      await e.redraw();
-  }, e.setLocation = async function(r, i) {
-    if (e.location = r || { latitude: 0, longitude: 0 }, e.date = i || e.date, e.config.follow === "zenith") {
       const a = { altitude: 90, azimuth: 0 }, u = Qt(
         "Point",
-        es(e.date, a, r),
+        es(e.date, a, e.location),
         e.config.transform
       );
-      u[2] = 0, await hs(e, { center: u });
+      u[2] = 0, e.config.center = u, await hs(this);
+    } else
+      await e.redraw();
+  }, e.setLocation = async function(r, i, a) {
+    if (e.location = r || { latitude: 0, longitude: 0 }, e.date = i || e.date, e.config.follow === "zenith") {
+      const u = { altitude: 90, azimuth: 0 }, o = Qt(
+        "Point",
+        es(e.date, u, r),
+        e.config.transform
+      );
+      o[2] = 0, e.config.center = o, await hs(e);
     } else
       await e.redraw();
   }, e.addCustomPointsAndRedraw = async function(r) {
