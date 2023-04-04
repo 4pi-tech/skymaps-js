@@ -95,7 +95,7 @@ export async function rotate (sm: Skymap, disableAnimations?: boolean | undefine
   const d = expRound(d3.geo.distance(originalCenter, sm.config.center), 2)
   const o = d3.geo.distance([originalCenter[2], 0], [sm.config.center![2], 0])
 
-  if ((d < constants.ANIMDISTANCE && o < constants.ANIMDISTANCE) || sm.config.disableAnimations) {
+  if ((d < constants.ANIMDISTANCE && o < constants.ANIMDISTANCE) || sm.config.disableAnimations || disableAnimations) {
     const rotation = getAngles(sm.config.center)
     sm.mapGeoProjection.rotate(rotation)
     await sm.redraw()
