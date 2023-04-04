@@ -165,7 +165,7 @@ const makeSkymap = function (override: object) {
     return interval
   }
 
-  skymap.setDate = async function (date: Date) {
+  skymap.setDate = async function (date: Date, disableAnimation?: boolean) {
     skymap.date = date
     if (skymap.config.follow === 'zenith') {
       const hor = { altitude: 90, azimuth: 0 }
@@ -175,13 +175,14 @@ const makeSkymap = function (override: object) {
         skymap.config.transform
       )
       zenith[2] = 0
-      await rotate(this, { center: zenith })
+      skymap.config.center = zenith
+      await rotate(this, disableAnimation)
     } else {
       await skymap.redraw()
     }
   }
 
-  skymap.setLocation = async function (location: GeographicLocation, date?: Date) {
+  skymap.setLocation = async function (location: GeographicLocation, date?: Date, disableAnimation?: boolean) {
     skymap.location = location || { latitude: 0, longitude: 0 }
     skymap.date = date || skymap.date
     if (skymap.config.follow === 'zenith') {
@@ -192,7 +193,8 @@ const makeSkymap = function (override: object) {
         skymap.config.transform
       )
       zenith[2] = 0
-      await rotate(skymap, { center: zenith })
+      skymap.config.center = zenith
+      await rotate(skymap, disableAnimation)
     } else {
       await skymap.redraw()
     }

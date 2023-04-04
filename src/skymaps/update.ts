@@ -76,7 +76,7 @@ export async function resizeAndRedraw (sm: Skymap) {
 }
 
 
-export async function rotate (sm: Skymap, config: any) {
+export async function rotate (sm: Skymap, disableAnimations?: boolean | undefined) {
   const originalCenter = sm.config.center || [0, 0, 0]
   const originalRotation = sm.mapGeoProjection.rotate()
   const originalScale = sm.mapGeoProjection.scale()
