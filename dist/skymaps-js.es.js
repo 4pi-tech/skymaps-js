@@ -10230,7 +10230,7 @@ async function hs(t, n) {
   let u = w1, o = !1, s = null, l = null, c = null;
   la(r[1], 1) === -la(t.config.center[1], 1) && (o = !0);
   const f = la(p.geo.distance(e, t.config.center), 2), h = p.geo.distance([e[2], 0], [t.config.center[2], 0]);
-  if (f < Ju && h < Ju || t.config.disableAnimations) {
+  if (f < Ju && h < Ju || t.config.disableAnimations || n) {
     const v = br(t.config.center);
     return t.mapGeoProjection.rotate(v), await t.redraw(), 0;
   }
@@ -10323,18 +10323,18 @@ const qg = function(t) {
     return { zoom: this.mapGeoProjection.scale(), extent: this.geoZoom.scaleExtent() };
   }, e.zoomBy = async function(r) {
     !r || r === 1 || await e.zoomTo(this.mapGeoProjection.scale() * r);
-  }, e.zoomTo = async function(r) {
-    const i = this.geoZoom.scaleExtent(), a = this.mapGeoProjection.scale(), u = Math.min(Math.max(i[0], r), i[1]);
-    if (e.config.disableAnimations)
-      return e.mapGeoProjection.scale(u), e.geoZoom.scale(u), await e.redraw(), 0;
-    const o = b1 * Math.sqrt(Math.abs(1 - r / a));
-    var s = p.interpolateNumber(a, u);
-    return p.select({}).transition().duration(o).tween("scale", function() {
-      return async function(l) {
-        var c = s(l);
-        e.mapGeoProjection.scale(c), await e.redraw();
+  }, e.zoomTo = async function(r, i) {
+    const a = this.geoZoom.scaleExtent(), u = this.mapGeoProjection.scale(), o = Math.min(Math.max(a[0], r), a[1]);
+    if (e.config.disableAnimations || i)
+      return e.mapGeoProjection.scale(o), e.geoZoom.scale(o), await e.redraw(), 0;
+    const s = b1 * Math.sqrt(Math.abs(1 - r / u));
+    var l = p.interpolateNumber(u, o);
+    return p.select({}).transition().duration(s).tween("scale", function() {
+      return async function(c) {
+        var f = l(c);
+        e.mapGeoProjection.scale(f), await e.redraw();
       };
-    }), o;
+    }), s;
   }, e.setDate = async function(r, i) {
     if (e.date = r, e.config.follow === "zenith") {
       const a = { altitude: 90, azimuth: 0 }, u = Qt(
@@ -10342,7 +10342,7 @@ const qg = function(t) {
         es(e.date, a, e.location),
         e.config.transform
       );
-      u[2] = 0, e.config.center = u, await hs(this);
+      u[2] = 0, e.config.center = u, await hs(e, i);
     } else
       await e.redraw();
   }, e.setLocation = async function(r, i, a) {
@@ -10352,7 +10352,7 @@ const qg = function(t) {
         es(e.date, u, r),
         e.config.transform
       );
-      o[2] = 0, e.config.center = o, await hs(e);
+      o[2] = 0, e.config.center = o, await hs(e, a);
     } else
       await e.redraw();
   }, e.addCustomPointsAndRedraw = async function(r) {
