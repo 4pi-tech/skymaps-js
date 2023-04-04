@@ -88,7 +88,7 @@ export async function rotate (sm: Skymap, config: any) {
   let zTween: any = null
   let oTween: any = null
 
-  if (expRound(originalRotation[1], 1) === -expRound(config.center[1], 1)) {
+  if (expRound(originalRotation[1], 1) === -expRound(sm.config.center[1], 1)) {
     keep = true // keep latitude fixed if equal
   }
 
