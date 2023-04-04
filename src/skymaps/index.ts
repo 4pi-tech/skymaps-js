@@ -176,7 +176,7 @@ const makeSkymap = function (override: object) {
       )
       zenith[2] = 0
       skymap.config.center = zenith
-      await rotate(this, disableAnimation)
+      await rotate(skymap, disableAnimation)
     } else {
       await skymap.redraw()
     }
