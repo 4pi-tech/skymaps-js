@@ -22,6 +22,10 @@ export function updateTransformation(sm: Skymap) {
 
 export function refreshSizes(sm: Skymap) {
   const parent = document.getElementById(sm.config.container)
+  if (!parent) {
+    throw new Error(`A parent could not be find with ID ${sm.config.container}.`)
+  }
+
   const ratio = sm.projection?.ratio || 2 // default ratio
 
   const { height, width } = parent!.getBoundingClientRect()
