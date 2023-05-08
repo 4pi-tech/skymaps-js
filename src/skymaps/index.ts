@@ -47,6 +47,7 @@ const makeSkymap = function (override: object) {
     skymap.config.projection = projectionKey
     initProjection(skymap)
     resize(skymap)
+    initInteraction(skymap)
     await skymap.redraw()
   }
 
