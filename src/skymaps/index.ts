@@ -33,10 +33,10 @@ const makeSkymap = function (override: object) {
   const skymap = makeInitialSkymap(override)
 
   skymap.start = async function () {
-    this.parentElement = '#' + this.config.container
-    this.canvas = d3.select(this.parentElement).append('canvas').style('position', 'relative')
-    this.ctx = this.canvas.node().getContext('2d')
-    this.container = d3.select(this.parentElement).append('container')
+    skymap.parentElement = '#' + skymap.config.container
+    skymap.canvas = d3.select(skymap.parentElement).append('canvas').style('position', 'relative')
+    skymap.ctx = skymap.canvas.node().getContext('2d')
+    skymap.container = d3.select(skymap.parentElement).append('container')
     initProjection(skymap)
     resize(skymap)  // One MUST always resize after change of projection.
     initInteraction(skymap)
@@ -91,8 +91,8 @@ const makeSkymap = function (override: object) {
   }
 
   skymap.zoomTo = async function (scale: number, disableAnimation?: boolean) {
-    const ext = this.geoZoom.scaleExtent()
-    const sc0 = this.mapGeoProjection.scale()
+    const ext = skymap.geoZoom.scaleExtent()
+    const sc0 = skymap.mapGeoProjection.scale()
     const sc1 = Math.min(Math.max(ext[0], scale), ext[1])
 
     if (skymap.config.disableAnimations || disableAnimation) {
