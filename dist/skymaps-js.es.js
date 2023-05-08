@@ -10215,6 +10215,8 @@ function Sg(t) {
 function kg(t) {
   var i;
   const n = document.getElementById(t.config.container);
+  if (!n)
+    throw new Error(`A parent could not be find with ID ${t.config.container}.`);
   (i = t.projection) != null && i.ratio;
   const { height: e, width: r } = n.getBoundingClientRect();
   t.setup.container.w = r, t.setup.container.h = e, t.setup.canvas.w = r + t.config.background.thickness, t.setup.canvas.h = e + t.config.background.thickness, t.setup.canvas.top = t.config.keepOnTop ? 0 : Math.max(0, (e - Math.max(e, r)) / 2), t.setup.canvas.left = 0, t.setup.scale = t.projection.scale * t.setup.container.w / 1024, t.setup.pixelRatio = window.devicePixelRatio || 1, t.setup.zoom.extent = t.config.zoomextend || S1, t.setup.zoom.level = t.config.zoomlevel || k1;
@@ -10314,7 +10316,7 @@ const zg = function(t) {
 }, Ng = function(t) {
   const n = zg(t);
   return n.start = async function() {
-    this.parentElement = "#" + this.config.container, this.canvas = p.select(this.parentElement).append("canvas").style("position", "relative"), this.ctx = this.canvas.node().getContext("2d"), this.container = p.select(this.parentElement).append("container"), gs(n), Xe(n), hs(n), await n.redraw();
+    n.parentElement = "#" + n.config.container, n.canvas = p.select(n.parentElement).append("canvas").style("position", "relative"), n.ctx = n.canvas.node().getContext("2d"), n.container = p.select(n.parentElement).append("container"), gs(n), Xe(n), hs(n), await n.redraw();
   }, n.updateProjectionAndRedraw = async function(e) {
     n.config.projection = e, gs(n), Xe(n), hs(n), await n.redraw();
   }, n.updateTransformationAndRedraw = async function(e) {
@@ -10328,7 +10330,7 @@ const zg = function(t) {
   }, n.zoomBy = async function(e) {
     !e || e === 1 || await n.zoomTo(this.mapGeoProjection.scale() * e);
   }, n.zoomTo = async function(e, r) {
-    const i = this.geoZoom.scaleExtent(), a = this.mapGeoProjection.scale(), u = Math.min(Math.max(i[0], e), i[1]);
+    const i = n.geoZoom.scaleExtent(), a = n.mapGeoProjection.scale(), u = Math.min(Math.max(i[0], e), i[1]);
     if (n.config.disableAnimations || r)
       return n.mapGeoProjection.scale(u), n.geoZoom.scale(u), await n.redraw(), 0;
     const o = x1 * Math.sqrt(Math.abs(1 - e / a));
