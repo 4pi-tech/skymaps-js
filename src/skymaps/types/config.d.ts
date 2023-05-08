@@ -110,7 +110,12 @@ export interface DaylightConfig {
   show: boolean
 }
 
-export interface Config {
+export interface RotationUpdatedConfig {
+  center: number[]
+  disableAnimations?: boolean
+}
+
+export interface Config extends RotationUpdatedConfig {
   container: string
   keepOnTop: boolean,
   dataurl: string

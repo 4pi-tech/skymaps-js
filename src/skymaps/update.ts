@@ -4,9 +4,9 @@ import './libs/d3.geo.zoom'
 import './libs/d3.geo.projection'
 import * as constants from './constants'
 import { expRound, getAngles, interpolateAngle } from './utils'
-import { Skymap } from './types'
+import { RotationUpdatedConfig, Skymap } from './types'
 
-export function updateTransformation (sm: Skymap) {
+export function updateTransformation(sm: Skymap) {
   sm.dataLoader.transformerKey = sm.config.transform
   let rotation: number[] = []
   if (sm.config.follow === 'center' && 'center' in sm.config) {
@@ -20,7 +20,7 @@ export function updateTransformation (sm: Skymap) {
   sm.container.selectAll(sm.parentElement + ' *').remove()
 }
 
-export function refreshSizes (sm: Skymap) {
+export function refreshSizes(sm: Skymap) {
   const parent = document.getElementById(sm.config.container)
   const ratio = sm.projection?.ratio || 2 // default ratio
 
@@ -47,7 +47,7 @@ export function refreshSizes (sm: Skymap) {
   sm.setup.zoom.level = sm.config.zoomlevel || constants.ZOOM_LEVEL
 }
 
-export function resize (sm: Skymap) {
+export function resize(sm: Skymap) {
   refreshSizes(sm)
 
   sm.canvas
@@ -70,13 +70,13 @@ export function resize (sm: Skymap) {
     .scale(sm.setup.scale * sm.setup.zoom.level)
 }
 
-export async function resizeAndRedraw (sm: Skymap) {
+export async function resizeAndRedraw(sm: Skymap) {
   resize(sm)
   await sm.redraw()
 }
 
 
-export async function rotate (sm: Skymap, disableAnimations?: boolean | undefined) {
+export async function rotate(sm: Skymap, newConfig: RotationUpdatedConfig) {
   const originalCenter = sm.config.center || [0, 0, 0]
   const originalRotation = sm.mapGeoProjection.rotate()
   const originalScale = sm.mapGeoProjection.scale()
@@ -88,14 +88,17 @@ export async function rotate (sm: Skymap, disableAnimations?: boolean | undefine
   let zTween: any = null
   let oTween: any = null
 
-  if (expRound(originalRotation[1], 1) === -expRound(sm.config.center[1], 1)) {
+  if (expRound(originalRotation[1], 1) === -expRound(newConfig.center[1], 1)) {
     keep = true // keep latitude fixed if equal
   }
 
+  // Applying newConfig on top of existing one.
+  sm.config = { ...sm.config, ...newConfig }
   const d = expRound(d3.geo.distance(originalCenter, sm.config.center), 2)
   const o = d3.geo.distance([originalCenter[2], 0], [sm.config.center![2], 0])
 
-  if ((d < constants.ANIMDISTANCE && o < constants.ANIMDISTANCE) || sm.config.disableAnimations || disableAnimations) {
+  if ((d < constants.ANIMDISTANCE && o < constants.ANIMDISTANCE) || sm.config.disableAnimations) {
+    console.log('?', (d < constants.ANIMDISTANCE && o < constants.ANIMDISTANCE), d, o, constants.ANIMDISTANCE)
     const rotation = getAngles(sm.config.center)
     sm.mapGeoProjection.rotate(rotation)
     await sm.redraw()
