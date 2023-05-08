@@ -44,7 +44,7 @@ export function refreshSizes(sm: Skymap) {
   sm.setup.canvas.top = sm.config.keepOnTop ? 0 : Math.max(0, (height - Math.max(height, width)) / 2)
   sm.setup.canvas.left = 0 //Math.max(0, (width - height * ratio) / 2)
 
-  sm.setup.scale = (sm.projection?.scale || 1) * sm.setup.container.w / 1024
+  sm.setup.scale = (sm.projection ? sm.projection!.scale : 1) * sm.setup.container.w / 1024
   sm.setup.pixelRatio = window.devicePixelRatio || 1
 
   sm.setup.zoom.extent = sm.config.zoomextend || constants.ZOOM_EXTENT
