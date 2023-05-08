@@ -26,7 +26,7 @@ export function refreshSizes(sm: Skymap) {
     throw new Error(`A parent could not be find with ID ${sm.config.container}.`)
   }
 
-  const ratio = sm.projection?.ratio || 2 // default ratio
+  // const ratio = sm.projection?.ratio || 2 // default ratio
 
   const { height, width } = parent!.getBoundingClientRect()
   // if (width < ratio * height) {
@@ -44,14 +44,14 @@ export function refreshSizes(sm: Skymap) {
   sm.setup.canvas.top = sm.config.keepOnTop ? 0 : Math.max(0, (height - Math.max(height, width)) / 2)
   sm.setup.canvas.left = 0 //Math.max(0, (width - height * ratio) / 2)
 
-  sm.setup.scale = sm.projection!.scale * sm.setup.container.w / 1024
+  sm.setup.scale = (sm.projection?.scale || 1) * sm.setup.container.w / 1024
   sm.setup.pixelRatio = window.devicePixelRatio || 1
 
   sm.setup.zoom.extent = sm.config.zoomextend || constants.ZOOM_EXTENT
   sm.setup.zoom.level = sm.config.zoomlevel || constants.ZOOM_LEVEL
 }
 
-export function resize(sm: Skymap) {
+export function resizeCanvas(sm: Skymap) {
   refreshSizes(sm)
 
   sm.canvas
@@ -75,7 +75,7 @@ export function resize(sm: Skymap) {
 }
 
 export async function resizeAndRedraw(sm: Skymap) {
-  resize(sm)
+  resizeCanvas(sm)
   await sm.redraw()
 }
 

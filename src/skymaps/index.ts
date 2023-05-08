@@ -23,7 +23,7 @@ import {
   getEquatorialShiftedDegreesFromHorizontal,
   transformCoordinates
 } from './data'
-import { resize, rotate, updateTransformation } from './update'
+import { refreshSizes, resizeCanvas, rotate, updateTransformation } from './update'
 import { initInteraction, initProjection } from './init'
 import { CustomLine, CustomPoint, GeographicLocation } from './types'
 import { makeInitialSkymap } from "./factory";
@@ -35,10 +35,11 @@ const makeSkymap = function (override: object) {
   skymap.start = async function () {
     skymap.parentElement = '#' + skymap.config.container
     skymap.canvas = d3.select(skymap.parentElement).append('canvas').style('position', 'relative')
+    refreshSizes(skymap)
     skymap.ctx = skymap.canvas.node().getContext('2d')
     skymap.container = d3.select(skymap.parentElement).append('container')
     initProjection(skymap)
-    resize(skymap)  // One MUST always resize after change of projection.
+    resizeCanvas(skymap)  // One MUST always resize after change of projection.
     initInteraction(skymap)
     await skymap.redraw()
   }
@@ -46,7 +47,7 @@ const makeSkymap = function (override: object) {
   skymap.updateProjectionAndRedraw = async function (projectionKey: string) {
     skymap.config.projection = projectionKey
     initProjection(skymap)
-    resize(skymap)
+    resizeCanvas(skymap)
     initInteraction(skymap)
     await skymap.redraw()
   }
@@ -61,7 +62,7 @@ const makeSkymap = function (override: object) {
 
   skymap.updateSizeAndRedraw = async function () {
     clearCanvas(skymap)
-    resize(skymap)
+    resizeCanvas(skymap)
     await skymap.redraw()
   }
 
