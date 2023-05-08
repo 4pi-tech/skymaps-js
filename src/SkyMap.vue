@@ -23,6 +23,10 @@
     <button @click="clearLines">clearLines</button>
   </div>
   <div>
+    <button @click="setProjectionAiry">setProjectionAiry</button>
+    <button @click="setProjectionAitoff">setProjectionAitoff</button>
+  </div>
+  <div>
     <button @click="randomizePlanets">randomizePlanets</button>
   </div>
 </template>
@@ -43,67 +47,67 @@
     newSkymap0.start()
   })
 
-  function setLocation0 () {
+  function setLocation0() {
     newSkymap0.setLocation({ latitude: 0, longitude: 0 }, new Date())
   }
 
-  function setLocation1 () {
+  function setLocation1() {
     newSkymap0.setLocation({ latitude: 45.1822, longitude: 5.7269 }, new Date())
   }
 
-  function setLocation2 () {
+  function setLocation2() {
     newSkymap0.setLocation({ latitude: -45.1822, longitude: 5.7269 }, new Date())
   }
 
-  function setLocation3 () {
+  function setLocation3() {
     newSkymap0.setLocation({ latitude: 45.1822, longitude: -70.2334 }, new Date())
   }
 
-  function setDayMinus () {
+  function setDayMinus() {
     newSkymap0.setDate(new Date(newSkymap0.date.getTime() - 86400 * 1000))
   }
 
-  function setNow () {
+  function setNow() {
     newSkymap0.setDate(new Date())
   }
 
-  function setDayPlus () {
+  function setDayPlus() {
     newSkymap0.setDate(new Date(newSkymap0.date.getTime() + 86400 * 1000))
   }
 
-  function setZoomMinus () {
+  function setZoomMinus() {
     newSkymap0.zoomBy(0.8)
   }
 
-  function setZoom () {
+  function setZoom() {
     newSkymap0.zoomTo(2000)
   }
 
-  function setZoomPlus () {
+  function setZoomPlus() {
     newSkymap0.zoomBy(1.2)
   }
 
-  function addPoint () {
+  function addPoint() {
     const coordinates = { rightAscension: Math.random() * 24, declination: (Math.random() - 0.5) * 60 }
     newSkymap0.addCustomPointsAndRedraw([{ name: 'point', coordinates }])
   }
 
-  function clearPoints () {
+  function clearPoints() {
     newSkymap0.clearCustomPointsAndRedraw()
   }
 
-  function clearLines () {
+  function clearLines() {
     newSkymap0.clearCustomLinesAndRedraw()
   }
 
   const planetKeys = ['sol', 'mer', 'ven', 'ter', 'lun', 'mar', 'jup', 'sat', 'ura', 'nep', 'cer', 'plu']
 
-  function randomizePlanets () {
+  function randomizePlanets() {
     newSkymap0.config.planets.which = planetKeys.filter(k => k === 'ter' || Math.random() > 0.4)
     newSkymap0.redraw()
   }
 
-  function addLine () {
+  function addLine() {
     const coordinates = { rightAscension: Math.random() * 24, declination: (Math.random() - 0.5) * 60 }
     newSkymap0.addCustomLinesAndRedraw([
       {
@@ -116,6 +120,14 @@
         ]
       }
     ])
+  }
+
+  function setProjectionAiry() {
+    newSkymap0.updateProjectionAndRedraw('airy')
+  }
+
+  function setProjectionAitoff() {
+    newSkymap0.updateProjectionAndRedraw('aitoff')
   }
 </script>
 
