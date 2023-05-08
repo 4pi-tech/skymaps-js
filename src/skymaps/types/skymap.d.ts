@@ -40,10 +40,10 @@ export interface Skymap {
   date: Date
   location: GeographicLocation
   config: Config
-  zenith: number[]
+  parentElement: HTMLElement | string | null
+  zenith: number[] // KEEP?
   customData: SkymapCustomData
 
-  parentElement?: HTMLElement | string | null
   projection?: Projection | null
   canvas?: any
   ctx?: CanvasRenderingContext2D | null
