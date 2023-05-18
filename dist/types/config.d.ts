@@ -126,8 +126,6 @@ export interface Config extends RotationUpdatedConfig {
   center: number[]
   follow: string
   orientationfixed: boolean
-  zoomlevel: null | number
-  zoomextend: number
   adaptable: boolean
   interactive: boolean
   disableAnimations: boolean
