@@ -215,3 +215,41 @@ export function rotate (sm: Skymap, newConfig: RotationUpdatedConfig) {
 
   return interval
 }
+
+export function zoomToScale (sm: Skymap, scale: number, disableAnimation?: boolean) {
+  const ext = sm.geoZoom.scaleExtent()
+  const sc0 = sm.mapGeoProjection.scale()
+  const sc1 = Math.min(Math.max(ext[0], scale), ext[1])
+
+  if (sm.config.disableAnimations || disableAnimation) {
+    sm.mapGeoProjection.scale(sc1)
+    sm.geoZoom.scale(sc1)
+    sm.redraw()
+    return 0
+  }
+
+  const interval = constants.ANIMINTERVAL_Z * Math.sqrt(Math.abs(1 - scale / sc0))
+  var zTween = d3.interpolateNumber(sc0, sc1)
+  d3.select({})
+    .transition()
+    .duration(interval)
+    .tween('scale', function () {
+      return function (t: number) {
+        var z = zTween(t)
+        sm.mapGeoProjection.scale(z)
+        sm.redraw()
+      }
+    })
+  //     .transition()
+  //     .duration(0)
+  //     .tween('scale', async function () {
+  //       sm.geoZoom.scale(sc1)
+  //       await sm.redraw()
+  //     })
+  // // Keeping the block above has multiple bad effects:
+  // It draws a second time at the end, which makes line more fat
+  // It triggers some error in the console, as if a call to a Tweens was going beyond index
+  // It prevents (maybe because of the error just above) the next animation!
+
+  return interval
+}

@@ -23,7 +23,7 @@ import {
   refreshDrawParams
 } from './drawing'
 import { getEquatorialShiftedDegreesFromEquatorial, transformCoordinates } from './data'
-import { resizeCanvas, rotate, updateInteraction, updateProjection, updateTransformation } from './update'
+import { resizeCanvas, rotate, updateInteraction, updateProjection, updateTransformation, zoomToScale } from './update'
 import { CustomLine, CustomPoint, GeographicLocation } from './types'
 import { getMergedConfig, initCanvasAndContainer, makeInitialSkymap } from './factory'
 import { getAngles, getZenith } from './utils'
@@ -106,45 +106,11 @@ const makeSkymap = function (partialConfig: object) {
     if (!factor || factor === 1) {
       return
     }
-    skymap.zoomTo(this.mapGeoProjection.scale() * factor)
+    zoomToScale(skymap, this.mapGeoProjection.scale() * factor)
   }
 
   skymap.zoomTo = function (scale: number, disableAnimation?: boolean) {
-    const ext = skymap.geoZoom.scaleExtent()
-    const sc0 = skymap.mapGeoProjection.scale()
-    const sc1 = Math.min(Math.max(ext[0], scale), ext[1])
-
-    if (skymap.config.disableAnimations || disableAnimation) {
-      skymap.mapGeoProjection.scale(sc1)
-      skymap.geoZoom.scale(sc1)
-      skymap.redraw()
-      return 0
-    }
-
-    const interval = constants.ANIMINTERVAL_Z * Math.sqrt(Math.abs(1 - scale / sc0))
-    var zTween = d3.interpolateNumber(sc0, sc1)
-    d3.select({})
-      .transition()
-      .duration(interval)
-      .tween('scale', function () {
-        return function (t: number) {
-          var z = zTween(t)
-          skymap.mapGeoProjection.scale(z)
-          skymap.redraw()
-        }
-      })
-    //     .transition()
-    //     .duration(0)
-    //     .tween('scale', async function () {
-    //       skymap.geoZoom.scale(sc1)
-    //       await skymap.redraw()
-    //     })
-    // // Keeping the block above has multiple bad effects:
-    // It draws a second time at the end, which makes line more fat
-    // It triggers some error in the console, as if a call to a Tweens was going beyond index
-    // It prevents (maybe because of the error just above) the next animation!
-
-    return interval
+    zoomToScale(skymap, scale, disableAnimation)
   }
 
   skymap.setDate = function (date: Date, disableAnimations?: boolean) {
