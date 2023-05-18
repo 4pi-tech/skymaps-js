@@ -55,6 +55,8 @@ export function initCanvasAndContainer (sm: Skymap) {
   sm.parentElement = '#' + sm.config.container
   sm.canvas = d3.select(sm.parentElement).append('canvas').style('position', 'relative')
   refreshSizes(sm)
+  sm.setup.zoom.extent = constants.ZOOM_EXTENT
+  sm.setup.zoom.level = constants.ZOOM_LEVEL
   sm.ctx = sm.canvas.node().getContext('2d')
   sm.container = d3.select(sm.parentElement).append('container')
 }

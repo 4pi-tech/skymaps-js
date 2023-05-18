@@ -97,9 +97,6 @@ export function refreshSizes (sm: Skymap) {
 
   sm.setup.scale = (sm.projection ? sm.projection!.scale : 1) * sm.setup.container.w / 1024
   sm.setup.pixelRatio = window.devicePixelRatio || 1
-
-  sm.setup.zoom.extent = sm.config.zoomextend || constants.ZOOM_EXTENT
-  sm.setup.zoom.level = sm.config.zoomlevel || constants.ZOOM_LEVEL
 }
 
 export function resizeCanvas (sm: Skymap) {
