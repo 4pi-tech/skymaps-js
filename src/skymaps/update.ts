@@ -137,12 +137,7 @@ export function rotate (sm: Skymap, newConfig: RotationUpdatedConfig) {
   const originalScale = sm.mapGeoProjection.scale()
   const oof = sm.config.orientationfixed
 
-  let interval = constants.ANIMINTERVAL_R
   let keep = false
-  let cTween: any = null
-  let zTween: any = null
-  let oTween: any = null
-
   if (expRound(originalRotation[1], 1) === -expRound(newConfig.center[1], 1)) {
     keep = true // keep latitude fixed if equal
   }
@@ -158,6 +153,11 @@ export function rotate (sm: Skymap, newConfig: RotationUpdatedConfig) {
     sm.redraw()
     return 0
   }
+
+  let interval = constants.ANIMINTERVAL_R
+  let cTween: any = null
+  let zTween: any = null
+  let oTween: any = null
 
   const scale = sm.projection!.scale * sm.setup.container.w / 1024
 
