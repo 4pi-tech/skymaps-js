@@ -58,7 +58,6 @@ export function updateProjection (sm: Skymap) {
 }
 
 export function updateTransformation (sm: Skymap) {
-  sm.dataLoader.transformerKey = sm.config.transform
   let rotation: number[] = []
   if (sm.config.follow === 'center' && 'center' in sm.config) {
     rotation = getAngles(sm.config.center)
