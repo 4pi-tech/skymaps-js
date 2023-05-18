@@ -69,38 +69,22 @@ export function updateTransformation (sm: Skymap) {
   }
 }
 
-// ----- SIZES ---
-
-export function refreshSizes (sm: Skymap) {
+export function resizeCanvas (sm: Skymap) {
   const parent = document.getElementById(sm.config.container)
   if (!parent) {
     throw new Error(`A parent could not be find with ID ${sm.config.container}.`)
   }
 
-  // const ratio = sm.projection?.ratio || 2 // default ratio
-
   const { height, width } = parent!.getBoundingClientRect()
-  // if (width < ratio * height) {
   sm.setup.container.w = width
   sm.setup.container.h = height // Math.round(width / ratio)
   sm.setup.canvas.w = width + sm.config.background.thickness
   sm.setup.canvas.h = height + sm.config.background.thickness
-  // } else {
-  //   sm.setup.container.h = height
-  //   sm.setup.container.w = Math.round(height * ratio)
-  //   sm.setup.canvas.h = height + sm.config.background.thickness
-  //   sm.setup.canvas.w = Math.round(sm.setup.canvas.h * ratio)
-  // }
 
   sm.setup.canvas.top = sm.config.keepOnTop ? 0 : Math.max(0, (height - Math.max(height, width)) / 2)
   sm.setup.canvas.left = 0 //Math.max(0, (width - height * ratio) / 2)
 
-  sm.setup.scale = (sm.projection ? sm.projection!.scale : 1) * sm.setup.container.w / 1024
   sm.setup.pixelRatio = window.devicePixelRatio || 1
-}
-
-export function resizeCanvas (sm: Skymap) {
-  refreshSizes(sm)
 
   sm.canvas
     .style('top', sm.setup.canvas.top + 'px')
@@ -111,6 +95,10 @@ export function resizeCanvas (sm: Skymap) {
     .attr('height', sm.setup.canvas.h * sm.setup.pixelRatio)
 
   sm.ctx!.setTransform(sm.setup.pixelRatio, 0, 0, sm.setup.pixelRatio, 0, 0)
+}
+
+export function rescaleGeo (sm: Skymap) {
+  sm.setup.scale = (sm.projection ? sm.projection!.scale : 1) * sm.setup.container.w / 1024
 
   sm.mapGeoProjection
     .translate([sm.setup.canvas.w / 2, sm.setup.canvas.h / 2])

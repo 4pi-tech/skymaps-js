@@ -7,7 +7,8 @@ import {
   POLES_COORDS,
   prepareMWBackground,
   preparePlanetKeplerData,
-  transformCoordinates, transformData
+  transformCoordinates,
+  transformData
 } from '../data'
 import { refreshDrawParams } from './globals'
 import { getGridValues } from './helpers'

@@ -1,6 +1,6 @@
 // @ts-ignore
 import d3 from './libs/d3'
-import { refreshSizes } from './update'
+import { resizeCanvas } from './update'
 import { defaultConfig } from './config'
 import { Config, Skymap } from './types'
 import { makeDataLoader } from './data'
@@ -23,7 +23,7 @@ export const makeInitialSkymap = function (partialConfig: object): Skymap {
       pixelRatio: 1,
       container: { w: 0, h: 0 },
       canvas: { w: 0, h: 0, top: 0, left: 0 },
-      zoom: { extent: 0, level: 1 }
+      zoom: { extent: constants.ZOOM_EXTENT, level: constants.ZOOM_LEVEL }
     },
     dataLoader: makeDataLoader(fullConfig.dataurl),
     drawParams: {
@@ -54,9 +54,6 @@ export const makeInitialSkymap = function (partialConfig: object): Skymap {
 export function initCanvasAndContainer (sm: Skymap) {
   sm.parentElement = '#' + sm.config.container
   sm.canvas = d3.select(sm.parentElement).append('canvas').style('position', 'relative')
-  refreshSizes(sm)
-  sm.setup.zoom.extent = constants.ZOOM_EXTENT
-  sm.setup.zoom.level = constants.ZOOM_LEVEL
   sm.ctx = sm.canvas.node().getContext('2d')
   sm.container = d3.select(sm.parentElement).append('container')
 }

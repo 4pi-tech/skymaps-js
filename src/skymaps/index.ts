@@ -2,9 +2,12 @@
 import d3 from './libs/d3'
 import './libs/d3.geo.zoom'
 import './libs/d3.geo.projection'
-import * as constants from './constants'
 import { EMPTY_CUSTOM_DATA } from './constants'
 import { defaultConfig } from './config'
+import { CustomLine, CustomPoint, GeographicLocation } from './types'
+import { getMergedConfig, initCanvasAndContainer, makeInitialSkymap } from './factory'
+import { getEquatorialShiftedDegreesFromEquatorial, transformCoordinates } from './data'
+import { getZenith } from './utils'
 import {
   clearCanvas,
   drawBackground,
@@ -22,11 +25,15 @@ import {
   prepareDrawing,
   refreshDrawParams
 } from './drawing'
-import { getEquatorialShiftedDegreesFromEquatorial, transformCoordinates } from './data'
-import { resizeCanvas, rotate, updateInteraction, updateProjection, updateTransformation, zoomToScale } from './update'
-import { CustomLine, CustomPoint, GeographicLocation } from './types'
-import { getMergedConfig, initCanvasAndContainer, makeInitialSkymap } from './factory'
-import { getAngles, getZenith } from './utils'
+import {
+  rescaleGeo,
+  resizeCanvas,
+  rotate,
+  updateInteraction,
+  updateProjection,
+  updateTransformation,
+  zoomToScale
+} from './update'
 
 // Show it all, with the given config, otherwise with default settings
 const makeSkymap = function (partialConfig: object) {
@@ -39,6 +46,7 @@ const makeSkymap = function (partialConfig: object) {
     updateInteraction(skymap)
     await prepareDrawing(skymap)
     resizeCanvas(skymap)
+    rescaleGeo(skymap)
     skymap.redraw()
     skymap.started = true
   }
@@ -65,8 +73,8 @@ const makeSkymap = function (partialConfig: object) {
     const ext = skymap.geoZoom.scaleExtent()
     const sc0 = skymap.mapGeoProjection.scale()
     const sc1 = Math.min(Math.max(ext[0], sc0), ext[1])
-    skymap.mapGeoProjection.scale(sc1)
     skymap.geoZoom.scale(sc1)
+    skymap.mapGeoProjection.scale(sc1)
 
     drawBackground(skymap)
     if (skymap.config.mw.show) {
@@ -97,7 +105,7 @@ const makeSkymap = function (partialConfig: object) {
     drawCustomData(skymap)
     drawOutline(skymap)
   }
-  
+
   skymap.zoomBy = function (factor: number) {
     if (!factor || factor === 1) {
       return
