@@ -18,8 +18,6 @@ const defaultConfig: Config = {
   center: [0, 0, 0],
   follow: 'zenith',   // on which coordinates to center the map, default: zenith, if location enabled, otherwise center
   orientationfixed: true,  // Keep orientation angle the same as center[2]
-  zoomlevel: null,    // initial zoom level 0...zoomextend; 0|null = default, 1 = 100%, 0 < x <= zoomextend
-  zoomextend: 10,     // maximum zoom level
   adaptable: true,    // Sizes are increased with higher zoom-levels
   interactive: true,  // Enable zooming and rotation with mousewheel and dragging
   disableAnimations: false, // Disable all animations
