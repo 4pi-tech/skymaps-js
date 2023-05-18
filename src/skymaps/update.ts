@@ -112,6 +112,7 @@ export function rescaleGeo (sm: Skymap) {
 
 export function resizeAndRedraw (sm: Skymap) {
   resizeCanvas(sm)
+  rescaleGeo(sm)
   sm.redraw()
 }
 
