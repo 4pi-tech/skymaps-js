@@ -70,11 +70,8 @@ const makeSkymap = function (partialConfig: object) {
     clearCanvas(skymap)
     refreshDrawParams(skymap)
 
-    const ext = skymap.geoZoom.scaleExtent()
-    const sc0 = skymap.mapGeoProjection.scale()
-    const sc1 = Math.min(Math.max(ext[0], sc0), ext[1])
-    skymap.geoZoom.scale(sc1)
-    skymap.mapGeoProjection.scale(sc1)
+    skymap.geoZoom.scale(skymap.mapGeoProjection.scale())
+    skymap.mapGeoProjection.scale(skymap.mapGeoProjection.scale())
 
     drawBackground(skymap)
     if (skymap.config.mw.show) {
