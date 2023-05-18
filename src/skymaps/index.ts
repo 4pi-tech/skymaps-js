@@ -11,6 +11,7 @@ import {
   drawConstellationBorders,
   drawConstellationLines,
   drawConstellationNames,
+  drawCustomData,
   drawDSOs,
   drawGraticule,
   drawMilkyWay,
@@ -83,7 +84,7 @@ const makeSkymap = function (override: object) {
     if (skymap.config.planets.show) {
       drawPlanets(skymap)
     }
-    // drawCustomData(skymap)
+    drawCustomData(skymap)
     drawOutline(skymap)
   }
 
@@ -184,7 +185,7 @@ const makeSkymap = function (override: object) {
           coordinates: transformCoordinates(
             'Point',
             getEquatorialShiftedDegreesFromEquatorial(p.coordinates),
-            skymap.dataLoader.transformerKey
+            skymap.config.transform
           )
         }
       }
@@ -205,7 +206,7 @@ const makeSkymap = function (override: object) {
           nameCoordinates: transformCoordinates(
             'Point',
             getEquatorialShiftedDegreesFromEquatorial(l.nameCoordinates),
-            skymap.dataLoader.transformerKey
+            skymap.config.transform
           ),
           style: l.options
         },
@@ -214,20 +215,19 @@ const makeSkymap = function (override: object) {
           coordinates: transformCoordinates(
             'MultiLineString',
             l.coordinatesList.map(getEquatorialShiftedDegreesFromEquatorial),
-            skymap.dataLoader.transformerKey
+            skymap.config.transform
           )
         }
       }
     }))
   }
 
-  skymap.clearCustomLines = async function () {
+  skymap.clearCustomLines = function () {
     skymap.customData.lines.features = []
   }
 
-  skymap.clearAllCustomData = async function () {
+  skymap.clearAllCustomData = function () {
     skymap.customData = EMPTY_CUSTOM_DATA
-    await skymap.redraw()
   }
 
   return skymap

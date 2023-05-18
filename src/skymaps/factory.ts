@@ -25,7 +25,7 @@ export const makeInitialSkymap = function (override: object): Skymap {
       canvas: { w: 0, h: 0, top: 0, left: 0 },
       zoom: { extent: 0, level: 1 }
     },
-    dataLoader: makeDataLoader(fullConfig.dataurl, fullConfig.transform),
+    dataLoader: makeDataLoader(fullConfig.dataurl),
     drawParams: {
       adapt: 1,
       starbase: 1,

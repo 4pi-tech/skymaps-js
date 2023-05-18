@@ -4,13 +4,13 @@ import '../libs/d3.geo.zoom'
 import '../libs/d3.geo.projection'
 import { GeoJsonData, Skymap } from '../types'
 import {
-  getGridValues,
   POLES_COORDS,
   prepareMWBackground,
   preparePlanetKeplerData,
-  transformCoordinates
+  transformCoordinates, transformData
 } from '../data'
-import { clearCanvas, refreshDrawParams } from './globals'
+import { refreshDrawParams } from './globals'
+import { getGridValues } from './helpers'
 import {
   clearConstellationBordersDrawing,
   clearConstellationLinesDrawing,
@@ -34,7 +34,8 @@ export async function prepareDrawing (sm: Skymap) {
 
   if (sm.config.mw.show) {
     const mwData = await sm.dataLoader.getData('mw')
-    prepareMilkyWayDrawing(sm, mwData)
+    const transformedMWData = transformData(sm.config.transform, mwData)
+    prepareMilkyWayDrawing(sm, transformedMWData)
   } else {
     clearMilkyWayDrawing(sm)
   }
@@ -47,32 +48,37 @@ export async function prepareDrawing (sm: Skymap) {
   preparePlaneLinesDrawing(sm)
   if (sm.config.constellations.bounds) {
     const constellationBordersData = await sm.dataLoader.getData('constellations.borders')
-    prepareConstellationBordersDrawing(sm, constellationBordersData)
+    const transformedConstellationBordersData = transformData(sm.config.transform, constellationBordersData)
+    prepareConstellationBordersDrawing(sm, transformedConstellationBordersData)
   } else {
     clearConstellationBordersDrawing(sm)
   }
   if (sm.config.constellations.lines) {
     const constellationLinesData = await sm.dataLoader.getData('constellations.lines')
-    prepareConstellationLinesDrawing(sm, constellationLinesData)
+    const transformedConstellationLinesData = transformData(sm.config.transform, constellationLinesData)
+    prepareConstellationLinesDrawing(sm, transformedConstellationLinesData)
   } else {
     clearConstellationLinesDrawing(sm)
   }
   if (sm.config.constellations.names) {
     const constellationNamesData = await sm.dataLoader.getData('constellations')
-    prepareConstellationNamesDrawing(sm, constellationNamesData)
+    const transformedConstellationNamesData = transformData(sm.config.transform, constellationNamesData)
+    prepareConstellationNamesDrawing(sm, transformedConstellationNamesData)
   } else {
     clearConstellationNamesDrawing(sm)
   }
   if (sm.config.stars.show) {
     const starsData = await sm.dataLoader.getData(sm.config.stars.data)
-    prepareStarsDrawing(sm, starsData)
+    const transformedStarsData = transformData(sm.config.transform, starsData)
+    prepareStarsDrawing(sm, transformedStarsData)
     await sm.dataLoader.getData('starnames')
   } else {
     clearStarsDrawing(sm)
   }
   if (sm.config.dsos.show) {
     const dsosData = await sm.dataLoader.getData('dsos.bright')
-    prepareDSOsDrawing(sm, dsosData)
+    const transformedDSOsData = transformData(sm.config.transform, dsosData)
+    prepareDSOsDrawing(sm, transformedDSOsData)
     await sm.dataLoader.getData('dsonames')
   } else {
     clearDSODrawing(sm)
@@ -80,8 +86,9 @@ export async function prepareDrawing (sm: Skymap) {
   // Always clear planets first
   clearPlanetDrawing(sm)
   if (sm.config.planets.show) {
-    const remotePlanetsData = await sm.dataLoader.getData('planets')
-    const { data, origin } = preparePlanetKeplerData(remotePlanetsData, sm.config)
+    const planetsData = await sm.dataLoader.getData('planets')
+    const transformedPlanetsData = transformData(sm.config.transform, planetsData)
+    const { data, origin } = preparePlanetKeplerData(transformedPlanetsData, sm.config)
     if (origin && !sm.dataLoader.data.origin) {
       sm.dataLoader.data.origin = origin
     }

@@ -1,5 +1,5 @@
 import { constants, coordinates, EquatorialCoordinates, HorizontalCoordinates, juliandays } from 'aa-js'
-import { Config, GeographicLocation } from '../types'
+import { Feature, GeographicLocation, GeoJsonData } from '../types'
 
 const deg2rad = Math.PI / 180
 
@@ -120,6 +120,17 @@ export function transformCoordinates (type: string, coordinates: number[] | numb
   return res
 }
 
+export function transformData (transform: string, data: GeoJsonData) {
+  if (transform !== 'equatorial' && data.features) {
+    const clone = JSON.parse(JSON.stringify(data))
+    clone.features.forEach((feature: Feature) => {
+      feature.geometry.coordinates = transformCoordinates(feature.geometry.type, feature.geometry.coordinates, transform)
+    })
+    return clone
+  }
+  return data
+}
+
 export const getEquatorialShiftedDegreesFromEquatorial = function (equ: EquatorialCoordinates): number[] {
   // RA must be inside -180º to 180º!
   const shiftedRA = equ.rightAscension > 12.0 ? equ.rightAscension - 24 : equ.rightAscension
@@ -130,108 +141,4 @@ export const getEquatorialShiftedDegreesFromHorizontal = function (dt: Date, hor
   const jd = juliandays.getJulianDay(dt)!
   const coords = coordinates.transformHorizontalToEquatorial(jd, hor.altitude, hor.azimuth, loc.longitude, loc.latitude)
   return getEquatorialShiftedDegreesFromEquatorial(coords)
-}
-
-export function getGridValues (type: string, loc: any, config: Config) {
-  if (!loc) {
-    return []
-  }
-  if (!Array.isArray(loc)) {
-    loc = [loc]
-  }
-  let lines: any[] = []
-  //center, outline, values
-  for (var i = 0; i < loc.length; i++) {
-    switch (loc[i]) {
-      case 'center':
-        if (type === 'lat')
-          lines = lines.concat(getLine(type, config.center[0], 'N', config.transform))
-        else
-          lines = lines.concat(getLine(type, config.center[1], 'S', config.transform))
-        break
-      case 'outline':
-        if (type === 'lon') {
-          lines = lines.concat(getLine(type, config.center[1] - 89.99, 'S', config.transform))
-          lines = lines.concat(getLine(type, config.center[1] + 89.99, 'N', config.transform))
-        } else {
-          // TODO: hemi
-          lines = lines.concat(getLine(type, config.center[0] - 179.99, 'E', config.transform))
-          lines = lines.concat(getLine(type, config.center[0] + 179.99, 'W', config.transform))
-        }
-        break
-      default:
-        if (Number.isFinite(loc[i])) {
-          if (type === 'lat')
-            lines = lines.concat(getLine(type, loc[i], 'N', config.transform))
-          else
-            lines = lines.concat(getLine(type, loc[i], 'S', config.transform))
-          break
-        }
-    }
-  }
-  //return [{coordinates, value, orientation}, ...]
-  return jsonGridValues(lines)
-}
-
-function jsonGridValues (lines: any[]) {
-  let res = []
-  for (let i = 0; i < lines.length; i++) {
-    let f = { type: 'Feature', 'id': i, properties: {}, geometry: { type: 'Point' } }
-    // @ts-ignore
-    f.properties.value = lines[i].value
-    // @ts-ignore
-    f.properties.orientation = lines[i].orientation
-    // @ts-ignore
-    f.geometry.coordinates = lines[i].coordinates
-    res.push(f)
-  }
-  return res
-}
-
-// @ts-ignore
-function getLine (type: string, loc, orient, transform: string) {
-  var min, max, step, val, coord,
-    tp = type,
-    res = [],
-    lr = loc
-
-  if (transform === 'equatorial' && tp === 'lon') {
-    tp = 'ra'
-  }
-
-  if (tp === 'ra') {
-    min = 0
-    max = 23
-    step = 1
-  } else if (tp === 'lon') {
-    min = 0
-    max = 350
-    step = 10
-  } else {
-    min = -80
-    max = 80
-    step = 10
-  }
-
-  for (var i = min; i <= max; i += step) {
-    var o = orient
-    if (tp === 'lat') {
-      coord = [lr, i]
-      val = i.toString() + '\u00b0'
-      if (i < 0) {
-        o += 'S'
-      } else {
-        o += 'N'
-      }
-    } else if (tp === 'ra') {
-      coord = [i * 15, lr]
-      val = i.toString() + '\u02b0'
-    } else {
-      coord = [i, lr]
-      val = i.toString() + '\u00b0'
-    }
-
-    res.push({ coordinates: coord, value: val, orientation: o })
-  }
-  return res
 }

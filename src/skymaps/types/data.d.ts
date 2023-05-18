@@ -2,7 +2,6 @@ import { SkymapData } from './skymap'
 
 export interface DataLoader {
   baseURL: string
-  transformerKey: string
   data: SkymapData
   hasData: Function
   getData: Function
