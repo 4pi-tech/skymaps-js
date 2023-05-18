@@ -1,10 +1,10 @@
 // @ts-ignore
 import d3 from './libs/d3'
 import { refreshSizes } from './update'
-import { defaultConfig } from "./config";
-import { Skymap } from "./types";
-import { makeDataLoader } from "./data";
-import * as constants from "./constants";
+import { defaultConfig } from './config'
+import { Skymap } from './types'
+import { makeDataLoader } from './data'
+import * as constants from './constants'
 
 export const makeInitialSkymap = function (override: object): Skymap {
 
