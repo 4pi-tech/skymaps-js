@@ -72,6 +72,7 @@ const makeSkymap = function (partialConfig: object) {
       updateTransformation(skymap)
     }
     if ('projection' in partialConfig || 'transform' in partialConfig) {
+      rescaleGeo(skymap)
       updateInteraction(skymap)
     }
     await prepareDrawing(skymap)
