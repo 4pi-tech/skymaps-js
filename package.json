@@ -1,6 +1,6 @@
 {
   "name": "@onekiloparsec/skymaps-js",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "description": "Dynamic and customizable skymap",
   "author": "Cédric Foellmi <cedric@onekiloparsec.dev>",
   "files": [
