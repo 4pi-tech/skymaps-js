@@ -127,9 +127,7 @@
 
   async function randomizePlanets () {
     await newSkymap0.updateConfig({
-      ...newSkymap0.config,
       planets: {
-        ...newSkymap0.config.planets,
         which: planetKeys.filter(k => k === 'ter' || Math.random() > 0.4)
       }
     })
@@ -137,12 +135,12 @@
   }
 
   async function setProjectionAiry () {
-    await newSkymap0.updateConfig({ ...newSkymap0.config, projection: 'airy' })
+    await newSkymap0.updateConfig({ projection: 'airy' })
     newSkymap0.redraw()
   }
 
   async function setProjectionAitoff () {
-    await newSkymap0.updateConfig({ ...newSkymap0.config, projection: 'aitoff' })
+    await newSkymap0.updateConfig({ projection: 'aitoff' })
     newSkymap0.redraw()
   }
 </script>
