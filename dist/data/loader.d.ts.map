@@ -1,1 +1,1 @@
-{"version":3,"file":"loader.d.ts","sourceRoot":"","sources":["loader.ts"],"names":[],"mappings":"AAEA,OAAO,EAAE,UAAU,EAAwB,MAAM,UAAU,CAAA;AAE3D,QAAA,MAAM,cAAc,YAAsB,MAAM,kBAAkB,MAAM,KAAG,UAmD1E,CAAA;AAED,OAAO,EAAE,cAAc,EAAE,CAAA"}
+{"version":3,"file":"loader.d.ts","sourceRoot":"","sources":["loader.ts"],"names":[],"mappings":"AACA,OAAO,EAAE,UAAU,EAAe,MAAM,UAAU,CAAA;AAElD,QAAA,MAAM,cAAc,YAAsB,MAAM,KAAG,UA2BlD,CAAA;AAED,OAAO,EAAE,cAAc,EAAE,CAAA"}

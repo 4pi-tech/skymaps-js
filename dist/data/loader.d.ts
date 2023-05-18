@@ -1,4 +1,4 @@
 import { DataLoader } from '../types';
-declare const makeDataLoader: (baseURL: string, transformerKey: string) => DataLoader;
+declare const makeDataLoader: (baseURL: string) => DataLoader;
 export { makeDataLoader };
 //# sourceMappingURL=loader.d.ts.map

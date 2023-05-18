@@ -59,18 +59,16 @@ export interface Skymap {
   drawComponents: SkymapDrawComponents
 
   start: Function
-  updateProjectionAndRedraw: Function
-  updateTransformationAndRedraw: Function
-  updateSizeAndRedraw: Function
+  updateConfig: Function
+  updateSizes: Function
   redraw: Function
-  getZoomAndExtent: Function
   zoomBy: Function
   zoomTo: Function
   setLocation: Function
   setDate: Function
-  addCustomPointsAndRedraw: Function
-  clearCustomPointsAndRedraw: Function
-  addCustomLinesAndRedraw: Function
-  clearCustomLinesAndRedraw: Function
+  addCustomPoints: Function
+  clearCustomPoints: Function
+  addCustomLines: Function
+  clearCustomLines: Function
   clearAllCustomData: Function
 }
