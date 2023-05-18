@@ -97,11 +97,7 @@ const makeSkymap = function (partialConfig: object) {
     drawCustomData(skymap)
     drawOutline(skymap)
   }
-
-  // skymap.getZoomAndExtent = function () {
-  //   return { zoom: this.mapGeoProjection.scale(), extent: this.geoZoom.scaleExtent() }
-  // }
-
+  
   skymap.zoomBy = function (factor: number) {
     if (!factor || factor === 1) {
       return
