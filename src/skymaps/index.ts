@@ -96,7 +96,7 @@ const makeSkymap = function (override: object) {
     if (!factor || factor === 1) {
       return
     }
-    await skymap.zoomTo(this.mapGeoProjection.scale() * factor)
+    skymap.zoomTo(this.mapGeoProjection.scale() * factor)
   }
 
   skymap.zoomTo = function (scale: number, disableAnimation?: boolean) {
