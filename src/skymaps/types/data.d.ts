@@ -6,7 +6,6 @@ export interface DataLoader {
   data: SkymapData
   hasData: Function
   getData: Function
-  getRemoteData: Function
 }
 
 export interface EmptyProperties {

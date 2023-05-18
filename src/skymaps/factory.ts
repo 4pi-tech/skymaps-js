@@ -1,3 +1,6 @@
+// @ts-ignore
+import d3 from './libs/d3'
+import { refreshSizes } from './update'
 import { defaultConfig } from "./config";
 import { Skymap } from "./types";
 import { makeDataLoader } from "./data";
@@ -33,19 +36,26 @@ export const makeInitialSkymap = function (override: object): Skymap {
     drawComponents: {},
     customData: constants.EMPTY_CUSTOM_DATA,
     start: () => null,
-    updateProjectionAndRedraw: () => null,
-    updateTransformationAndRedraw: () => null,
-    updateSizeAndRedraw: () => null,
+    updateConfig: () => null,
+    updateSizes: () => null,
     redraw: () => null,
-    getZoomAndExtent: () => null,
     zoomBy: () => null,
     zoomTo: () => null,
     setLocation: () => null,
     setDate: () => null,
-    addCustomPointsAndRedraw: () => null,
-    clearCustomPointsAndRedraw: () => null,
-    addCustomLinesAndRedraw: () => null,
-    clearCustomLinesAndRedraw: () => null,
+    addCustomPoints: () => null,
+    clearCustomPoints: () => null,
+    addCustomLines: () => null,
+    clearCustomLines: () => null,
     clearAllCustomData: () => null
   }
 }
+
+export function initCanvasAndContainer (sm: Skymap) {
+  sm.parentElement = '#' + sm.config.container
+  sm.canvas = d3.select(sm.parentElement).append('canvas').style('position', 'relative')
+  refreshSizes(sm)
+  sm.ctx = sm.canvas.node().getContext('2d')
+  sm.container = d3.select(sm.parentElement).append('container')
+}
+

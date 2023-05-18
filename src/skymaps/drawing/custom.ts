@@ -1,0 +1,136 @@
+import {
+  Feature,
+  FeatureCustomLineProperties,
+  FeatureCustomPointProperties,
+  GeometryMultiLineString,
+  Skymap
+} from 'src/skymaps/types'
+import { prepareCustomDrawing } from './preparation'
+import { clip } from './helpers'
+
+const drawCapsule = function (ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, options = {}): void {
+  ctx.save()
+  ctx.strokeStyle = 'black'
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.8)'
+  if (w < 2 * r) r = w / 2
+  if (h < 2 * r) r = h / 2
+  for (const key of Object.keys(options)) {
+    // @ts-ignore
+    ctx[key] = options[key]
+  }
+  ctx.beginPath()
+  ctx.moveTo(x + r, y)
+  // @ts-ignore
+  if (options.skipCorner === 'top-right') {
+    ctx.lineTo(x + w, y)
+  } else {
+    ctx.arcTo(x + w, y, x + w, y + h, r)
+  }
+  ctx.arcTo(x + w, y + h, x, y + h, r)
+  ctx.arcTo(x, y + h, x, y, r)
+  ctx.arcTo(x, y, x + w, y, r)
+  ctx.closePath()
+  ctx.fill()
+  ctx.stroke()
+  ctx.restore()
+}
+
+const drawCapsuleText = function (ctx: CanvasRenderingContext2D, x: number, y: number, text: string, options = {}): void {
+  ctx.save()
+  ctx.textAlign = 'center'
+  for (const key of Object.keys(options)) {
+    // @ts-ignore
+    ctx[key] = options[key]
+  }
+  ctx.fillText(text, x, y)
+  ctx.restore()
+}
+
+export function drawCustomData (sm: Skymap) {
+  sm.container.selectAll(sm.parentElement + ' .custompoints').remove()
+  const formattedPointData = sm.dataLoader.getData('__custom__points__', sm.customData.points)
+  prepareCustomDrawing(sm, '.cpoints', 'custompoints', formattedPointData)
+
+  sm.container.selectAll(sm.parentElement + ' .customlines').remove()
+  const formattedLinesData = sm.dataLoader.getData('__custom__lines__', sm.customData.lines)
+  prepareCustomDrawing(sm, '.clines', 'customlines', formattedLinesData)
+
+  const defaultStyle = {
+    fillStyle: 'yellow',
+    lineWidth: 3,
+    strokeStyle: 'yellow'
+  }
+
+  sm.ctx?.save()
+  sm.container
+    .selectAll(sm.parentElement + ' .custompoints')
+    .each(function (d: Feature) {
+      if (clip(sm, d.geometry.coordinates)) {
+        const props = d.properties as FeatureCustomPointProperties
+        const options = { ...defaultStyle, ...props.style }
+        for (const key of Object.keys(options)) {
+          // @ts-ignore
+          sm.ctx![key] = options[key]
+        }
+        const pt = sm.mapGeoProjection(d.geometry.coordinates)
+
+        sm.ctx!.beginPath()
+        sm.ctx!.arc(pt[0], pt[1], props.dim, 0, 2 * Math.PI)
+        sm.ctx!.closePath()
+        sm.ctx!.fill()
+
+        const [w, h] = [sm.ctx!.measureText(props.name).width + 4, 14]
+        drawCapsule(sm.ctx!, pt[0] - 10 - w, pt[1] - 2, w + 8, h, 3, { strokeStyle: 'white' })
+        drawCapsuleText(sm.ctx!, pt[0] - w / 2 - 6, pt[1] + h - 6, props.name, {
+          textAlign: 'center',
+          fillStyle: 'black'
+        })
+      }
+    })
+
+  sm.container
+    .selectAll(sm.parentElement + ' .customlines')
+    .each(function (d: Feature) {
+      sm.ctx!.beginPath()
+
+      const props = d.properties as FeatureCustomLineProperties
+      const options = { ...defaultStyle, ...props.style }
+      for (const key of Object.keys(options)) {
+        // @ts-ignore
+        sm.ctx![key] = options[key]
+      }
+
+      const geom = d.geometry as GeometryMultiLineString
+      geom.coordinates.forEach((coords: number[][]) => {
+        coords.forEach((c, index) => {
+          if (clip(sm, d.geometry.coordinates)) {
+            const pt = sm.mapGeoProjection(c)
+            if (index === 0) {
+              sm.ctx!.moveTo(pt[0], pt[1])
+            } else {
+              sm.ctx!.lineTo(pt[0], pt[1])
+            }
+          }
+        })
+      })
+
+      sm.ctx!.stroke()
+
+      // --- name
+
+      const nameOptions = { ...defaultStyle, ...props.style }
+      for (const key of Object.keys(nameOptions)) {
+        // @ts-ignore
+        sm.ctx![key] = nameOptions[key]
+      }
+      const namePoint = sm.mapGeoProjection(props.nameCoordinates)
+      const [w, h] = [sm.ctx!.measureText(props.name).width + 4, 14]
+      drawCapsule(sm.ctx!, namePoint[0] - 10 - w, namePoint[1] - 2, w + 8, h, 3, { strokeStyle: 'white' })
+      drawCapsuleText(sm.ctx!, namePoint[0] - w / 2 - 6, namePoint[1] + h - 6, props.name, {
+        textAlign: 'center',
+        fillStyle: 'black'
+      })
+    })
+
+  sm.ctx?.restore()
+}

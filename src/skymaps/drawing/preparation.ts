@@ -3,36 +3,131 @@ import d3 from '../libs/d3'
 import '../libs/d3.geo.zoom'
 import '../libs/d3.geo.projection'
 import { GeoJsonData, Skymap } from '../types'
-import { getGridValues, POLES_COORDS, prepareMWBackground, transformCoordinates } from '../data'
-import { clearCanvas, drawOutline, refreshDrawParams } from './draw'
+import {
+  getGridValues,
+  POLES_COORDS,
+  prepareMWBackground,
+  preparePlanetKeplerData,
+  transformCoordinates
+} from '../data'
+import { clearCanvas, refreshDrawParams } from './globals'
+import {
+  clearConstellationBordersDrawing,
+  clearConstellationLinesDrawing,
+  clearConstellationNamesDrawing,
+  clearDSODrawing,
+  clearGraticuleDrawing,
+  clearMilkyWayDrawing,
+  clearPlaneLinesDrawing,
+  clearPlanetDrawing,
+  clearStarsDrawing
+} from './clears'
 
-export function prepareDrawing (sm: Skymap) {
-  clearCanvas(sm)
+export async function prepareDrawing (sm: Skymap) {
   refreshDrawParams(sm)
+
   if (!sm.started) {
+    // --- permanent ---
+    prepareOutlineDrawing(sm)
     prepareBackgroundDrawing(sm)
-    preparePlaneLinesDrawing(sm)
-    prepareGraticuleDrawing(sm)
   }
-  drawOutline(sm)
+
+  if (sm.config.mw.show) {
+    const mwData = await sm.dataLoader.getData('mw')
+    prepareMilkyWayDrawing(sm, mwData)
+  } else {
+    clearMilkyWayDrawing(sm)
+  }
+  if (sm.config.lines.graticule.show) {
+    prepareGraticuleDrawing(sm)
+  } else {
+    clearGraticuleDrawing(sm)
+  }
+  clearPlaneLinesDrawing(sm)
+  preparePlaneLinesDrawing(sm)
+  if (sm.config.constellations.bounds) {
+    const constellationBordersData = await sm.dataLoader.getData('constellations.borders')
+    prepareConstellationBordersDrawing(sm, constellationBordersData)
+  } else {
+    clearConstellationBordersDrawing(sm)
+  }
+  if (sm.config.constellations.lines) {
+    const constellationLinesData = await sm.dataLoader.getData('constellations.lines')
+    prepareConstellationLinesDrawing(sm, constellationLinesData)
+  } else {
+    clearConstellationLinesDrawing(sm)
+  }
+  if (sm.config.constellations.names) {
+    const constellationNamesData = await sm.dataLoader.getData('constellations')
+    prepareConstellationNamesDrawing(sm, constellationNamesData)
+  } else {
+    clearConstellationNamesDrawing(sm)
+  }
+  if (sm.config.stars.show) {
+    const starsData = await sm.dataLoader.getData(sm.config.stars.data)
+    prepareStarsDrawing(sm, starsData)
+    await sm.dataLoader.getData('starnames')
+  } else {
+    clearStarsDrawing(sm)
+  }
+  if (sm.config.dsos.show) {
+    const dsosData = await sm.dataLoader.getData('dsos.bright')
+    prepareDSOsDrawing(sm, dsosData)
+    await sm.dataLoader.getData('dsonames')
+  } else {
+    clearDSODrawing(sm)
+  }
+  // Always clear planets first
+  clearPlanetDrawing(sm)
+  if (sm.config.planets.show) {
+    const remotePlanetsData = await sm.dataLoader.getData('planets')
+    const { data, origin } = preparePlanetKeplerData(remotePlanetsData, sm.config)
+    if (origin && !sm.dataLoader.data.origin) {
+      sm.dataLoader.data.origin = origin
+    }
+    preparePlanetsDrawing(sm, data)
+  }
 }
 
-export function prepareBackgroundDrawing (sm: Skymap) {
-  sm.drawComponents.circle = d3.geo.circle().angle([90])
-  sm.drawComponents.daylight = d3.geo.circle().angle([179.9])
-  sm.container.append('path').datum(sm.drawComponents.circle).attr('class', 'horizon')
-  sm.container.append('path').datum(sm.drawComponents.daylight).attr('class', 'daylight')
-}
+// --- PERMANENT ---
 
-export function prepareGraticuleDrawing (sm: Skymap) {
+export function prepareOutlineDrawing (sm: Skymap) {
   const args = (sm.config.transform === 'equatorial') ? [15, 10] : [10, 10]
   sm.drawComponents.graticule = d3.geo.graticule().minorStep(args)
 
-  sm.container
-    .append('path')
-    // @ts-ignore
-    .datum(sm.drawComponents.graticule!.outline)
-    .attr('class', 'outline')
+  if (sm.container.selectAll(sm.parentElement + ' .outline').empty()) {
+    sm.container
+      .append('path')
+      // @ts-ignore
+      .datum(sm.drawComponents.graticule!.outline)
+      .attr('class', 'outline')
+  }
+}
+
+export function prepareBackgroundDrawing (sm: Skymap) {
+  if (sm.container.selectAll(sm.parentElement + ' .horizon').empty()) {
+    sm.drawComponents.circle = d3.geo.circle().angle([90])
+    sm.container
+      .append('path')
+      .datum(sm.drawComponents.circle)
+      .attr('class', 'horizon')
+  }
+
+  if (sm.container.selectAll(sm.parentElement + ' .daylight').empty()) {
+    sm.drawComponents.daylight = d3.geo.circle().angle([179.9])
+    sm.container
+      .append('path')
+      .datum(sm.drawComponents.daylight)
+      .attr('class', 'daylight')
+  }
+}
+
+// --- CUSTOMIZABLE ---
+
+export function prepareGraticuleDrawing (sm: Skymap) {
+  if (!sm.container.selectAll(sm.parentElement + ' .graticule').empty()) {
+    return
+  }
 
   if (Object.keys(sm.config.lines).includes('graticule') && sm.config.lines.graticule.show) {
     sm.container
@@ -65,95 +160,109 @@ export function preparePlaneLinesDrawing (sm: Skymap) {
     if (key === 'graticule') {
       continue
     }
-    sm.container
-      .append('path')
-      .datum(d3.geo.circle().angle([90]).origin(transformCoordinates('Point', POLES_COORDS[key], sm.config.transform)))
-      .attr('class', key)
+    if (sm.container.selectAll(sm.parentElement + ' .' + key).empty()) {
+      sm.container
+        .append('path')
+        .datum(d3.geo.circle().angle([90]).origin(transformCoordinates('Point', POLES_COORDS[key], sm.config.transform)))
+        .attr('class', key)
+    }
   }
 }
 
-
 export function prepareMilkyWayDrawing (sm: Skymap, data: GeoJsonData) {
-  sm.container
-    .selectAll(sm.parentElement + ' .mway')
-    .data(data.features)
-    .enter()
-    .append('path')
-    .attr('class', 'mw')
+  if (sm.container.selectAll(sm.parentElement + ' .mw').empty()) {
+    sm.container
+      .selectAll(sm.parentElement + ' .mway')
+      .data(data.features)
+      .enter()
+      .append('path')
+      .attr('class', 'mw')
+  }
 
-  const mwDataBackground = prepareMWBackground(data)
-  sm.container
-    .selectAll(sm.parentElement + ' .mwaybg')
-    .data(mwDataBackground.features)
-    .enter()
-    .append('path')
-    .attr('class', 'mwbg')
+  if (sm.container.selectAll(sm.parentElement + ' .mwbg').empty()) {
+    const mwDataBackground = prepareMWBackground(data)
+    sm.container
+      .selectAll(sm.parentElement + ' .mwaybg')
+      .data(mwDataBackground.features)
+      .enter()
+      .append('path')
+      .attr('class', 'mwbg')
+  }
 }
 
 export function prepareConstellationNamesDrawing (sm: Skymap, data: GeoJsonData) {
-  sm.container
-    .selectAll(sm.parentElement + ' .constnames')
-    .data(data.features)
-    .enter()
-    .append('text')
-    .attr('class', 'constname')
+  if (sm.container.selectAll(sm.parentElement + ' .constname').empty()) {
+    sm.container
+      .selectAll(sm.parentElement + ' .constnames')
+      .data(data.features)
+      .enter()
+      .append('text')
+      .attr('class', 'constname')
+  }
 }
 
 export function prepareConstellationBordersDrawing (sm: Skymap, data: GeoJsonData) {
-  sm.container
-    .selectAll(sm.parentElement + ' .bounds')
-    .data(data.features)
-    .enter()
-    .append('path')
-    .attr('class', 'boundaryline')
+  if (sm.container.selectAll(sm.parentElement + ' .boundaryline').empty()) {
+    sm.container
+      .selectAll(sm.parentElement + ' .bounds')
+      .data(data.features)
+      .enter()
+      .append('path')
+      .attr('class', 'boundaryline')
+  }
 }
 
 export function prepareConstellationLinesDrawing (sm: Skymap, data: GeoJsonData) {
-  sm.container
-    .selectAll(sm.parentElement + ' .lines')
-    .data(data.features)
-    .enter()
-    .append('path')
-    .attr('class', 'constline')
+  if (sm.container.selectAll(sm.parentElement + ' .lines').empty()) {
+    sm.container
+      .selectAll(sm.parentElement + ' .lines')
+      .data(data.features)
+      .enter()
+      .append('path')
+      .attr('class', 'constline')
+  }
 }
 
 export function prepareStarsDrawing (sm: Skymap, data: GeoJsonData) {
-  sm.container
-    .selectAll(sm.parentElement + ' .stars')
-    .data(data.features)
-    .enter()
-    .append('path')
-    .attr('class', 'star')
+  if (sm.container.selectAll(sm.parentElement + ' .star').empty()) {
+    sm.container
+      .selectAll(sm.parentElement + ' .stars')
+      .data(data.features)
+      .enter()
+      .append('path')
+      .attr('class', 'star')
+  }
 }
 
 export function prepareDSOsDrawing (sm: Skymap, data: GeoJsonData) {
-  sm.container
-    .selectAll(sm.parentElement + ' .dsos')
-    .data(data.features)
-    .enter()
-    .append('path')
-    .attr('class', 'dso')
+  if (sm.container.selectAll(sm.parentElement + ' .dso').empty()) {
+    sm.container
+      .selectAll(sm.parentElement + ' .dsos')
+      .data(data.features)
+      .enter()
+      .append('path')
+      .attr('class', 'dso')
+  }
 }
 
 export function preparePlanetsDrawing (sm: Skymap, data: any) {
-  sm.container
-    .selectAll(sm.parentElement + ' .planets')
-    .data(data)
-    .enter()
-    .append('path')
-    .attr('class', 'planet')
+  if (sm.container.selectAll(sm.parentElement + ' .planet').empty()) {
+    sm.container
+      .selectAll(sm.parentElement + ' .planets')
+      .data(data)
+      .enter()
+      .append('path')
+      .attr('class', 'planet')
+  }
 }
 
 export function prepareCustomDrawing (sm: Skymap, className: string, attrName: string, data: GeoJsonData) {
-  sm.container
-    .selectAll(sm.parentElement + ' ' + className)
-    .data(data.features)
-    .enter()
-    .append('path')
-    .attr('class', attrName)
-}
-
-
-export function clearPlanetsDrawing (sm: Skymap) {
-  sm.container.selectAll(sm.parentElement + ' .planet').remove()
+  if (sm.container.selectAll(sm.parentElement + ' .' + attrName).empty()) {
+    sm.container
+      .selectAll(sm.parentElement + ' ' + className)
+      .data(data.features)
+      .enter()
+      .append('path')
+      .attr('class', attrName)
+  }
 }

@@ -7,8 +7,10 @@ import { EMPTY_CUSTOM_DATA } from './constants'
 import { defaultConfig } from './config'
 import {
   clearCanvas,
-  drawConstellations,
-  drawCustomData,
+  drawBackground,
+  drawConstellationBorders,
+  drawConstellationLines,
+  drawConstellationNames,
   drawDSOs,
   drawGraticule,
   drawMilkyWay,
@@ -16,73 +18,78 @@ import {
   drawPlaneLines,
   drawPlanets,
   drawStars,
-  prepareDrawing
+  prepareDrawing,
+  refreshDrawParams
 } from './drawing'
 import {
   getEquatorialShiftedDegreesFromEquatorial,
   getEquatorialShiftedDegreesFromHorizontal,
   transformCoordinates
 } from './data'
-import { refreshSizes, resizeCanvas, rotate, updateTransformation } from './update'
-import { initInteraction, initProjection } from './init'
-import { CustomLine, CustomPoint, GeographicLocation } from './types'
-import { makeInitialSkymap } from "./factory";
+import { resizeCanvas, rotate, updateInteraction, updateProjection, updateTransformation } from './update'
+import { Config, CustomLine, CustomPoint, GeographicLocation } from './types'
+import { initCanvasAndContainer, makeInitialSkymap } from './factory'
 
 // Show it all, with the given config, otherwise with default settings
 const makeSkymap = function (override: object) {
   const skymap = makeInitialSkymap(override)
 
   skymap.start = async function () {
-    skymap.parentElement = '#' + skymap.config.container
-    skymap.canvas = d3.select(skymap.parentElement).append('canvas').style('position', 'relative')
-    refreshSizes(skymap)
-    skymap.ctx = skymap.canvas.node().getContext('2d')
-    skymap.container = d3.select(skymap.parentElement).append('container')
-    initProjection(skymap)
-    resizeCanvas(skymap)  // One MUST always resize after change of projection.
-    initInteraction(skymap)
-    await skymap.redraw()
-  }
-
-  skymap.updateProjectionAndRedraw = async function (projectionKey: string) {
-    skymap.config.projection = projectionKey
-    initProjection(skymap)
-    resizeCanvas(skymap)
-    initInteraction(skymap)
-    await skymap.redraw()
-  }
-
-  skymap.updateTransformationAndRedraw = async function (transformKey: string) {
-    skymap.config.transform = transformKey
+    initCanvasAndContainer(skymap)
+    updateProjection(skymap)
     updateTransformation(skymap)
-    clearCanvas(skymap)
-    skymap.started = false
-    await skymap.redraw()
-  }
-
-  skymap.updateSizeAndRedraw = async function () {
-    clearCanvas(skymap)
+    updateInteraction(skymap)
+    await prepareDrawing(skymap)
     resizeCanvas(skymap)
-    await skymap.redraw()
-  }
-
-  skymap.redraw = async function () {
-    prepareDrawing(skymap)
-    await drawMilkyWay(skymap)
-    drawGraticule(skymap)
-    drawPlaneLines(skymap)
-    drawOutline(skymap, true)
-    await drawConstellations(skymap)
-    await drawStars(skymap)
-    await drawDSOs(skymap)
-    await drawPlanets(skymap)
+    skymap.redraw()
     skymap.started = true
-    drawCustomData(skymap)
   }
 
-  skymap.getZoomAndExtent = function () {
-    return { zoom: this.mapGeoProjection.scale(), extent: this.geoZoom.scaleExtent() }
+  skymap.updateConfig = async function (newConfig: Config) {
+    skymap.config = newConfig
+    updateProjection(skymap)
+    updateTransformation(skymap)
+    updateInteraction(skymap)
+    await prepareDrawing(skymap)
+    resizeCanvas(skymap)
   }
+
+  skymap.redraw = function () {
+    clearCanvas(skymap)
+    refreshDrawParams(skymap)
+    drawBackground(skymap)
+    if (skymap.config.mw.show) {
+      drawMilkyWay(skymap)
+    }
+    if (skymap.config.lines.graticule.show) {
+      drawGraticule(skymap)
+    }
+    drawPlaneLines(skymap)
+    if (skymap.config.constellations.bounds) {
+      drawConstellationBorders(skymap)
+    }
+    if (skymap.config.constellations.lines) {
+      drawConstellationLines(skymap)
+    }
+    if (skymap.config.constellations.names) {
+      drawConstellationNames(skymap)
+    }
+    if (skymap.config.stars.show) {
+      drawStars(skymap)
+    }
+    if (skymap.config.dsos.show) {
+      drawDSOs(skymap)
+    }
+    if (skymap.config.planets.show) {
+      drawPlanets(skymap)
+    }
+    // drawCustomData(skymap)
+    drawOutline(skymap)
+  }
+
+  // skymap.getZoomAndExtent = function () {
+  //   return { zoom: this.mapGeoProjection.scale(), extent: this.geoZoom.scaleExtent() }
+  // }
 
   skymap.zoomBy = async function (factor: number) {
     if (!factor || factor === 1) {
@@ -162,7 +169,7 @@ const makeSkymap = function (override: object) {
     }
   }
 
-  skymap.addCustomPointsAndRedraw = async function (points: CustomPoint[]) {
+  skymap.addCustomPoints = function (points: CustomPoint[]) {
     skymap.customData.points.features.push(...points.map(p => {
       return {
         type: 'Feature',
@@ -182,16 +189,13 @@ const makeSkymap = function (override: object) {
         }
       }
     }))
-
-    await skymap.redraw()
   }
 
-  skymap.clearCustomPointsAndRedraw = async function () {
+  skymap.clearCustomPoints = function () {
     skymap.customData.points.features = []
-    await skymap.redraw()
   }
 
-  skymap.addCustomLinesAndRedraw = async function (lines: CustomLine[]) {
+  skymap.addCustomLines = function (lines: CustomLine[]) {
     skymap.customData.lines.features.push(...lines.map(l => {
       return {
         type: 'Feature',
@@ -215,12 +219,10 @@ const makeSkymap = function (override: object) {
         }
       }
     }))
-    await skymap.redraw()
   }
 
-  skymap.clearCustomLinesAndRedraw = async function () {
+  skymap.clearCustomLines = async function () {
     skymap.customData.lines.features = []
-    await skymap.redraw()
   }
 
   skymap.clearAllCustomData = async function () {

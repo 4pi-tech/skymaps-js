@@ -1,6 +1,9 @@
 <template>
   <div id="skymaps0" style="width: 100%; height: 100%;"></div>
   <div>
+    <!--    <input type="checkbox" v-model="config.background.ou"-->
+  </div>
+  <div>
     <button @click="setLocation0">set loc [0,0]</button>
     <button @click="setLocation1">set loc here</button>
     <button @click="setLocation2">set loc [-45,0]</button>
@@ -32,12 +35,13 @@
 </template>
 
 <script setup lang="ts">
-  import { onMounted } from 'vue'
-  import { makeSkymap } from './skymaps'
-  // @ts-ignore
-  import { makeOldSkymaps } from './skymaps/old/skymaps'
+  import { onMounted, ref } from 'vue'
+  import { defaultConfig, makeSkymap } from './skymaps'
+
+  const config = ref(defaultConfig)
 
   const newSkymap0 = makeSkymap({
+    ...config,
     projection: 'airy',
     container: 'skymaps0',
     dataurl: 'https://statics.arcsecond.io/data/skymaps/'
@@ -47,69 +51,65 @@
     newSkymap0.start()
   })
 
-  function setLocation0() {
+  function setLocation0 () {
     newSkymap0.setLocation({ latitude: 0, longitude: 0 }, new Date())
   }
 
-  function setLocation1() {
+  function setLocation1 () {
     newSkymap0.setLocation({ latitude: 45.1822, longitude: 5.7269 }, new Date())
   }
 
-  function setLocation2() {
+  function setLocation2 () {
     newSkymap0.setLocation({ latitude: -45.1822, longitude: 5.7269 }, new Date())
   }
 
-  function setLocation3() {
+  function setLocation3 () {
     newSkymap0.setLocation({ latitude: 45.1822, longitude: -70.2334 }, new Date())
   }
 
-  function setDayMinus() {
+  function setDayMinus () {
     newSkymap0.setDate(new Date(newSkymap0.date.getTime() - 86400 * 1000))
   }
 
-  function setNow() {
+  function setNow () {
     newSkymap0.setDate(new Date())
   }
 
-  function setDayPlus() {
+  function setDayPlus () {
     newSkymap0.setDate(new Date(newSkymap0.date.getTime() + 86400 * 1000))
   }
 
-  function setZoomMinus() {
+  function setZoomMinus () {
     newSkymap0.zoomBy(0.8)
   }
 
-  function setZoom() {
+  function setZoom () {
     newSkymap0.zoomTo(2000)
   }
 
-  function setZoomPlus() {
+  function setZoomPlus () {
     newSkymap0.zoomBy(1.2)
   }
 
-  function addPoint() {
+  function addPoint () {
     const coordinates = { rightAscension: Math.random() * 24, declination: (Math.random() - 0.5) * 60 }
-    newSkymap0.addCustomPointsAndRedraw([{ name: 'point', coordinates }])
-  }
-
-  function clearPoints() {
-    newSkymap0.clearCustomPointsAndRedraw()
-  }
-
-  function clearLines() {
-    newSkymap0.clearCustomLinesAndRedraw()
-  }
-
-  const planetKeys = ['sol', 'mer', 'ven', 'ter', 'lun', 'mar', 'jup', 'sat', 'ura', 'nep', 'cer', 'plu']
-
-  function randomizePlanets() {
-    newSkymap0.config.planets.which = planetKeys.filter(k => k === 'ter' || Math.random() > 0.4)
+    newSkymap0.addCustomPoints([{ name: 'point', coordinates }])
     newSkymap0.redraw()
   }
 
-  function addLine() {
+  function clearPoints () {
+    newSkymap0.clearCustomPoints()
+    newSkymap0.redraw()
+  }
+
+  function clearLines () {
+    newSkymap0.clearCustomLines()
+    newSkymap0.redraw()
+  }
+
+  function addLine () {
     const coordinates = { rightAscension: Math.random() * 24, declination: (Math.random() - 0.5) * 60 }
-    newSkymap0.addCustomLinesAndRedraw([
+    newSkymap0.addCustomLines([
       {
         name: 'line0',
         nameCoordinates: coordinates,
@@ -120,14 +120,30 @@
         ]
       }
     ])
+    newSkymap0.redraw()
   }
 
-  function setProjectionAiry() {
-    newSkymap0.updateProjectionAndRedraw('airy')
+  const planetKeys = ['sol', 'mer', 'ven', 'ter', 'lun', 'mar', 'jup', 'sat', 'ura', 'nep', 'cer', 'plu']
+
+  async function randomizePlanets () {
+    await newSkymap0.updateConfig({
+      ...newSkymap0.config,
+      planets: {
+        ...newSkymap0.config.planets,
+        which: planetKeys.filter(k => k === 'ter' || Math.random() > 0.4)
+      }
+    })
+    newSkymap0.redraw()
   }
 
-  function setProjectionAitoff() {
-    newSkymap0.updateProjectionAndRedraw('aitoff')
+  async function setProjectionAiry () {
+    await newSkymap0.updateConfig({ ...newSkymap0.config, projection: 'airy' })
+    newSkymap0.redraw()
+  }
+
+  async function setProjectionAitoff () {
+    await newSkymap0.updateConfig({ ...newSkymap0.config, projection: 'aitoff' })
+    newSkymap0.redraw()
   }
 </script>
 

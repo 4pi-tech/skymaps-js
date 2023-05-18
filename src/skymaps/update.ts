@@ -6,7 +6,58 @@ import * as constants from './constants'
 import { expRound, getAngles, interpolateAngle } from './utils'
 import { RotationUpdatedConfig, Skymap } from './types'
 
-export function updateTransformation(sm: Skymap) {
+function makeGeoProjection (projectionKey: string, projectionArg: number | null) {
+  let raw: any, forward: any
+
+  if (projectionArg !== null) {
+    raw = d3.geo[projectionKey].raw(projectionArg)
+  } else {
+    raw = d3.geo[projectionKey].raw
+  }
+
+  forward = function (lambda: number, phi: number) {
+    return raw(-lambda, phi)
+  }
+
+  forward.invert = function (x: number, y: number) {
+    try {
+      const coords = raw.invert(x, y)
+      coords[0] = coords && -coords[0]
+      return coords
+    } catch (e) {
+      console.log(e)
+    }
+  }
+
+  return d3.geo.projection(forward)
+}
+
+export function updateInteraction (sm: Skymap) {
+  if (sm.config.interactive && (!sm.geoZoom || !sm.parentElement)) {
+    throw new Error('You must init parentElement and geoZoom first.')
+  }
+  if (sm.config.interactive) {
+    sm.canvas.call(sm.geoZoom)
+    d3.select(sm.parentElement)
+      .on('dblclick', function () {
+        sm.zoomBy(1.5625)
+        return false
+      })
+  } else {
+    sm.canvas.attr('style', 'cursor: default!important')
+  }
+  d3.select(window).on('resize', () => resizeAndRedraw(sm))
+}
+
+
+export function updateProjection (sm: Skymap) {
+  sm.projection = constants.PROJECTIONS[sm.config.projection]
+  sm.mapGeoProjection = makeGeoProjection(sm.config.projection, sm.projection.arg).rotate([0, 0, 0])
+  sm.map = d3.geo.path().projection(sm.mapGeoProjection).context(sm.ctx)
+  sm.geoZoom = d3.geo.zoom().projection(sm.mapGeoProjection).on('zoom.redraw', sm.redraw)
+}
+
+export function updateTransformation (sm: Skymap) {
   sm.dataLoader.transformerKey = sm.config.transform
   let rotation: number[] = []
   if (sm.config.follow === 'center' && 'center' in sm.config) {
@@ -17,10 +68,11 @@ export function updateTransformation(sm: Skymap) {
   if (rotation) {
     sm.mapGeoProjection.rotate(rotation)
   }
-  sm.container.selectAll(sm.parentElement + ' *').remove()
 }
 
-export function refreshSizes(sm: Skymap) {
+// ----- SIZES ---
+
+export function refreshSizes (sm: Skymap) {
   const parent = document.getElementById(sm.config.container)
   if (!parent) {
     throw new Error(`A parent could not be find with ID ${sm.config.container}.`)
@@ -51,7 +103,7 @@ export function refreshSizes(sm: Skymap) {
   sm.setup.zoom.level = sm.config.zoomlevel || constants.ZOOM_LEVEL
 }
 
-export function resizeCanvas(sm: Skymap) {
+export function resizeCanvas (sm: Skymap) {
   refreshSizes(sm)
 
   sm.canvas
@@ -74,13 +126,13 @@ export function resizeCanvas(sm: Skymap) {
     .scale(sm.setup.scale * sm.setup.zoom.level)
 }
 
-export async function resizeAndRedraw(sm: Skymap) {
+export async function resizeAndRedraw (sm: Skymap) {
   resizeCanvas(sm)
   await sm.redraw()
 }
 
 
-export async function rotate(sm: Skymap, newConfig: RotationUpdatedConfig) {
+export async function rotate (sm: Skymap, newConfig: RotationUpdatedConfig) {
   const originalCenter = sm.config.center || [0, 0, 0]
   const originalRotation = sm.mapGeoProjection.rotate()
   const originalScale = sm.mapGeoProjection.scale()
