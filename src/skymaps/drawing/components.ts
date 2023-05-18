@@ -27,7 +27,7 @@ import {
 } from './helpers'
 
 function drawOutlineOrBackground (sm: Skymap, stroke: boolean) {
-  sm.ctx?.save()
+  sm.ctx!.save()
   const currentRotation = sm.mapGeoProjection.rotate()
 
   sm.mapGeoProjection.rotate([0, 0, 0])
@@ -44,7 +44,7 @@ function drawOutlineOrBackground (sm: Skymap, stroke: boolean) {
   }
 
   sm.mapGeoProjection.rotate(currentRotation)
-  sm.ctx?.restore()
+  sm.ctx!.restore()
 }
 
 // --- DATA-FREE ---
