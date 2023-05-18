@@ -29,11 +29,11 @@ import {
 } from './data'
 import { resizeCanvas, rotate, updateInteraction, updateProjection, updateTransformation } from './update'
 import { CustomLine, CustomPoint, GeographicLocation } from './types'
-import { initCanvasAndContainer, makeInitialSkymap } from './factory'
+import { getMergedConfig, initCanvasAndContainer, makeInitialSkymap } from './factory'
 
 // Show it all, with the given config, otherwise with default settings
-const makeSkymap = function (override: object) {
-  const skymap = makeInitialSkymap(override)
+const makeSkymap = function (partialConfig: object) {
+  const skymap = makeInitialSkymap(partialConfig)
 
   skymap.start = async function () {
     initCanvasAndContainer(skymap)
@@ -47,66 +47,7 @@ const makeSkymap = function (override: object) {
   }
 
   skymap.updateConfig = async function (partialConfig: any) {
-    skymap.config = {
-      ...skymap.config,
-      ...partialConfig,
-      mw: {
-        ...skymap.config.mw,
-        ...partialConfig.mw
-      },
-      dsos: {
-        ...skymap.config.dsos,
-        ...partialConfig.dsos
-      },
-      stars: {
-        ...skymap.config.stars,
-        ...partialConfig.stars
-      },
-      planets: {
-        ...skymap.config.planets,
-        ...partialConfig.planets
-      },
-      constellations: {
-        ...skymap.config.constellations,
-        ...partialConfig.constellations
-      },
-      background: {
-        ...skymap.config.background,
-        ...partialConfig.background
-      },
-      horizon: {
-        ...skymap.config.horizon,
-        ...partialConfig.horizon
-      },
-      daylight: {
-        ...skymap.config.daylight,
-        ...partialConfig.daylight
-      },
-      lines: {
-        ...skymap.config.lines,
-        ...partialConfig.lines,
-        graticule: {
-          ...skymap.config.lines.graticule,
-          ...partialConfig.lines?.graticule
-        },
-        equatorial: {
-          ...skymap.config.lines.equatorial,
-          ...partialConfig.lines?.equatorial
-        },
-        ecliptic: {
-          ...skymap.config.lines.ecliptic,
-          ...partialConfig.lines?.ecliptic
-        },
-        galactic: {
-          ...skymap.config.lines.galactic,
-          ...partialConfig.lines?.galactic
-        },
-        supergalactic: {
-          ...skymap.config.lines.supergalactic,
-          ...partialConfig.lines?.supergalactic
-        }
-      },
-    }
+    skymap.config = getMergedConfig(skymap.config, partialConfig)
     updateProjection(skymap)
     updateTransformation(skymap)
     updateInteraction(skymap)

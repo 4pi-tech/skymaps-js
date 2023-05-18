@@ -2,13 +2,13 @@
 import d3 from './libs/d3'
 import { refreshSizes } from './update'
 import { defaultConfig } from './config'
-import { Skymap } from './types'
+import { Config, Skymap } from './types'
 import { makeDataLoader } from './data'
 import * as constants from './constants'
 
-export const makeInitialSkymap = function (override: object): Skymap {
+export const makeInitialSkymap = function (partialConfig: object): Skymap {
 
-  const fullConfig = { ...defaultConfig, ...override }
+  const fullConfig = getMergedConfig(defaultConfig, partialConfig)
 
   return {
     date: new Date(),
@@ -59,3 +59,65 @@ export function initCanvasAndContainer (sm: Skymap) {
   sm.container = d3.select(sm.parentElement).append('container')
 }
 
+export function getMergedConfig (masterConfig: Config, partialConfig: any): Config {
+  return {
+    ...masterConfig,
+    ...partialConfig,
+    mw: {
+      ...masterConfig.mw,
+      ...partialConfig.mw
+    },
+    dsos: {
+      ...masterConfig.dsos,
+      ...partialConfig.dsos
+    },
+    stars: {
+      ...masterConfig.stars,
+      ...partialConfig.stars
+    },
+    planets: {
+      ...masterConfig.planets,
+      ...partialConfig.planets
+    },
+    constellations: {
+      ...masterConfig.constellations,
+      ...partialConfig.constellations
+    },
+    background: {
+      ...masterConfig.background,
+      ...partialConfig.background
+    },
+    horizon: {
+      ...masterConfig.horizon,
+      ...partialConfig.horizon
+    },
+    daylight: {
+      ...masterConfig.daylight,
+      ...partialConfig.daylight
+    },
+    lines: {
+      ...masterConfig.lines,
+      ...partialConfig.lines,
+      graticule: {
+        ...masterConfig.lines.graticule,
+        ...partialConfig.lines?.graticule
+      },
+      equatorial: {
+        ...masterConfig.lines.equatorial,
+        ...partialConfig.lines?.equatorial
+      },
+      ecliptic: {
+        ...masterConfig.lines.ecliptic,
+        ...partialConfig.lines?.ecliptic
+      },
+      galactic: {
+        ...masterConfig.lines.galactic,
+        ...partialConfig.lines?.galactic
+      },
+      supergalactic: {
+        ...masterConfig.lines.supergalactic,
+        ...partialConfig.lines?.supergalactic
+      }
+    },
+  }
+}
