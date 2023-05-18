@@ -125,13 +125,13 @@ export function resizeCanvas (sm: Skymap) {
     .scale(sm.setup.scale * sm.setup.zoom.level)
 }
 
-export async function resizeAndRedraw (sm: Skymap) {
+export function resizeAndRedraw (sm: Skymap) {
   resizeCanvas(sm)
-  await sm.redraw()
+  sm.redraw()
 }
 
 
-export async function rotate (sm: Skymap, newConfig: RotationUpdatedConfig) {
+export function rotate (sm: Skymap, newConfig: RotationUpdatedConfig) {
   const originalCenter = sm.config.center || [0, 0, 0]
   const originalRotation = sm.mapGeoProjection.rotate()
   const originalScale = sm.mapGeoProjection.scale()
@@ -155,7 +155,7 @@ export async function rotate (sm: Skymap, newConfig: RotationUpdatedConfig) {
   if ((d < constants.ANIMDISTANCE && o < constants.ANIMDISTANCE) || sm.config.disableAnimations) {
     const rotation = getAngles(sm.config.center)
     sm.mapGeoProjection.rotate(rotation)
-    await sm.redraw()
+    sm.redraw()
     return 0
   }
 
@@ -199,7 +199,7 @@ export async function rotate (sm: Skymap, newConfig: RotationUpdatedConfig) {
         }
         sm.mapGeoProjection.scale(z)
         sm.mapGeoProjection.rotate(c)
-        await sm.redraw()
+        sm.redraw()
       }
     })
   // .transition()

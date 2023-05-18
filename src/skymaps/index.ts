@@ -92,14 +92,14 @@ const makeSkymap = function (override: object) {
   //   return { zoom: this.mapGeoProjection.scale(), extent: this.geoZoom.scaleExtent() }
   // }
 
-  skymap.zoomBy = async function (factor: number) {
+  skymap.zoomBy = function (factor: number) {
     if (!factor || factor === 1) {
       return
     }
     await skymap.zoomTo(this.mapGeoProjection.scale() * factor)
   }
 
-  skymap.zoomTo = async function (scale: number, disableAnimation?: boolean) {
+  skymap.zoomTo = function (scale: number, disableAnimation?: boolean) {
     const ext = skymap.geoZoom.scaleExtent()
     const sc0 = skymap.mapGeoProjection.scale()
     const sc1 = Math.min(Math.max(ext[0], scale), ext[1])
@@ -107,7 +107,7 @@ const makeSkymap = function (override: object) {
     if (skymap.config.disableAnimations || disableAnimation) {
       skymap.mapGeoProjection.scale(sc1)
       skymap.geoZoom.scale(sc1)
-      await skymap.redraw()
+      skymap.redraw()
       return 0
     }
 
@@ -117,10 +117,10 @@ const makeSkymap = function (override: object) {
       .transition()
       .duration(interval)
       .tween('scale', function () {
-        return async function (t: number) {
+        return function (t: number) {
           var z = zTween(t)
           skymap.mapGeoProjection.scale(z)
-          await skymap.redraw()
+          skymap.redraw()
         }
       })
     //     .transition()
@@ -137,7 +137,7 @@ const makeSkymap = function (override: object) {
     return interval
   }
 
-  skymap.setDate = async function (date: Date, disableAnimations?: boolean) {
+  skymap.setDate = function (date: Date, disableAnimations?: boolean) {
     skymap.date = date
     if (skymap.config.follow === 'zenith') {
       const hor = { altitude: 90, azimuth: 0 }
@@ -147,13 +147,13 @@ const makeSkymap = function (override: object) {
         skymap.config.transform
       )
       zenith[2] = 0
-      await rotate(skymap, { center: zenith, disableAnimations: disableAnimations || false })
+      rotate(skymap, { center: zenith, disableAnimations: disableAnimations || false })
     } else {
-      await skymap.redraw()
+      skymap.redraw()
     }
   }
 
-  skymap.setLocation = async function (location: GeographicLocation, date?: Date, disableAnimations?: boolean) {
+  skymap.setLocation = function (location: GeographicLocation, date?: Date, disableAnimations?: boolean) {
     skymap.location = location || { latitude: 0, longitude: 0 }
     skymap.date = date || skymap.date
     if (skymap.config.follow === 'zenith') {
@@ -164,9 +164,9 @@ const makeSkymap = function (override: object) {
         skymap.config.transform
       )
       zenith[2] = 0
-      await rotate(skymap, { center: zenith, disableAnimations: disableAnimations || false })
+      rotate(skymap, { center: zenith, disableAnimations: disableAnimations || false })
     } else {
-      await skymap.redraw()
+      skymap.redraw()
     }
   }
 
