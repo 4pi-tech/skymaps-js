@@ -23,7 +23,8 @@ import {
   drawPlanets,
   drawStars,
   prepareBackgroundDrawing,
-  prepareDrawing, prepareGraticuleDrawing,
+  prepareDrawing,
+  prepareGraticuleDrawing,
   prepareOutlineDrawing,
   refreshDrawParams
 } from './drawing'
