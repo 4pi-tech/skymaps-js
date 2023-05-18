@@ -22,7 +22,9 @@ import {
   drawPlaneLines,
   drawPlanets,
   drawStars,
-  prepareDrawing,
+  prepareBackgroundDrawing,
+  prepareDrawing, prepareGraticuleDrawing,
+  prepareOutlineDrawing,
   refreshDrawParams
 } from './drawing'
 import {
@@ -44,9 +46,19 @@ const makeSkymap = function (partialConfig: object) {
     updateProjection(skymap)
     updateTransformation(skymap)
     updateInteraction(skymap)
-    await prepareDrawing(skymap)
     resizeCanvas(skymap)
     rescaleGeo(skymap)
+    // Start immediately to draw non-data stuff for better UX
+    prepareBackgroundDrawing(skymap)
+    prepareOutlineDrawing(skymap)
+    drawBackground(skymap)
+    drawOutline(skymap)
+    if (skymap.config.lines.graticule.show) {
+      prepareGraticuleDrawing(skymap)
+      drawGraticule(skymap)
+    }
+    // Now fetch data and prepare drawing everything
+    await prepareDrawing(skymap)
     skymap.redraw()
     skymap.started = true
   }
