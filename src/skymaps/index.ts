@@ -45,9 +45,15 @@ const makeSkymap = function (partialConfig: object) {
 
   skymap.updateConfig = async function (partialConfig: any) {
     skymap.config = getMergedConfig(skymap.config, partialConfig)
-    updateProjection(skymap)
-    updateTransformation(skymap)
-    updateInteraction(skymap)
+    if ('projection' in partialConfig) {
+      updateProjection(skymap)
+    }
+    if ('transform' in partialConfig) {
+      updateTransformation(skymap)
+    }
+    if ('projection' in partialConfig || 'transform' in partialConfig) {
+      updateInteraction(skymap)
+    }
     await prepareDrawing(skymap)
     resizeCanvas(skymap)
   }
