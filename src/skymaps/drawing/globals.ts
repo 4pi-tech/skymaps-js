@@ -1,8 +1,6 @@
 import { Skymap } from '../types'
 
 export function refreshDrawParams (sm: Skymap) {
-  sm.ctx!.setTransform(sm.setup.pixelRatio, 0, 0, sm.setup.pixelRatio, 0, 0)
-
   const currentRotation = sm.mapGeoProjection.rotate()
   sm.config.center = [-currentRotation[0], -currentRotation[1], currentRotation[2]]
 
