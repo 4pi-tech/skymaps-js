@@ -22,14 +22,11 @@ import {
   prepareDrawing,
   refreshDrawParams
 } from './drawing'
-import {
-  getEquatorialShiftedDegreesFromEquatorial,
-  getEquatorialShiftedDegreesFromHorizontal,
-  transformCoordinates
-} from './data'
+import { getEquatorialShiftedDegreesFromEquatorial, transformCoordinates } from './data'
 import { resizeCanvas, rotate, updateInteraction, updateProjection, updateTransformation } from './update'
 import { CustomLine, CustomPoint, GeographicLocation } from './types'
 import { getMergedConfig, initCanvasAndContainer, makeInitialSkymap } from './factory'
+import { getAngles, getZenith } from './utils'
 
 // Show it all, with the given config, otherwise with default settings
 const makeSkymap = function (partialConfig: object) {
@@ -147,13 +144,7 @@ const makeSkymap = function (partialConfig: object) {
   skymap.setDate = function (date: Date, disableAnimations?: boolean) {
     skymap.date = date
     if (skymap.config.follow === 'zenith') {
-      const hor = { altitude: 90, azimuth: 0 }
-      const zenith = transformCoordinates(
-        'Point',
-        getEquatorialShiftedDegreesFromHorizontal(skymap.date, hor, skymap.location),
-        skymap.config.transform
-      )
-      zenith[2] = 0
+      const zenith = getZenith(skymap.date, skymap.location, skymap.config.transform)
       rotate(skymap, { center: zenith, disableAnimations: disableAnimations || false })
     } else {
       skymap.redraw()
@@ -164,13 +155,7 @@ const makeSkymap = function (partialConfig: object) {
     skymap.location = location || { latitude: 0, longitude: 0 }
     skymap.date = date || skymap.date
     if (skymap.config.follow === 'zenith') {
-      const hor = { altitude: 90, azimuth: 0 }
-      const zenith = transformCoordinates(
-        'Point',
-        getEquatorialShiftedDegreesFromHorizontal(skymap.date, hor, location),
-        skymap.config.transform
-      )
-      zenith[2] = 0
+      const zenith = getZenith(skymap.date, skymap.location, skymap.config.transform)
       rotate(skymap, { center: zenith, disableAnimations: disableAnimations || false })
     } else {
       skymap.redraw()
