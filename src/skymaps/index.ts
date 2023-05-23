@@ -80,6 +80,11 @@ const makeSkymap = function (partialConfig: object) {
     resizeCanvas(skymap)
   }
 
+  skymap.updateSizes = function () {
+    resizeCanvas(skymap)
+    rescaleGeo(skymap)
+  }
+
   skymap.redraw = function () {
     clearCanvas(skymap)
     refreshDrawParams(skymap)
