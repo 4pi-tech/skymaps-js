@@ -1,4 +1,5 @@
 import { Skymap } from '../types';
+export declare function clearClassesDrawing(sm: Skymap, classes: string[]): void;
 export declare function clearGraticuleDrawing(sm: Skymap): void;
 export declare function clearPlaneLinesDrawing(sm: Skymap): void;
 export declare function clearMilkyWayDrawing(sm: Skymap): void;

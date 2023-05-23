@@ -3,6 +3,7 @@ export declare function clip(sm: Skymap, coords: any): 1 | 0;
 export declare function setStyle(sm: Skymap, s: any): void;
 export declare function setTextStyle(sm: Skymap, s: any): void;
 export declare function setStyleA(sm: Skymap, rank: number, s: any): void;
+export declare function setSkyStyle(sm: Skymap, dist: number, pt: [number, number]): void;
 export declare function dsoDisplay(sm: Skymap, prop: FeatureDSOProperties, limit: number): boolean;
 export declare function dsoSymbol(sm: Skymap, prop: FeatureDSOProperties, pt: any): number;
 export declare function dsoShape(sm: Skymap, type?: string): string;
@@ -24,4 +25,5 @@ export declare function getGridValues(type: string, loc: any, config: Config): {
         type: string;
     };
 }[];
+export declare function getPlanet(sm: Skymap, id: string, dt: Date): undefined;
 //# sourceMappingURL=helpers.d.ts.map

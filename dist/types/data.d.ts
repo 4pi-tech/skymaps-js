@@ -97,7 +97,7 @@ export interface GeometryMultiPolygon {
 
 export interface Feature {
   type: string,
-  id: string,
+  id: string | Function,
   properties: EmptyProperties | FeatureStarProperties | FeatureDSOProperties | FeatureConstellationsProperties | FeatureCustomPointProperties
   geometry: GeometryPoint | GeometryMultiLineString | GeometryMultiPolygon
 }

@@ -10,4 +10,6 @@ export declare function drawConstellationNames(sm: Skymap): void;
 export declare function drawStars(sm: Skymap): void;
 export declare function drawDSOs(sm: Skymap): void;
 export declare function drawPlanets(sm: Skymap): void;
+export declare function drawHorizon(sm: Skymap): void;
+export declare function drawDaylight(sm: Skymap): void;
 //# sourceMappingURL=components.d.ts.map
