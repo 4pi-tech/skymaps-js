@@ -52,7 +52,7 @@ export function updateInteraction (sm: Skymap) {
 
 export function updateProjection (sm: Skymap) {
   sm.projection = constants.PROJECTIONS[sm.config.projection]
-  sm.mapGeoProjection = makeGeoProjection(sm.config.projection, sm.projection.arg).rotate([0, 0, 0])
+  sm.mapGeoProjection = makeGeoProjection(sm.config.projection, sm.projection.arg).rotate([ 0, 0, 0 ])
   sm.map = d3.geo.path().projection(sm.mapGeoProjection).context(sm.ctx)
   sm.geoZoom = d3.geo.zoom().projection(sm.mapGeoProjection).on('zoom.redraw', sm.redraw)
 }
@@ -101,12 +101,12 @@ export function rescaleGeo (sm: Skymap) {
   sm.setup.scale = (sm.projection ? sm.projection!.scale : 1) * sm.setup.container.w / 1024
 
   sm.mapGeoProjection
-    .translate([sm.setup.canvas.w / 2, sm.setup.canvas.h / 2])
+    .translate([ sm.setup.canvas.w / 2, sm.setup.canvas.h / 2 ])
     .scale(sm.setup.scale * sm.setup.zoom.level)
     .clipAngle(sm.projection!.clip ? 90 : null)
 
   sm.geoZoom
-    .scaleExtent([sm.setup.scale * 0.5, sm.setup.scale * sm.setup.zoom.extent])
+    .scaleExtent([ sm.setup.scale * 0.5, sm.setup.scale * sm.setup.zoom.extent ])
     .scale(sm.setup.scale * sm.setup.zoom.level)
 }
 
@@ -118,7 +118,7 @@ export function resizeAndRedraw (sm: Skymap) {
 
 
 export function rotate (sm: Skymap, newConfig: RotationUpdatedConfig) {
-  const originalCenter = sm.config.center || [0, 0, 0]
+  const originalCenter = sm.config.center || [ 0, 0, 0 ]
   const originalRotation = sm.mapGeoProjection.rotate()
   const originalScale = sm.mapGeoProjection.scale()
   const oof = sm.config.orientationfixed
@@ -131,7 +131,7 @@ export function rotate (sm: Skymap, newConfig: RotationUpdatedConfig) {
   // Applying newConfig on top of existing one.
   sm.config = { ...sm.config, ...newConfig }
   const d = expRound(d3.geo.distance(originalCenter, sm.config.center), 2)
-  const o = d3.geo.distance([originalCenter[2], 0], [sm.config.center![2], 0])
+  const o = d3.geo.distance([ originalCenter[2], 0 ], [ sm.config.center![2], 0 ])
 
   if ((d < constants.ANIMDISTANCE && o < constants.ANIMDISTANCE) || sm.config.disableAnimations) {
     const rotation = getAngles(sm.config.center)
