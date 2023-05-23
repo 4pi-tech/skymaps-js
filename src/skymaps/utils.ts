@@ -36,3 +36,12 @@ export function getZenith (date: Date, location: GeographicLocation, transform: 
   zenith[2] = 0
   return zenith
 }
+
+export function getNadir (zenith: [number, number]) {
+  const b = -zenith[1]
+  let l = zenith[0] + 180
+  if (l > 180) {
+    l -= 360
+  }
+  return [l, b - 0.001]
+}
