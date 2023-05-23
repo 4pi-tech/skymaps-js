@@ -8,6 +8,7 @@ import {
 import { transformData } from '../data'
 import { prepareCustomDrawing } from './preparation'
 import { clip } from './helpers'
+import { clearClassesDrawing } from './clears'
 
 const drawCapsule = function (ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, options = {}): void {
   ctx.save()
@@ -48,11 +49,11 @@ const drawCapsuleText = function (ctx: CanvasRenderingContext2D, x: number, y: n
 }
 
 export function drawCustomData (sm: Skymap) {
-  sm.container.selectAll(sm.parentElement + ' .custompoints').remove()
+  clearClassesDrawing(sm, ['custompoints', 'customlines'])
+
   const formattedPointData = transformData(sm.config.transform, sm.customData.points || [])
   prepareCustomDrawing(sm, '.cpoints', 'custompoints', formattedPointData)
 
-  sm.container.selectAll(sm.parentElement + ' .customlines').remove()
   const formattedLinesData = transformData(sm.config.transform, sm.customData.lines || [])
   prepareCustomDrawing(sm, '.clines', 'customlines', formattedLinesData)
 

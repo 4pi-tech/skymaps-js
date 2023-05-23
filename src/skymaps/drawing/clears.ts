@@ -4,7 +4,7 @@ import '../libs/d3.geo.zoom'
 import '../libs/d3.geo.projection'
 import { Skymap } from '../types'
 
-function clearClassesDrawing (sm: Skymap, classes: string[]) {
+export function clearClassesDrawing (sm: Skymap, classes: string[]) {
   for (let klass of classes) {
     sm.container.selectAll(sm.parentElement + ' .' + klass).remove()
   }
