@@ -26,7 +26,7 @@ export interface SkymapDrawParams {
 }
 
 export interface SkymapDrawComponents {
-  circle?: object
+  horizon?: object
   daylight?: object
   graticule?: object
 }

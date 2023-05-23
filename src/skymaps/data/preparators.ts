@@ -29,6 +29,7 @@ function prepareConstellationList (features: Feature[]): Constellations {
 
   for (var i = 0; i < features.length; i++) {
     const props = features[i].properties as FeatureConstellationsProperties
+    // @ts-ignore
     res[features[i].id] = {
       center: props.display.slice(0, 2),
       scale: props.display[2]

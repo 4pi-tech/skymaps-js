@@ -1,3 +1,5 @@
+// @ts-ignore
+import d3 from '../libs/d3'
 import {
   Feature,
   FeatureConstellationsProperties,
@@ -8,6 +10,7 @@ import {
 } from '../types'
 import { transformCoordinates } from '../data'
 import { makeSymbol } from './symbols'
+import { getNadir, getZenith } from '../utils'
 import {
   clip,
   constName,
@@ -17,13 +20,15 @@ import {
   gridOrientation,
   planetSize,
   planetSymbol,
+  setSkyStyle,
   setStyle,
   setStyleA,
   setTextStyle,
   starColor,
   starDesignation,
   starPropername,
-  starSize
+  starSize,
+  getPlanet
 } from './helpers'
 
 function drawOutlineOrBackground (sm: Skymap, stroke: boolean) {
@@ -199,10 +204,12 @@ export function drawStars (sm: Skymap) {
         if (sm.dataLoader.data['starnames']) {
           if (sm.config.stars.designation && props.mag <= sm.config.stars.designationLimit * sm.drawParams.adapt) {
             setTextStyle(sm, sm.config.stars.designationStyle)
+            // @ts-ignore
             sm.ctx!.fillText(starDesignation(sm, d.id), pt[0] + r, pt[1])
           }
           if (sm.config.stars.propername && props.mag <= sm.config.stars.propernameLimit * sm.drawParams.adapt) {
             setTextStyle(sm, sm.config.stars.propernameStyle)
+            // @ts-ignore
             sm.ctx!.fillText(starPropername(sm, d.id), pt[0] - r, pt[1])
           }
         }
@@ -293,4 +300,57 @@ export function drawPlanets (sm: Skymap) {
     })
 
   sm.ctx?.restore()
+}
+
+export function drawHorizon (sm: Skymap) {
+  if (sm.date && sm.location && sm.drawComponents.horizon) {
+    const nadir = getNadir(getZenith(sm.date, sm.location, sm.config.transform))
+    // @ts-ignore
+    sm.drawComponents.horizon.origin(nadir)
+
+    sm.ctx!.save()
+    setStyle(sm, sm.config.horizon)
+    sm.container
+      .selectAll(sm.parentElement + ' .horizon')
+      .datum(sm.drawComponents.horizon)
+      .attr('d', sm.map)
+    sm.ctx!.fill()
+    if (sm.config.horizon.stroke) {
+      sm.ctx!.stroke()
+    }
+    sm.ctx!.restore()
+  }
+}
+
+export function drawDaylight (sm: Skymap) {
+  if (sm.date && sm.location && sm.drawComponents.daylight) {
+    var sol = getPlanet(sm, 'sol', sm.date)
+    if (sol) {
+      let up = getZenith(sm.date, sm.location, sm.config.transform)
+      // @ts-ignore
+      let solpos = sol.ephemeris.pos
+      let dist = d3.geo.distance(up, solpos)
+      let pt = sm.mapGeoProjection(solpos)
+
+      // @ts-ignore
+      sm.drawComponents.daylight.origin(solpos)
+
+      sm.ctx!.save()
+      setSkyStyle(sm, dist, pt)
+      sm.container
+        .selectAll(sm.parentElement + ' .daylight')
+        .datum(sm.drawComponents.daylight)
+        .attr('d', sm.map)
+
+      sm.ctx!.fill()
+      sm.ctx!.fillStyle = '#fff'
+      if (clip(sm, solpos)) {
+        sm.ctx!.beginPath()
+        sm.ctx!.arc(pt[0], pt[1], 6, 0, 2 * Math.PI)
+        sm.ctx!.closePath()
+        sm.ctx!.fill()
+      }
+      sm.ctx!.restore()
+    }
+  }
 }

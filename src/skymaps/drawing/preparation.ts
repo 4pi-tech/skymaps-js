@@ -114,10 +114,10 @@ export function prepareOutlineDrawing (sm: Skymap) {
 
 export function prepareBackgroundDrawing (sm: Skymap) {
   if (sm.container.selectAll(sm.parentElement + ' .horizon').empty()) {
-    sm.drawComponents.circle = d3.geo.circle().angle([90])
+    sm.drawComponents.horizon = d3.geo.circle().angle([90])
     sm.container
       .append('path')
-      .datum(sm.drawComponents.circle)
+      .datum(sm.drawComponents.horizon)
       .attr('class', 'horizon')
   }
 

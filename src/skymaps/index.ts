@@ -15,8 +15,10 @@ import {
   drawConstellationLines,
   drawConstellationNames,
   drawCustomData,
+  drawDaylight,
   drawDSOs,
   drawGraticule,
+  drawHorizon,
   drawMilkyWay,
   drawOutline,
   drawPlaneLines,
@@ -119,6 +121,12 @@ const makeSkymap = function (partialConfig: object) {
       drawPlanets(skymap)
     }
     drawCustomData(skymap)
+    if (skymap.config.horizon.show) {
+      drawHorizon(skymap)
+    }
+    if (skymap.config.daylight.show) {
+      drawDaylight(skymap)
+    }
     drawOutline(skymap)
   }
 

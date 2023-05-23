@@ -49,6 +49,40 @@ export function setStyleA (sm: Skymap, rank: number, s: any) {
   sm.ctx!.beginPath()
 }
 
+export function setSkyStyle (sm: Skymap, dist: number, pt: [number, number]) {
+  var factor, color1, color2, color3,
+    upper = 1.36,
+    lower = 1.885
+
+  if (dist > lower) {
+    sm.ctx!.fillStyle = 'transparent'
+    sm.ctx!.globalAlpha = 0
+    return
+  }
+
+  if (dist <= upper) {
+    color1 = '#daf1fa'
+    color2 = '#93d7f0'
+    color3 = '#57c0e8'
+    factor = -(upper - dist) / 10
+  } else {
+    factor = (dist - upper) / (lower - upper)
+    color1 = d3.interpolateLab('#daf1fa', '#e8c866')(factor)
+    color2 = d3.interpolateLab('#93c7d0', '#ff854a')(factor)
+    color3 = d3.interpolateLab('#57b0c8', '#6caae2')(factor)
+  }
+  var grad = sm.ctx!.createRadialGradient(pt[0], pt[1], 0, pt[0], pt[1], 300)
+  grad.addColorStop(0, color1)
+  grad.addColorStop(0.2 + 0.4 * factor, color2)
+  grad.addColorStop(1, color3)
+  sm.ctx!.fillStyle = grad
+  sm.ctx!.globalAlpha = 0.9 * (1 - getSkyTransparency(factor, 1.4))
+}
+
+function getSkyTransparency (t: number, a: number) {
+  return (Math.pow(Math.E, t * a) - 1) / (Math.pow(Math.E, a) - 1)
+}
+
 export function dsoDisplay (sm: Skymap, prop: FeatureDSOProperties, limit: number) {
   return prop.mag === 999 && Math.sqrt(parseInt(prop.dim)) > limit || prop.mag !== 999 && prop.mag <= limit
 }
@@ -76,6 +110,7 @@ export function dsoName (sm: Skymap, d: Feature) {
   const lang = sm.config.dsos.namesType
   const id = d.id
   const props = d.properties as FeatureDSOProperties
+  // @ts-ignore
   if (lang === 'desig' || !(id in sm.dataLoader.data['dsonames']!)) {
     return props.desig
   }
@@ -259,3 +294,22 @@ function getLine (type: string, loc, orient, transform: string) {
   return res
 }
 
+
+export function getPlanet (sm: Skymap, id: string, dt: Date) {
+  if (!sm.dataLoader.data.origin) {
+    return
+  }
+
+  var o = sm.dataLoader.data.origin(dt).spherical()
+  let res = undefined
+
+  sm.container.selectAll('.planet').each(function (d: Feature) {
+    // @ts-ignore
+    if (id === d.id() || id === d.id) {
+      // @ts-ignore
+      res = d(dt).equatorial(o)
+    }
+  })
+
+  return res
+}
