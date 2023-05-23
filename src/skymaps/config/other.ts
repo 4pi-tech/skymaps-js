@@ -8,7 +8,7 @@ export const backgroundConfig: BackgroundConfig = {
 }
 
 export const horizonConfig: HorizonConfig = {
-  show: false,
+  show: true,
   stroke: '#cccccc', // Line
   width: 1.0,
   fill: '#000000', // Area below horizon
