@@ -78,8 +78,8 @@ export function resizeCanvas (sm: Skymap) {
   const { height, width } = parent!.getBoundingClientRect()
   sm.setup.container.w = width
   sm.setup.container.h = height // Math.round(width / ratio)
-  sm.setup.canvas.w = width + sm.config.background.thickness
-  sm.setup.canvas.h = height + sm.config.background.thickness
+  sm.setup.canvas.w = width + (sm.config.background.thickness || 1.5)
+  sm.setup.canvas.h = height + (sm.config.background.thickness || 1.5)
 
   sm.setup.canvas.top = sm.config.keepOnTop ? 0 : Math.max(0, (height - Math.max(height, width)) / 2)
   sm.setup.canvas.left = 0 //Math.max(0, (width - height * ratio) / 2)
