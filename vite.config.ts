@@ -25,8 +25,7 @@ export default defineConfig({
     lib: {
       name: 'skymaps-js',
       entry: path.resolve(__dirname, 'src/skymaps/index.ts'),
-      formats: ['es', 'umd'],
-      fileName: (format) => `skymaps-js.${format}.js`
+      fileName: 'skymaps-js'
     },
     rollupOptions: {
       // make sure to externalize deps that shouldn't be bundled

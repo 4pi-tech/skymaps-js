@@ -8,8 +8,14 @@
     "/public"
   ],
   "type": "module",
-  "main": "./dist/skymaps-js.umd.js",
-  "module": "./dist/skymaps-js.es.js",
+  "main": "./dist/skymaps-js.umd.cjs",
+  "module": "./dist/skymaps-js.js",
+  "exports": {
+    ".": {
+      "import": "./dist/skymaps-js.js",
+      "require": "./dist/skymaps-js.umd.cjs"
+    }
+  },
   "types": "./dist/index.d.ts",
   "scripts": {
     "dev": "vite",
