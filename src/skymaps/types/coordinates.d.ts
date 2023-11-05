@@ -1,4 +1,4 @@
-import { Degree, EquatorialCoordinates } from 'aa-js'
+import { Degree, EquatorialCoordinates } from 'aa-js/dist/types'
 
 export interface GeographicLocation {
   latitude: Degree
