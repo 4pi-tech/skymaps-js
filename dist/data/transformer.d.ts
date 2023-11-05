@@ -1,6 +1,7 @@
 import Decimal from 'decimal.js';
-import type { EquatorialCoordinates, HorizontalCoordinates } from 'aa-js/dist/types';
+import { HorizontalCoordinates } from 'aa-js';
 import { GeographicLocation, GeoJsonData } from '../types';
+import { EquatorialCoordinates } from 'aa-js/dist/types';
 export declare const EULER_ANGLES: {
     [key: string]: Decimal[];
 };
