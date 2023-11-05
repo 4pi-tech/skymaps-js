@@ -43,8 +43,8 @@
     "decimal.js": "^10.4.3"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^4.0.0",
-    "caniuse-lite": "^1.0.30001322",
+    "@vitejs/plugin-vue": "^4.4.0",
+    "caniuse-lite": "^1.0.30001561",
     "eslint": "^8.12.0",
     "rimraf": "^3.0.2",
     "source-map-loader": "^1.1.3",
