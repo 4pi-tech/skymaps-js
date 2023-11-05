@@ -1,6 +1,6 @@
+import Decimal from 'decimal.js'
 // @ts-ignore
 import d3 from './libs/d3'
-import { resizeCanvas } from './update'
 import { defaultConfig } from './config'
 import { Config, Skymap } from './types'
 import { makeDataLoader } from './data'
@@ -64,7 +64,11 @@ export function getMergedConfig (masterConfig: Config, partialConfig: any): Conf
     ...partialConfig,
     mw: {
       ...masterConfig.mw,
-      ...partialConfig.mw
+      ...partialConfig.mw,
+      style: {
+        ...masterConfig.mw.style,
+        ...partialConfig.mw?.style,
+      }
     },
     dsos: {
       ...masterConfig.dsos,
