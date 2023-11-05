@@ -1,1 +1,1 @@
-{"version":3,"file":"planets.d.ts","sourceRoot":"","sources":["planets.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,aAAa,EAAE,MAAM,UAAU,CAAA;AAGxC,eAAO,MAAM,aAAa,EAAE,aAuC3B,CAAA"}
+{"version":3,"file":"planets.d.ts","sourceRoot":"","sources":["../../../../src/skymaps/config/planets.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,aAAa,EAAE,MAAM,UAAU,CAAA;AAGxC,eAAO,MAAM,aAAa,EAAE,aAuC3B,CAAA"}

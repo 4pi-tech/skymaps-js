@@ -1,1 +1,1 @@
-{"version":3,"file":"baker.d.ts","sourceRoot":"","sources":["baker.ts"],"names":[],"mappings":"AAIA,wBAAgB,QAAQ,CAAE,MAAM,EAAE,MAAM,EAAE,GAAG,EAAE,MAAM,YAGpD;yBAHe,QAAQ"}
+{"version":3,"file":"baker.d.ts","sourceRoot":"","sources":["../../../../../src/skymaps/libs/projections/baker.ts"],"names":[],"mappings":"AAIA,wBAAgB,QAAQ,CAAE,MAAM,EAAE,MAAM,EAAE,GAAG,EAAE,MAAM,YAGpD;yBAHe,QAAQ"}
