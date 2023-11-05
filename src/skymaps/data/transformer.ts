@@ -1,7 +1,7 @@
 import Decimal from 'decimal.js'
-import type { EquatorialCoordinates, HorizontalCoordinates } from 'aa-js/dist/types'
-import { constants, coordinates, juliandays } from 'aa-js'
+import { coordinates, HorizontalCoordinates, juliandays, MINUSONE, ONE, PI, PIHALF, PITWO, ZERO } from 'aa-js'
 import { Feature, GeographicLocation, GeoJsonData } from '../types'
+import { EquatorialCoordinates } from 'aa-js/dist/types'
 
 const deg2rad = Decimal.acos(-1).dividedBy(180)
 
@@ -34,7 +34,7 @@ export function transform (coords: (Decimal | number)[], euler: (Decimal | numbe
 
   let lambda = new Decimal(coords[0])  // skymaps longitude 0..2pi
   if (lambda.lessThan(0)) {
-    lambda = lambda.plus(constants.PI.mul(2))
+    lambda = lambda.plus(PITWO)
   }
   let phi = new Decimal(coords[1])  // skymaps latitude  -pi/2..pi/2
 
@@ -45,38 +45,38 @@ export function transform (coords: (Decimal | number)[], euler: (Decimal | numbe
   x = Decimal.sin(phi).mul(Decimal.sin(beta)).minus(Decimal.cos(phi).mul(Decimal.cos(beta)).mul(Decimal.cos(lambda)))
   if (Decimal.abs(x).lessThan(epsilon)) {
     x = x.plus(
-      constants.MINUSONE.mul(Decimal.cos(phi.plus(beta)))
-        .plus(Decimal.cos(phi).mul(Decimal.cos(beta)).mul(constants.ONE.minus(Decimal.cos(lambda))))
+      MINUSONE.mul(Decimal.cos(phi.plus(beta)))
+        .plus(Decimal.cos(phi).mul(Decimal.cos(beta)).mul(ONE.minus(Decimal.cos(lambda))))
     )
   }
-  y = constants.MINUSONE.mul(Decimal.cos(phi)).mul(Decimal.sin(lambda))
+  y = MINUSONE.mul(Decimal.cos(phi)).mul(Decimal.sin(lambda))
 
   let dPsi
   if (x.toNumber() !== 0 || y.toNumber() !== 0) {
     dPsi = Decimal.atan2(y, x)
   } else {
-    dPsi = lambda.minus(constants.PI)
+    dPsi = lambda.minus(PI)
   }
   let psi = gamma.plus(dPsi)
-  if (psi.greaterThan(constants.PI)) {
-    psi = psi.minus(constants.PI.mul(2))
+  if (psi.greaterThan(PI)) {
+    psi = psi.minus(PITWO)
   }
 
   let theta
-  if (lambda.mod(constants.PI).toNumber() === 0) {
+  if (lambda.mod(PI).toNumber() === 0) {
     theta = phi.plus(Decimal.cos(lambda).mul(beta))
-    if (theta.greaterThan(constants.PI.dividedBy(2))) {
-      theta = constants.PI.minus(theta)
+    if (theta.greaterThan(PIHALF)) {
+      theta = PI.minus(theta)
     }
-    if (theta.lessThan(constants.MINUSONE.mul(constants.PI.dividedBy(2)))) {
-      theta = constants.MINUSONE.mul(constants.PI).minus(theta)
+    if (theta.lessThan(MINUSONE.mul(PIHALF))) {
+      theta = MINUSONE.mul(PI).minus(theta)
     }
   } else {
     z = Decimal.sin(phi).mul(Decimal.cos(beta)).plus(Decimal.cos(phi).mul(Decimal.sin(beta)).mul(Decimal.cos(lambda)))
     if (Decimal.abs(z).greaterThan(0.99)) {
       theta = Decimal.abs(Decimal.acos(Decimal.sqrt(x.pow(2).plus(y.plus(2)))))
       if (z.lessThan(0)) {
-        theta = theta.mul(constants.MINUSONE)
+        theta = theta.mul(MINUSONE)
       }
     } else {
       theta = Decimal.asin(z)
@@ -141,7 +141,7 @@ export function transformData (transform: string, data: GeoJsonData) {
 export const getEquatorialShiftedDegreesFromEquatorial = function (equ: EquatorialCoordinates): Decimal[] {
   // RA must be inside -180º to 180º!
   const shiftedRA = equ.rightAscension.greaterThan(12) ? equ.rightAscension.minus(24) : equ.rightAscension
-  return [shiftedRA.mul(constants.H2DEG), equ.declination, constants.ZERO]
+  return [shiftedRA.hoursToDegrees(), equ.declination, ZERO]
 }
 
 export const getEquatorialShiftedDegreesFromHorizontal = function (dt: Date, hor: HorizontalCoordinates, loc: GeographicLocation): Decimal[] {
