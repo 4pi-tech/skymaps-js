@@ -10804,7 +10804,7 @@ const wn = X.acos(-1).dividedBy(180), Yp = {
 };
 function Vp(t, n) {
   if (!n)
-    return t.map((g) => new X(g));
+    return t.map((g) => new X(g).toNumber());
   var e, r, a;
   const i = new X(1e-5);
   let u = new X(t[0]);
@@ -10820,10 +10820,10 @@ function Vp(t, n) {
   let f = l.plus(c);
   f.greaterThan(be) && (f = f.minus(ru));
   let h;
-  return u.mod(be).toNumber() === 0 ? (h = o.plus(X.cos(u).mul(s)), h.greaterThan(iu) && (h = be.minus(h)), h.lessThan(we.mul(iu)) && (h = we.mul(be).minus(h))) : (a = X.sin(o).mul(X.cos(s)).plus(X.cos(o).mul(X.sin(s)).mul(X.cos(u))), X.abs(a).greaterThan(0.99) ? (h = X.abs(X.acos(X.sqrt(e.pow(2).plus(r.plus(2))))), a.lessThan(0) && (h = h.mul(we))) : h = X.asin(a)), [f, h];
+  return u.mod(be).toNumber() === 0 ? (h = o.plus(X.cos(u).mul(s)), h.greaterThan(iu) && (h = be.minus(h)), h.lessThan(we.mul(iu)) && (h = we.mul(be).minus(h))) : (a = X.sin(o).mul(X.cos(s)).plus(X.cos(o).mul(X.sin(s)).mul(X.cos(u))), X.abs(a).greaterThan(0.99) ? (h = X.abs(X.acos(X.sqrt(e.pow(2).plus(r.plus(2))))), a.lessThan(0) && (h = h.mul(we))) : h = X.asin(a)), [f.toNumber(), h.toNumber()];
 }
 function wf(t, n) {
-  return Vp(t.map((e) => new X(e).mul(wn)), n).map((e) => new X(e).dividedBy(wn));
+  return Vp(t.map((e) => new X(e).mul(wn)), n).map((e) => new X(e).dividedBy(wn).toNumber());
 }
 function io(t, n) {
   return t.map((e) => wf(e, n));
@@ -10865,9 +10865,9 @@ function un(t, n) {
   return n;
 }
 const _r = function(t) {
-  return [(t.rightAscension.greaterThan(12) ? t.rightAscension.minus(24) : t.rightAscension).hoursToDegrees(), t.declination, Tf];
+  return [(t.rightAscension.greaterThan(12) ? t.rightAscension.minus(24) : t.rightAscension).hoursToDegrees().toNumber(), t.declination.toNumber(), Tf.toNumber()];
 }, $p = function(t, n, e) {
-  const r = Lf.getJulianDay(t), a = Cf.transformHorizontalToEquatorial(r, n.altitude, n.azimuth, e.longitude, e.latitude);
+  const r = Lf.getJulianDay(t), a = Cf.transformHorizontalToEquatorial(r, n, e);
   return _r(a);
 }, Xp = function(t) {
   const n = bf(Vg, t);
