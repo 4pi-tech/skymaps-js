@@ -1,5 +1,16 @@
 import Decimal from 'decimal.js'
-import { coordinates, HorizontalCoordinates, juliandays, MINUSONE, ONE, PI, PIHALF, PITWO, ZERO } from 'aa-js'
+import {
+  coordinates,
+  HorizontalCoordinates,
+  HorizontalCoordinatesNum,
+  juliandays,
+  MINUSONE,
+  ONE,
+  PI,
+  PIHALF,
+  PITWO,
+  ZERO
+} from 'aa-js'
 import { Feature, GeographicLocation, GeoJsonData } from '../types'
 import { EquatorialCoordinates } from 'aa-js/dist/types'
 
@@ -24,24 +35,24 @@ export const POLES_COORDS: { [key: string]: Decimal[] } = {
 }
 
 //Transform equatorial into any coordinates, radians
-export function transform (coords: (Decimal | number)[], euler: (Decimal | number)[]): Decimal[] {
+export function transform (coords: (Decimal | number)[], euler: (Decimal | number)[]): number[] {
   if (!euler) {
-    return coords.map(v => new Decimal(v))
+    return coords.map(v => new Decimal(v).toNumber())
   }
-
+  
   var x, y, z
   const epsilon = new Decimal(1.0e-5)
-
+  
   let lambda = new Decimal(coords[0])  // skymaps longitude 0..2pi
   if (lambda.lessThan(0)) {
     lambda = lambda.plus(PITWO)
   }
   let phi = new Decimal(coords[1])  // skymaps latitude  -pi/2..pi/2
-
+  
   lambda = lambda.minus(euler[0])  // skymaps longitude - skymaps coordinates of the native pole
   let beta = new Decimal(euler[1])  // inclination between the poles (colatitude)
   let gamma = new Decimal(euler[2])  // native coordinates of the skymaps pole
-
+  
   x = Decimal.sin(phi).mul(Decimal.sin(beta)).minus(Decimal.cos(phi).mul(Decimal.cos(beta)).mul(Decimal.cos(lambda)))
   if (Decimal.abs(x).lessThan(epsilon)) {
     x = x.plus(
@@ -50,7 +61,7 @@ export function transform (coords: (Decimal | number)[], euler: (Decimal | numbe
     )
   }
   y = MINUSONE.mul(Decimal.cos(phi)).mul(Decimal.sin(lambda))
-
+  
   let dPsi
   if (x.toNumber() !== 0 || y.toNumber() !== 0) {
     dPsi = Decimal.atan2(y, x)
@@ -61,7 +72,7 @@ export function transform (coords: (Decimal | number)[], euler: (Decimal | numbe
   if (psi.greaterThan(PI)) {
     psi = psi.minus(PITWO)
   }
-
+  
   let theta
   if (lambda.mod(PI).toNumber() === 0) {
     theta = phi.plus(Decimal.cos(lambda).mul(beta))
@@ -82,19 +93,19 @@ export function transform (coords: (Decimal | number)[], euler: (Decimal | numbe
       theta = Decimal.asin(z)
     }
   }
-
-  return [psi, theta]
+  
+  return [psi.toNumber(), theta.toNumber()]
 }
 
-function transformDegrees (coords: (Decimal | number)[], euler: (Decimal | number)[]): Decimal[] {
-  return transform(coords.map(d => new Decimal(d).mul(deg2rad)), euler).map(d => new Decimal(d).dividedBy(deg2rad))
+function transformDegrees (coords: (Decimal | number)[], euler: (Decimal | number)[]): number[] {
+  return transform(coords.map(d => new Decimal(d).mul(deg2rad)), euler).map(d => new Decimal(d).dividedBy(deg2rad).toNumber())
 }
 
-function transLine (coordsLine: (Decimal | number)[][], euler: (Decimal | number)[]): Decimal[][] {
+function transLine (coordsLine: (Decimal | number)[][], euler: (Decimal | number)[]): number[][] {
   return coordsLine.map(coords => transformDegrees(coords, euler))
 }
 
-function transMultiLine (coordsMultiLine: (Decimal | number)[][][], euler: (Decimal | number)[]): Decimal[][][] {
+function transMultiLine (coordsMultiLine: (Decimal | number)[][][], euler: (Decimal | number)[]): number[][][] {
   return coordsMultiLine.map(coordsLine => transLine(coordsLine, euler))
 }
 
@@ -102,10 +113,10 @@ export function transformCoordinates (type: string, coordinates: (Decimal | numb
   if (transformerKey === 'equatorial') {
     return coordinates
   }
-
+  
   let res: any = []
   const angles: Decimal[] = EULER_ANGLES[transformerKey]
-
+  
   switch (type) {
     case 'Point':
       res = transformDegrees(coordinates as Decimal[], angles)
@@ -123,7 +134,7 @@ export function transformCoordinates (type: string, coordinates: (Decimal | numb
       res.push(transMultiLine(coordinates[0] as Decimal[][][], angles))
       break
   }
-
+  
   return res
 }
 
@@ -138,13 +149,13 @@ export function transformData (transform: string, data: GeoJsonData) {
   return data
 }
 
-export const getEquatorialShiftedDegreesFromEquatorial = function (equ: EquatorialCoordinates): Decimal[] {
+export const getEquatorialShiftedDegreesFromEquatorial = function (equ: EquatorialCoordinates): number[] {
   // RA must be inside -180º to 180º!
   const shiftedRA = equ.rightAscension.greaterThan(12) ? equ.rightAscension.minus(24) : equ.rightAscension
-  return [shiftedRA.hoursToDegrees(), equ.declination, ZERO]
+  return [shiftedRA.hoursToDegrees().toNumber(), equ.declination.toNumber(), ZERO.toNumber()]
 }
 
-export const getEquatorialShiftedDegreesFromHorizontal = function (dt: Date, hor: HorizontalCoordinates, loc: GeographicLocation): Decimal[] {
+export const getEquatorialShiftedDegreesFromHorizontal = function (dt: Date, hor: HorizontalCoordinates | HorizontalCoordinatesNum, loc: GeographicLocation): number[] {
   const jd = juliandays.getJulianDay(dt)!
   const coords = coordinates.transformHorizontalToEquatorial(jd, hor, loc)
   return getEquatorialShiftedDegreesFromEquatorial(coords)
