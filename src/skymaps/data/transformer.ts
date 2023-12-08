@@ -146,6 +146,6 @@ export const getEquatorialShiftedDegreesFromEquatorial = function (equ: Equatori
 
 export const getEquatorialShiftedDegreesFromHorizontal = function (dt: Date, hor: HorizontalCoordinates, loc: GeographicLocation): Decimal[] {
   const jd = juliandays.getJulianDay(dt)!
-  const coords = coordinates.transformHorizontalToEquatorial(jd, hor.altitude, hor.azimuth, loc.longitude, loc.latitude)
+  const coords = coordinates.transformHorizontalToEquatorial(jd, hor, loc)
   return getEquatorialShiftedDegreesFromEquatorial(coords)
 }
