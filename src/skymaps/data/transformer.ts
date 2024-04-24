@@ -151,8 +151,8 @@ export function transformData (transform: string, data: GeoJsonData) {
 
 export const getEquatorialShiftedDegreesFromEquatorial = function (equ: EquatorialCoordinates): number[] {
   // RA must be inside -180º to 180º!
-  const shiftedRA = equ.rightAscension.greaterThan(12) ? equ.rightAscension.minus(24) : equ.rightAscension
-  return [shiftedRA.hoursToDegrees().toNumber(), equ.declination.toNumber(), ZERO.toNumber()]
+  const shiftedRA = equ.rightAscension > 180 ? equ.rightAscension - 180.0 : equ.rightAscension
+  return [shiftedRA, equ.declination, 0]
 }
 
 export const getEquatorialShiftedDegreesFromHorizontal = function (dt: Date, hor: HorizontalCoordinates | HorizontalCoordinatesNum, loc: GeographicLocation): number[] {
