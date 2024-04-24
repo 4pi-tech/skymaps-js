@@ -1,4 +1,3 @@
-import Decimal from 'decimal.js'
 // @ts-ignore
 import d3 from './libs/d3'
 import { defaultConfig } from './config'
@@ -12,7 +11,7 @@ export const makeInitialSkymap = function (partialConfig: object): Skymap {
 
   return {
     date: new Date(),
-    location: { latitude: new Decimal(0), longitude: new Decimal(0) },
+    location: { latitude: 0, longitude: 0 },
     zenith: [0, 0, 0],
     config: fullConfig,
     parentElement: null,
