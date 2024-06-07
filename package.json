@@ -38,7 +38,7 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "aa-js": "^4.0.0",
+    "aa-js": "^4.0.1",
     "axios": "^1.6.8",
     "fflate": "^0.8.2"
   },
