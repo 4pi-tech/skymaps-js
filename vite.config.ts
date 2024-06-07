@@ -30,14 +30,15 @@ export default defineConfig({
     rollupOptions: {
       // make sure to externalize deps that shouldn't be bundled
       // into your library
-      external: ['vue', 'axios', 'aa-js'],
+      external: ['vue', 'axios', 'aa-js', 'fflate'],
       output: {
         // Provide global variables to use in the UMD build
         // for externalized deps
         globals: {
           vue: 'Vue',
           axios: 'axios',
-          'aa-js': 'aa-js'
+          'aa-js': 'aa-js',
+          fflate: 'fflate'
         }
       }
     }

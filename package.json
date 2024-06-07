@@ -39,7 +39,8 @@
   "license": "MIT",
   "peerDependencies": {
     "aa-js": "^4.0.0",
-    "axios": "^1.6.8"
+    "axios": "^1.6.8",
+    "fflate": "^0.8.2"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^4.4.0",
