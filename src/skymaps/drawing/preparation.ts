@@ -6,6 +6,7 @@ import { GeoJsonData, Skymap } from '../types'
 import {
   POLES_COORDS,
   prepareMWBackground,
+  prepareOriginKeplerData,
   preparePlanetKeplerData,
   transformCoordinates,
   transformData
@@ -26,13 +27,13 @@ import {
 
 export async function prepareDrawing (sm: Skymap) {
   refreshDrawParams(sm)
-
+  
   if (!sm.started) {
     // --- permanent ---
     prepareOutlineDrawing(sm)
     prepareBackgroundDrawing(sm)
   }
-
+  
   if (sm.config.mw.show) {
     const mwData = await sm.dataLoader.getData('mw')
     const transformedMWData = transformData(sm.config.transform, mwData)
@@ -86,13 +87,11 @@ export async function prepareDrawing (sm: Skymap) {
   }
   // Always clear planets first
   clearPlanetDrawing(sm)
+  sm.dataLoader.data.origin = prepareOriginKeplerData()
   if (sm.config.planets.show) {
     const planetsData = await sm.dataLoader.getData('planets')
     const transformedPlanetsData = transformData(sm.config.transform, planetsData)
-    const { data, origin } = preparePlanetKeplerData(transformedPlanetsData, sm.config)
-    if (origin && !sm.dataLoader.data.origin) {
-      sm.dataLoader.data.origin = origin
-    }
+    const data = preparePlanetKeplerData(transformedPlanetsData, sm.config)
     preparePlanetsDrawing(sm, data)
   }
 }
@@ -102,7 +101,7 @@ export async function prepareDrawing (sm: Skymap) {
 export function prepareOutlineDrawing (sm: Skymap) {
   const args = (sm.config.transform === 'equatorial') ? [15, 10] : [10, 10]
   sm.drawComponents.graticule = d3.geo.graticule().minorStep(args)
-
+  
   if (sm.container.selectAll(sm.parentElement + ' .outline').empty()) {
     sm.container
       .append('path')
@@ -120,7 +119,7 @@ export function prepareBackgroundDrawing (sm: Skymap) {
       .datum(sm.drawComponents.horizon)
       .attr('class', 'horizon')
   }
-
+  
   if (sm.container.selectAll(sm.parentElement + ' .daylight').empty()) {
     sm.drawComponents.daylight = d3.geo.circle().angle([179.9])
     sm.container
@@ -136,13 +135,13 @@ export function prepareGraticuleDrawing (sm: Skymap) {
   if (!sm.container.selectAll(sm.parentElement + ' .graticule').empty()) {
     return
   }
-
+  
   if (Object.keys(sm.config.lines).includes('graticule') && sm.config.lines.graticule.show) {
     sm.container
       .append('path')
       .datum(sm.drawComponents.graticule)
       .attr('class', 'graticule')
-
+    
     if ('lon' in sm.config.lines.graticule && sm.config.lines.graticule.lon.pos.length > 0) {
       sm.container
         .selectAll(sm.parentElement + ' .gridvalues_lon')
@@ -151,7 +150,7 @@ export function prepareGraticuleDrawing (sm: Skymap) {
         .append('path')
         .attr('class', 'graticule_lon')
     }
-
+    
     if ('lat' in sm.config.lines.graticule && sm.config.lines.graticule.lat.pos.length > 0) {
       sm.container
         .selectAll(sm.parentElement + ' .gridvalues_lat')
@@ -186,7 +185,7 @@ export function prepareMilkyWayDrawing (sm: Skymap, data: GeoJsonData) {
       .append('path')
       .attr('class', 'mw')
   }
-
+  
   if (sm.container.selectAll(sm.parentElement + ' .mwbg').empty()) {
     const mwDataBackground = prepareMWBackground(data)
     sm.container
