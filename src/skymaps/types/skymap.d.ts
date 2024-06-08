@@ -64,7 +64,7 @@ export interface Skymap {
   redraw: Function
   zoomBy: Function
   zoomTo: Function
-  setCenter: Function
+  centerCoordinates: Function
   setLocation: Function
   setDate: Function
   addCustomPoints: Function

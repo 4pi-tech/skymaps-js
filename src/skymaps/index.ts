@@ -7,7 +7,7 @@ import { defaultConfig } from './config'
 import { CustomLine, CustomPoint, GeographicLocation } from './types'
 import { getMergedConfig, initCanvasAndContainer, makeInitialSkymap } from './factory'
 import { getEquatorialShiftedDegreesFromEquatorial, transformCoordinates } from './data'
-import { getDirection, getZenith } from './utils'
+import { getDirectionForEquatorialCoordinates, getZenith } from './utils'
 import {
   clearCanvas,
   drawBackground,
@@ -39,7 +39,7 @@ import {
   updateTransformation,
   zoomToScale
 } from './update'
-import { HorizontalCoordinates } from 'aa-js'
+import { EquatorialCoordinates } from 'aa-js'
 
 // Show it all, with the given config, otherwise with default settings
 const makeSkymap = function (partialConfig: object) {
@@ -163,10 +163,10 @@ const makeSkymap = function (partialConfig: object) {
     }
   }
   
-  skymap.setCenter = function (horizonalCoords: HorizontalCoordinates, location?: GeographicLocation, date?: Date, disableAnimations?: boolean) {
+  skymap.centerCoordinates = function (equCoords: EquatorialCoordinates, location?: GeographicLocation, date?: Date, disableAnimations?: boolean) {
     skymap.location = location || skymap.location
     skymap.date = date || skymap.date
-    const direction = getDirection(horizonalCoords, skymap.date, skymap.location, skymap.config.transform)
+    const direction = getDirectionForEquatorialCoordinates(equCoords, skymap.config.transform)
     rotate(skymap, { center: direction, disableAnimations: disableAnimations || false })
   }
   
