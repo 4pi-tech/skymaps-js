@@ -6,9 +6,9 @@ import { makeDataLoader } from './data'
 import * as constants from './constants'
 
 export const makeInitialSkymap = function (partialConfig: object): Skymap {
-
+  
   const fullConfig = getMergedConfig(defaultConfig, partialConfig)
-
+  
   return {
     date: new Date(),
     location: { latitude: 0, longitude: 0 },
@@ -40,6 +40,7 @@ export const makeInitialSkymap = function (partialConfig: object): Skymap {
     redraw: () => null,
     zoomBy: () => null,
     zoomTo: () => null,
+    centerCoordinates: () => null,
     setLocation: () => null,
     setDate: () => null,
     addCustomPoints: () => null,
