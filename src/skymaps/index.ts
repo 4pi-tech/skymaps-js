@@ -14,7 +14,8 @@ import {
   drawConstellationBorders,
   drawConstellationLines,
   drawConstellationNames,
-  drawCustomData,
+  drawCustomLines,
+  drawCustomPoints,
   drawDaylight,
   drawDSOs,
   drawGraticule,
@@ -122,7 +123,8 @@ const makeSkymap = function (partialConfig: object) {
     if (skymap.config.planets.show) {
       drawPlanets(skymap)
     }
-    drawCustomData(skymap)
+    drawCustomPoints(skymap)
+    drawCustomLines(skymap)
     if (skymap.config.horizon.show) {
       drawHorizon(skymap)
     }
@@ -201,12 +203,16 @@ const makeSkymap = function (partialConfig: object) {
         type: 'Feature',
         id: l.name,
         properties: {
-          name: l.name,
-          nameCoordinates: transformCoordinates(
-            'Point',
-            getEquatorialShiftedDegreesFromEquatorial(l.nameCoordinates),
-            skymap.config.transform
-          ),
+          labels: l.labels.map(label => {
+            return {
+              ...label,
+              coordinates: transformCoordinates(
+                'Point',
+                getEquatorialShiftedDegreesFromEquatorial(label.coordinates),
+                skymap.config.transform
+              )
+            }
+          }),
           style: l.options
         },
         geometry: {

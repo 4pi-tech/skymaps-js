@@ -14,7 +14,7 @@ export interface CustomPoint {
 
 export interface CustomLine {
   name: string
-  nameCoordinates: EquatorialCoordinates,
+  labels: { text: string, coordinates: EquatorialCoordinates }[]
   coordinatesList: EquatorialCoordinates[],
   options: object
 }

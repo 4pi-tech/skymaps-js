@@ -1,10 +1,26 @@
 export const lines = [
   {
-    'name': '12P/Pons-Brooks',
-    'nameCoordinates': {
-      'rightAscension': 93.04479166666667,
-      'declination': -22.862055555555557
-    },
+    name: '12P/Pons-Brooks',
+    labels: [
+      {
+        text: '12P/Pons-Brooks - 2024-05-06:00:00', coordinates: {
+          'rightAscension': 93.04479166666667,
+          'declination': -22.862055555555557
+        }
+      },
+      {
+        text: '12P/Pons-Brooks - 2024-05-06:00:00', coordinates: {
+          'rightAscension': 94.38879166666666,
+          'declination': -23.717916666666664
+        }
+      },
+      {
+        text: '12P/Pons-Brooks - 2024-05-06:00:00', coordinates: {
+          'rightAscension': 101.23683333333332,
+          'declination': -27.78391666666667
+        }
+      }
+    ],
     'coordinatesList': [
       {
         'rightAscension': 93.04479166666667,

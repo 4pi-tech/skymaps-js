@@ -48,21 +48,15 @@ const drawCapsuleText = function (ctx: CanvasRenderingContext2D, x: number, y: n
   ctx.restore()
 }
 
-export function drawCustomData (sm: Skymap) {
-  clearClassesDrawing(sm, ['custompoints', 'customlines'])
-
+export function drawCustomPoints (sm: Skymap) {
+  clearClassesDrawing(sm, ['custompoints',])
+  
   const formattedPointData = transformData(sm.config.transform, sm.customData.points || [])
   prepareCustomDrawing(sm, '.cpoints', 'custompoints', formattedPointData)
-
-  const formattedLinesData = transformData(sm.config.transform, sm.customData.lines || [])
-  prepareCustomDrawing(sm, '.clines', 'customlines', formattedLinesData)
-
-  const defaultStyle = {
-    fillStyle: 'yellow',
-    lineWidth: 3,
-    strokeStyle: 'yellow'
-  }
-
+  
+  const defaultStyle = { fillStyle: 'yellow', lineWidth: 3, strokeStyle: 'yellow' }
+  const defaultTextStyle = { textAlign: 'center', fillStyle: 'black' }
+  
   sm.ctx?.save()
   sm.container
     .selectAll(sm.parentElement + ' .custompoints')
@@ -75,37 +69,48 @@ export function drawCustomData (sm: Skymap) {
           sm.ctx![key] = options[key]
         }
         const pt = sm.mapGeoProjection(d.geometry.coordinates)
-
+        
         sm.ctx!.beginPath()
         sm.ctx!.arc(pt[0], pt[1], props.dim, 0, 2 * Math.PI)
         sm.ctx!.closePath()
         sm.ctx!.fill()
-
+        
         const [w, h] = [sm.ctx!.measureText(props.name).width + 4, 14]
         drawCapsule(sm.ctx!, pt[0] - 10 - w, pt[1] - 2, w + 8, h, 3, { strokeStyle: 'white' })
-        drawCapsuleText(sm.ctx!, pt[0] - w / 2 - 6, pt[1] + h - 6, props.name, {
-          textAlign: 'center',
-          fillStyle: 'black'
-        })
+        drawCapsuleText(sm.ctx!, pt[0] - w / 2 - 6, pt[1] + h - 6, props.name, defaultTextStyle)
       }
     })
+  
+  sm.ctx?.restore()
+}
 
+export function drawCustomLines (sm: Skymap) {
+  clearClassesDrawing(sm, ['customlines'])
+  
+  const formattedLinesData = transformData(sm.config.transform, sm.customData.lines || [])
+  prepareCustomDrawing(sm, '.clines', 'customlines', formattedLinesData)
+  
+  const defaultStyle = { fillStyle: 'yellow', lineWidth: 3, strokeStyle: 'yellow' }
+  const defaultTextStyle = { textAlign: 'center', fillStyle: 'black' }
+  
+  sm.ctx?.save()
+  
   sm.container
     .selectAll(sm.parentElement + ' .customlines')
     .each(function (d: Feature) {
       sm.ctx!.beginPath()
-
+      
       const props = d.properties as FeatureCustomLineProperties
       const options = { ...defaultStyle, ...props.style }
       for (const key of Object.keys(options)) {
         // @ts-ignore
         sm.ctx![key] = options[key]
       }
-
+      
       const geom = d.geometry as GeometryMultiLineString
       geom.coordinates.forEach((coords: number[][]) => {
         coords.forEach((c, index) => {
-          if (clip(sm, d.geometry.coordinates)) {
+          if (clip(sm, c)) {
             const pt = sm.mapGeoProjection(c)
             if (index === 0) {
               sm.ctx!.moveTo(pt[0], pt[1])
@@ -115,24 +120,27 @@ export function drawCustomData (sm: Skymap) {
           }
         })
       })
-
+      
       sm.ctx!.stroke()
-
-      // --- name
-
-      const nameOptions = { ...defaultStyle, ...props.style }
-      for (const key of Object.keys(nameOptions)) {
+      
+      // --- labels
+      
+      const labelOptions = { ...defaultStyle, ...props.style }
+      for (const key of Object.keys(labelOptions)) {
         // @ts-ignore
-        sm.ctx![key] = nameOptions[key]
+        sm.ctx![key] = labelOptions[key]
       }
-      const namePoint = sm.mapGeoProjection(props.nameCoordinates)
-      const [w, h] = [sm.ctx!.measureText(props.name).width + 4, 14]
-      drawCapsule(sm.ctx!, namePoint[0] - 10 - w, namePoint[1] - 2, w + 8, h, 3, { strokeStyle: 'white' })
-      drawCapsuleText(sm.ctx!, namePoint[0] - w / 2 - 6, namePoint[1] + h - 6, props.name, {
-        textAlign: 'center',
-        fillStyle: 'black'
+      
+      props.labels.forEach(label => {
+        if (clip(sm, label.coordinates)) {
+          const namePoint = sm.mapGeoProjection(label.coordinates)
+          const [w, h] = [sm.ctx!.measureText(label.text).width + 4, 14]
+          drawCapsule(sm.ctx!, namePoint[0] - 10 - w, namePoint[1] - 2, w + 8, h, 3, { strokeStyle: 'white' })
+          drawCapsuleText(sm.ctx!, namePoint[0] - w / 2 - 6, namePoint[1] + h - 6, label.text, defaultTextStyle)
+        }
       })
+      
     })
-
+  
   sm.ctx?.restore()
 }

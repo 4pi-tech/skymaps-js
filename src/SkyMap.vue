@@ -122,7 +122,7 @@
     newSkymap0.addCustomLines([
       {
         name: 'line0',
-        nameCoordinates: coordinates,
+        labels: [{ text: 'line0', coordinates: coordinates }],
         coordinatesList: [
           { rightAscension: coordinates.rightAscension + 5, declination: coordinates.declination },
           { rightAscension: coordinates.rightAscension + 5, declination: coordinates.declination + 5 },

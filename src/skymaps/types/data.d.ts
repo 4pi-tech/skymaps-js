@@ -19,8 +19,7 @@ export interface FeatureCustomPointProperties {
 }
 
 export interface FeatureCustomLineProperties {
-  name: string
-  nameCoordinates: number[]
+  labels: { text: string, coordinates: number[] }[]
   style: object
 }
 
