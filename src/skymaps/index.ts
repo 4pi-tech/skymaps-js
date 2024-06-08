@@ -163,9 +163,7 @@ const makeSkymap = function (partialConfig: object) {
     }
   }
   
-  skymap.centerCoordinates = function (equCoords: EquatorialCoordinates, location?: GeographicLocation, date?: Date, disableAnimations?: boolean) {
-    skymap.location = location || skymap.location
-    skymap.date = date || skymap.date
+  skymap.centerCoordinates = function (equCoords: EquatorialCoordinates, disableAnimations?: boolean) {
     const direction = getDirectionForEquatorialCoordinates(equCoords, skymap.config.transform)
     rotate(skymap, { center: direction, disableAnimations: disableAnimations || false })
   }

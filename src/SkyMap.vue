@@ -56,7 +56,7 @@
 
   function setCenterHD5980 () {
     const HD5980 = { rightAscension: 0.92822, declination: -72.3083 }
-    newSkymap0.centerCoordinates(HD5980)
+    newSkymap0.centerCoordinates(HD5980, true)
   }
 
   function setLocation0 () {
