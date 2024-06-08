@@ -63,6 +63,8 @@ const makeSkymap = function (partialConfig: object) {
     }
     // Now fetch data and prepare drawing everything
     await prepareDrawing(skymap)
+    skymap.geoZoom.scale(skymap.mapGeoProjection.scale())
+    skymap.mapGeoProjection.scale(skymap.mapGeoProjection.scale())
     skymap.redraw()
     skymap.started = true
   }
@@ -78,9 +80,11 @@ const makeSkymap = function (partialConfig: object) {
     if ('projection' in partialConfig || 'transform' in partialConfig) {
       rescaleGeo(skymap)
       updateInteraction(skymap)
+      await prepareDrawing(skymap)
+      resizeCanvas(skymap)
+    } else {
+      await prepareDrawing(skymap)
     }
-    await prepareDrawing(skymap)
-    resizeCanvas(skymap)
   }
   
   skymap.updateSizes = function () {
@@ -91,9 +95,6 @@ const makeSkymap = function (partialConfig: object) {
   skymap.redraw = function () {
     clearCanvas(skymap)
     refreshDrawParams(skymap)
-    
-    skymap.geoZoom.scale(skymap.mapGeoProjection.scale())
-    skymap.mapGeoProjection.scale(skymap.mapGeoProjection.scale())
     
     drawBackground(skymap)
     if (skymap.config.mw.show) {
