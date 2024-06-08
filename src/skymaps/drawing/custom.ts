@@ -71,13 +71,20 @@ export function drawCustomPoints (sm: Skymap) {
         const pt = sm.mapGeoProjection(d.geometry.coordinates)
         
         sm.ctx!.beginPath()
-        sm.ctx!.arc(pt[0], pt[1], props.dim, 0, 2 * Math.PI)
+        sm.ctx!.arc(pt[0], pt[1], props.dim || 3, 0, 2 * Math.PI)
         sm.ctx!.closePath()
         sm.ctx!.fill()
         
+        const shift = -12
+        
+        sm.ctx!.beginPath()
+        sm.ctx!.moveTo(pt[0], pt[1])
+        sm.ctx!.lineTo(pt[0], pt[1] + shift)
+        sm.ctx!.stroke()
+        
         const [w, h] = [sm.ctx!.measureText(props.name).width + 4, 14]
-        drawCapsule(sm.ctx!, pt[0] - 10 - w, pt[1] - 2, w + 8, h, 3, { strokeStyle: 'white' })
-        drawCapsuleText(sm.ctx!, pt[0] - w / 2 - 6, pt[1] + h - 6, props.name, defaultTextStyle)
+        drawCapsule(sm.ctx!, pt[0] - w / 2 - 4, pt[1] + shift - 10, w + 8, h, 3, { strokeStyle: 'white' })
+        drawCapsuleText(sm.ctx!, pt[0], pt[1] + h - 14 + shift, props.name, defaultTextStyle)
       }
     })
   
@@ -131,12 +138,20 @@ export function drawCustomLines (sm: Skymap) {
         sm.ctx![key] = labelOptions[key]
       }
       
+      const shift = -12
+      
       props.labels.forEach(label => {
         if (clip(sm, label.coordinates)) {
-          const namePoint = sm.mapGeoProjection(label.coordinates)
+          const pt = sm.mapGeoProjection(label.coordinates)
+          
+          sm.ctx!.beginPath()
+          sm.ctx!.moveTo(pt[0], pt[1])
+          sm.ctx!.lineTo(pt[0] + shift, pt[1])
+          sm.ctx!.stroke()
+          
           const [w, h] = [sm.ctx!.measureText(label.text).width + 4, 14]
-          drawCapsule(sm.ctx!, namePoint[0] - 10 - w, namePoint[1] - 2, w + 8, h, 3, { strokeStyle: 'white' })
-          drawCapsuleText(sm.ctx!, namePoint[0] - w / 2 - 6, namePoint[1] + h - 6, label.text, defaultTextStyle)
+          drawCapsule(sm.ctx!, pt[0] - w - 10 + shift, pt[1] - 10, w + 8, h, 3, { strokeStyle: 'white' })
+          drawCapsuleText(sm.ctx!, pt[0] - w / 2 - 4 + shift, pt[1] + h - 14, label.text, defaultTextStyle)
         }
       })
       
