@@ -7,7 +7,7 @@ import { defaultConfig } from './config'
 import { CustomLine, CustomPoint, GeographicLocation } from './types'
 import { getMergedConfig, initCanvasAndContainer, makeInitialSkymap } from './factory'
 import { getEquatorialShiftedDegreesFromEquatorial, transformCoordinates } from './data'
-import { getZenith } from './utils'
+import { getDirection, getZenith } from './utils'
 import {
   clearCanvas,
   drawBackground,
@@ -39,11 +39,12 @@ import {
   updateTransformation,
   zoomToScale
 } from './update'
+import { HorizontalCoordinates } from 'aa-js'
 
 // Show it all, with the given config, otherwise with default settings
 const makeSkymap = function (partialConfig: object) {
   const skymap = makeInitialSkymap(partialConfig)
-
+  
   skymap.start = async function () {
     initCanvasAndContainer(skymap)
     updateProjection(skymap)
@@ -65,7 +66,7 @@ const makeSkymap = function (partialConfig: object) {
     skymap.redraw()
     skymap.started = true
   }
-
+  
   skymap.updateConfig = async function (partialConfig: any) {
     skymap.config = getMergedConfig(skymap.config, partialConfig)
     if ('projection' in partialConfig) {
@@ -81,19 +82,19 @@ const makeSkymap = function (partialConfig: object) {
     await prepareDrawing(skymap)
     resizeCanvas(skymap)
   }
-
+  
   skymap.updateSizes = function () {
     resizeCanvas(skymap)
     rescaleGeo(skymap)
   }
-
+  
   skymap.redraw = function () {
     clearCanvas(skymap)
     refreshDrawParams(skymap)
-
+    
     skymap.geoZoom.scale(skymap.mapGeoProjection.scale())
     skymap.mapGeoProjection.scale(skymap.mapGeoProjection.scale())
-
+    
     drawBackground(skymap)
     if (skymap.config.mw.show) {
       drawMilkyWay(skymap)
@@ -129,18 +130,18 @@ const makeSkymap = function (partialConfig: object) {
     }
     drawOutline(skymap)
   }
-
+  
   skymap.zoomBy = function (factor: number) {
     if (!factor || factor === 1) {
       return
     }
     zoomToScale(skymap, this.mapGeoProjection.scale() * factor)
   }
-
+  
   skymap.zoomTo = function (scale: number, disableAnimation?: boolean) {
     zoomToScale(skymap, scale, disableAnimation)
   }
-
+  
   skymap.setDate = function (date: Date, disableAnimations?: boolean) {
     skymap.date = date
     if (skymap.config.follow === 'zenith') {
@@ -150,7 +151,7 @@ const makeSkymap = function (partialConfig: object) {
       skymap.redraw()
     }
   }
-
+  
   skymap.setLocation = function (location: GeographicLocation, date?: Date, disableAnimations?: boolean) {
     skymap.location = location || { latitude: 0, longitude: 0 }
     skymap.date = date || skymap.date
@@ -161,7 +162,14 @@ const makeSkymap = function (partialConfig: object) {
       skymap.redraw()
     }
   }
-
+  
+  skymap.setCenter = function (horizonalCoords: HorizontalCoordinates, location?: GeographicLocation, date?: Date, disableAnimations?: boolean) {
+    skymap.location = location || skymap.location
+    skymap.date = date || skymap.date
+    const direction = getDirection(horizonalCoords, skymap.date, skymap.location, skymap.config.transform)
+    rotate(skymap, { center: direction, disableAnimations: disableAnimations || false })
+  }
+  
   skymap.addCustomPoints = function (points: CustomPoint[]) {
     skymap.customData.points.features.push(...points.map(p => {
       return {
@@ -183,11 +191,11 @@ const makeSkymap = function (partialConfig: object) {
       }
     }))
   }
-
+  
   skymap.clearCustomPoints = function () {
     skymap.customData.points.features = []
   }
-
+  
   skymap.addCustomLines = function (lines: CustomLine[]) {
     skymap.customData.lines.features.push(...lines.map(l => {
       return {
@@ -213,15 +221,15 @@ const makeSkymap = function (partialConfig: object) {
       }
     }))
   }
-
+  
   skymap.clearCustomLines = function () {
     skymap.customData.lines.features = []
   }
-
+  
   skymap.clearAllCustomData = function () {
     skymap.customData = EMPTY_CUSTOM_DATA
   }
-
+  
   return skymap
 }
 

@@ -4,6 +4,9 @@
     <!--    <input type="checkbox" v-model="config.background.ou"-->
   </div>
   <div>
+    <button @click="setCenterHD5980">set center now HD 5980 la silla</button>
+  </div>
+  <div>
     <button @click="setLocation0">set loc [0,0]</button>
     <button @click="setLocation1">set loc here</button>
     <button @click="setLocation2">set loc [-45,0]</button>
@@ -37,6 +40,7 @@
 <script setup lang="ts">
   import { onMounted, ref } from 'vue'
   import { defaultConfig, makeSkymap } from './skymaps'
+  import { coordinates, juliandays } from 'aa-js'
 
   const config = ref(defaultConfig)
 
@@ -50,6 +54,14 @@
   onMounted(() => {
     newSkymap0.start()
   })
+
+  function setCenterHD5980 () {
+    const date = new Date()
+    const loc = { latitude: -29.45, longitude: -72.39 }
+    const HD5980 = { rightAscension: 0.92822, declination: -72.3083 }
+    const hcor = coordinates.transformEquatorialToHorizontal(juliandays.getJulianDay(date), HD5980, loc)
+    newSkymap0.setCenter(hcor, loc, date)
+  }
 
   function setLocation0 () {
     newSkymap0.setLocation({ latitude: 0, longitude: 0 }, new Date())

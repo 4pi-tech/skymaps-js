@@ -2,6 +2,7 @@
 import d3 from './libs/d3'
 import { getEquatorialShiftedDegreesFromHorizontal, transformCoordinates } from './data'
 import { GeographicLocation } from './types'
+import { HorizontalCoordinates } from 'aa-js'
 
 export function expRound (x: number, dg: number) {
   return (Math.round(Math.pow(10, dg) * x) / Math.pow(10, dg))
@@ -30,9 +31,14 @@ export function interpolateAngle (a1: number, a2: number) {
   return d3.interpolateNumber(a1 / deg2rad, a2 / deg2rad)
 }
 
+export function getDirection (horizontalCoordinates: HorizontalCoordinates, date: Date, location: GeographicLocation, transform: string) {
+  const zenith = transformCoordinates('Point', getEquatorialShiftedDegreesFromHorizontal(date, horizontalCoordinates, location), transform)
+  zenith[2] = 0
+  return zenith
+}
+
 export function getZenith (date: Date, location: GeographicLocation, transform: string) {
-  const hor = { altitude: 90, azimuth: 0 }
-  const zenith = transformCoordinates('Point', getEquatorialShiftedDegreesFromHorizontal(date, hor, location), transform)
+  const zenith = getDirection({ altitude: 90, azimuth: 0 }, date, location, transform)
   zenith[2] = 0
   return zenith
 }
