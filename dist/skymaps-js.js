@@ -10564,11 +10564,13 @@ const up = function(t) {
       },
       geometry: {
         type: "MultiLineString",
-        coordinates: fn(
-          "MultiLineString",
-          r.coordinatesList.map(fe),
-          n.config.transform
-        )
+        coordinates: [
+          fn(
+            "MultiLineString",
+            r.coordinatesList.map(fe),
+            n.config.transform
+          )
+        ]
       }
     })));
   }, n.clearCustomLines = function() {
