@@ -26,6 +26,7 @@
     <button @click="clearPoints">clearPoints</button>
     &nbsp;&nbsp;
     <button @click="addLine">addLine</button>
+    <button @click="addCometLines">addCometLines</button>
     <button @click="clearLines">clearLines</button>
   </div>
   <div>
@@ -40,6 +41,7 @@
 <script setup lang="ts">
   import { onMounted, ref } from 'vue'
   import { defaultConfig, makeSkymap } from './skymaps'
+  import { lines } from './lines'
 
   const config = ref(defaultConfig)
 
@@ -128,6 +130,11 @@
         ]
       }
     ])
+    newSkymap0.redraw()
+  }
+
+  function addCometLines () {
+    newSkymap0.addCustomLines(lines)
     newSkymap0.redraw()
   }
 

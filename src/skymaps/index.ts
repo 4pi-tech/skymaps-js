@@ -211,11 +211,13 @@ const makeSkymap = function (partialConfig: object) {
         },
         geometry: {
           type: 'MultiLineString',
-          coordinates: transformCoordinates(
-            'MultiLineString',
-            l.coordinatesList.map(getEquatorialShiftedDegreesFromEquatorial),
-            skymap.config.transform
-          )
+          coordinates: [
+            transformCoordinates(
+              'MultiLineString',
+              l.coordinatesList.map(getEquatorialShiftedDegreesFromEquatorial),
+              skymap.config.transform
+            )
+          ]
         }
       }
     }))
