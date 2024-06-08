@@ -10388,12 +10388,14 @@ function np(t) {
   (i = t.ctx) == null || i.save(), t.container.selectAll(t.parentElement + " .custompoints").each(function(u) {
     if (Qt(t, u.geometry.coordinates)) {
       const o = u.properties, s = { ...e, ...o.style };
-      for (const h of Object.keys(s))
-        t.ctx[h] = s[h];
+      for (const g of Object.keys(s))
+        t.ctx[g] = s[g];
       const l = t.mapGeoProjection(u.geometry.coordinates);
-      t.ctx.beginPath(), t.ctx.arc(l[0], l[1], o.dim, 0, 2 * Math.PI), t.ctx.closePath(), t.ctx.fill();
-      const [c, f] = [t.ctx.measureText(o.name).width + 4, 14];
-      qc(t.ctx, l[0] - 10 - c, l[1] - 2, c + 8, f, 3, { strokeStyle: "white" }), Nc(t.ctx, l[0] - c / 2 - 6, l[1] + f - 6, o.name, r);
+      t.ctx.beginPath(), t.ctx.arc(l[0], l[1], o.dim || 3, 0, 2 * Math.PI), t.ctx.closePath(), t.ctx.fill();
+      const c = -12;
+      t.ctx.beginPath(), t.ctx.moveTo(l[0], l[1]), t.ctx.lineTo(l[0], l[1] + c), t.ctx.stroke();
+      const [f, h] = [t.ctx.measureText(o.name).width + 4, 14];
+      qc(t.ctx, l[0] - f / 2 - 4, l[1] + c - 10, f + 8, h, 3, { strokeStyle: "white" }), Nc(t.ctx, l[0], l[1] + h - 14 + c, o.name, r);
     }
   }), (a = t.ctx) == null || a.restore();
 }
@@ -10406,23 +10408,26 @@ function ep(t) {
   (i = t.ctx) == null || i.save(), t.container.selectAll(t.parentElement + " .customlines").each(function(u) {
     t.ctx.beginPath();
     const o = u.properties, s = { ...e, ...o.style };
-    for (const f of Object.keys(s))
-      t.ctx[f] = s[f];
-    u.geometry.coordinates.forEach((f) => {
-      f.forEach((h, g) => {
-        if (Qt(t, h)) {
-          const M = t.mapGeoProjection(h);
-          g === 0 ? t.ctx.moveTo(M[0], M[1]) : t.ctx.lineTo(M[0], M[1]);
+    for (const h of Object.keys(s))
+      t.ctx[h] = s[h];
+    u.geometry.coordinates.forEach((h) => {
+      h.forEach((g, M) => {
+        if (Qt(t, g)) {
+          const d = t.mapGeoProjection(g);
+          M === 0 ? t.ctx.moveTo(d[0], d[1]) : t.ctx.lineTo(d[0], d[1]);
         }
       });
     }), t.ctx.stroke();
     const c = { ...e, ...o.style };
-    for (const f of Object.keys(c))
-      t.ctx[f] = c[f];
-    o.labels.forEach((f) => {
-      if (Qt(t, f.coordinates)) {
-        const h = t.mapGeoProjection(f.coordinates), [g, M] = [t.ctx.measureText(f.text).width + 4, 14];
-        qc(t.ctx, h[0] - 10 - g, h[1] - 2, g + 8, M, 3, { strokeStyle: "white" }), Nc(t.ctx, h[0] - g / 2 - 6, h[1] + M - 6, f.text, r);
+    for (const h of Object.keys(c))
+      t.ctx[h] = c[h];
+    const f = -12;
+    o.labels.forEach((h) => {
+      if (Qt(t, h.coordinates)) {
+        const g = t.mapGeoProjection(h.coordinates);
+        t.ctx.beginPath(), t.ctx.moveTo(g[0], g[1]), t.ctx.lineTo(g[0] + f, g[1]), t.ctx.stroke();
+        const [M, d] = [t.ctx.measureText(h.text).width + 4, 14];
+        qc(t.ctx, g[0] - M - 10 + f, g[1] - 10, M + 8, d, 3, { strokeStyle: "white" }), Nc(t.ctx, g[0] - M / 2 - 4 + f, g[1] + d - 14, h.text, r);
       }
     });
   }), (a = t.ctx) == null || a.restore();
