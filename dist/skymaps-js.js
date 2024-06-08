@@ -10499,10 +10499,9 @@ const op = function(t) {
       da(n, { center: a, disableAnimations: i || !1 });
     } else
       n.redraw();
-  }, n.centerCoordinates = function(e, r, i, a) {
-    n.location = r || n.location, n.date = i || n.date;
-    const u = sg(e, n.config.transform);
-    da(n, { center: u, disableAnimations: a || !1 });
+  }, n.centerCoordinates = function(e, r) {
+    const i = sg(e, n.config.transform);
+    da(n, { center: i, disableAnimations: r || !1 });
   }, n.addCustomPoints = function(e) {
     n.customData.points.features.push(...e.map((r) => ({
       type: "Feature",
