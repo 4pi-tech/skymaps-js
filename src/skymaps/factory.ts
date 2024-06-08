@@ -76,15 +76,39 @@ export function getMergedConfig (masterConfig: Config, partialConfig: any): Conf
     },
     stars: {
       ...masterConfig.stars,
-      ...partialConfig.stars
+      ...partialConfig.stars,
+      style: {
+        ...masterConfig.stars.style,
+        ...partialConfig.stars?.style,
+      }
     },
     planets: {
       ...masterConfig.planets,
-      ...partialConfig.planets
+      ...partialConfig.planets,
+      symbolStyle: {
+        ...masterConfig.planets.symbolStyle,
+        ...partialConfig.planets?.symbolStyle,
+      },
+      nameStyle: {
+        ...masterConfig.planets.nameStyle,
+        ...partialConfig.planets?.nameStyle,
+      }
     },
     constellations: {
       ...masterConfig.constellations,
-      ...partialConfig.constellations
+      ...partialConfig.constellations,
+      nameStyle: {
+        ...masterConfig.constellations.nameStyle,
+        ...partialConfig.constellations?.nameStyle,
+      },
+      lineStyle: {
+        ...masterConfig.constellations.lineStyle,
+        ...partialConfig.constellations?.lineStyle,
+      },
+      boundStyle: {
+        ...masterConfig.constellations.boundStyle,
+        ...partialConfig.constellations?.boundStyle,
+      }
     },
     background: {
       ...masterConfig.background,
