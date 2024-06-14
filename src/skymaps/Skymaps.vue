@@ -50,33 +50,7 @@
   const skymaps = makeInitialSkymaps()
   const emit = defineEmits(['starting', 'ready'])
 
-  onMounted(async () => {
-    emit('starting')
-    initCanvasAndContainer(skymaps)
-    updateProjection(skymaps)
-    updateTransformation(skymaps)
-    updateInteraction(skymaps)
-    resizeCanvas(skymaps)
-    rescaleGeo(skymaps)
-    // Start immediately to draw non-data stuff for better UX
-    prepareBackgroundDrawing(skymaps)
-    prepareOutlineDrawing(skymaps)
-    drawBackground(skymaps)
-    drawOutline(skymaps)
-    if (skymaps.config.lines.graticule.show) {
-      prepareGraticuleDrawing(skymaps)
-      drawGraticule(skymaps)
-    }
-    // Now fetch data and prepare drawing everything
-    await prepareDrawing(skymaps)
-    skymaps.geoZoom.scale(skymaps.mapGeoProjection.scale())
-    skymaps.mapGeoProjection.scale(skymaps.mapGeoProjection.scale())
-    redraw()
-    skymaps.ready = true
-    emit('ready')
-  })
-
-  async function updateConfig (partialConfig: any) {
+  skymaps.updateConfig = async function (partialConfig: any) {
     skymaps.config = getMergedConfig(skymaps.config, partialConfig)
     if ('projection' in partialConfig) {
       updateProjection(skymaps)
@@ -94,12 +68,12 @@
     }
   }
 
-  function updateSizes () {
+  skymaps.updateSizes = function () {
     resizeCanvas(skymaps)
     rescaleGeo(skymaps)
   }
 
-  function redraw () {
+  skymaps.redraw = function () {
     clearCanvas(skymaps)
     refreshDrawParams(skymaps)
 
@@ -140,20 +114,18 @@
     drawOutline(skymaps)
   }
 
-  skymaps.redraw = redraw
-
-  function zoomBy (factor: number) {
+  skymaps.zoomBy = function (factor: number) {
     if (!factor || factor === 1) {
       return
     }
     zoomToScale(skymaps, this.mapGeoProjection.scale() * factor)
   }
 
-  function zoomTo (scale: number, disableAnimation?: boolean) {
+  skymaps.zoomTo = function (scale: number, disableAnimation?: boolean) {
     zoomToScale(skymaps, scale, disableAnimation)
   }
 
-  function setDate (date: Date, disableAnimations?: boolean) {
+  skymaps.setDate = function (date: Date, disableAnimations?: boolean) {
     skymaps.date = date
     if (skymaps.config.follow === 'zenith') {
       const zenith = getZenith(skymaps.date, skymaps.location, skymaps.config.transform)
@@ -163,7 +135,7 @@
     }
   }
 
-  function setLocation (location: GeographicLocation, date?: Date, disableAnimations?: boolean) {
+  skymaps.setLocation = function (location: GeographicLocation, date?: Date, disableAnimations?: boolean) {
     skymaps.location = location || { latitude: 0, longitude: 0 }
     skymaps.date = date || skymaps.date
     if (skymaps.config.follow === 'zenith') {
@@ -174,12 +146,12 @@
     }
   }
 
-  function centerCoordinates (equCoords: EquatorialCoordinates, disableAnimations?: boolean) {
+  skymaps.centerCoordinates = function (equCoords: EquatorialCoordinates, disableAnimations?: boolean) {
     const direction = getDirectionForEquatorialCoordinates(equCoords, skymaps.config.transform)
     rotate(skymaps, { center: direction, disableAnimations: disableAnimations || false })
   }
 
-  function addCustomPoints (points: CustomPoint[]) {
+  skymaps.addCustomPoints = function (points: CustomPoint[]) {
     skymaps.customData.points.features.push(...points.map(p => {
       return {
         type: 'Feature',
@@ -201,11 +173,11 @@
     }))
   }
 
-  function clearCustomPoints () {
+  skymaps.clearCustomPoints = function () {
     skymaps.customData.points.features = []
   }
 
-  function addCustomLines (lines: CustomLine[]) {
+  skymaps.addCustomLines = function (lines: CustomLine[]) {
     skymaps.customData.lines.features.push(...lines.map(l => {
       return {
         type: 'Feature',
@@ -237,27 +209,36 @@
     }))
   }
 
-  function clearCustomLines () {
+  skymaps.clearCustomLines = function () {
     skymaps.customData.lines.features = []
   }
 
-  function clearAllCustomData () {
+  skymaps.clearAllCustomData = function () {
     skymaps.customData = EMPTY_CUSTOM_DATA
   }
 
-  defineExpose({
-    updateConfig,
-    updateSizes,
-    redraw,
-    zoomBy,
-    zoomTo,
-    setDate,
-    setLocation,
-    centerCoordinates,
-    addCustomPoints,
-    clearCustomPoints,
-    addCustomLines,
-    clearCustomLines,
-    clearAllCustomData
+  onMounted(async () => {
+    initCanvasAndContainer(skymaps)
+    updateProjection(skymaps)
+    updateTransformation(skymaps)
+    updateInteraction(skymaps)
+    resizeCanvas(skymaps)
+    rescaleGeo(skymaps)
+    // Start immediately to draw non-data stuff for better UX
+    prepareBackgroundDrawing(skymaps)
+    prepareOutlineDrawing(skymaps)
+    drawBackground(skymaps)
+    drawOutline(skymaps)
+    if (skymaps.config.lines.graticule.show) {
+      prepareGraticuleDrawing(skymaps)
+      drawGraticule(skymaps)
+    }
+    // Now fetch data and prepare drawing everything
+    await prepareDrawing(skymaps)
+    skymaps.geoZoom.scale(skymaps.mapGeoProjection.scale())
+    skymaps.mapGeoProjection.scale(skymaps.mapGeoProjection.scale())
+    skymaps.redraw()
+    skymaps.ready = true
+    emit('ready', skymaps)
   })
 </script>
