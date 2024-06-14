@@ -2,7 +2,7 @@
 import d3 from '../libs/d3'
 import '../libs/d3.geo.zoom'
 import '../libs/d3.geo.projection'
-import { GeoJsonData, Skymap } from '../types'
+import { GeoJsonData, Skymaps } from '../types'
 import {
   POLES_COORDS,
   prepareMWBackground,
@@ -25,7 +25,7 @@ import {
   clearStarsDrawing
 } from './clears'
 
-export async function prepareDrawing (sm: Skymap) {
+export async function prepareDrawing (sm: Skymaps) {
   refreshDrawParams(sm)
   
   if (!sm.started) {
@@ -98,7 +98,7 @@ export async function prepareDrawing (sm: Skymap) {
 
 // --- PERMANENT ---
 
-export function prepareOutlineDrawing (sm: Skymap) {
+export function prepareOutlineDrawing (sm: Skymaps) {
   const args = (sm.config.transform === 'equatorial') ? [15, 10] : [10, 10]
   sm.drawComponents.graticule = d3.geo.graticule().minorStep(args)
   
@@ -111,7 +111,7 @@ export function prepareOutlineDrawing (sm: Skymap) {
   }
 }
 
-export function prepareBackgroundDrawing (sm: Skymap) {
+export function prepareBackgroundDrawing (sm: Skymaps) {
   if (sm.container.selectAll(sm.parentElement + ' .horizon').empty()) {
     sm.drawComponents.horizon = d3.geo.circle().angle([90])
     sm.container
@@ -131,7 +131,7 @@ export function prepareBackgroundDrawing (sm: Skymap) {
 
 // --- CUSTOMIZABLE ---
 
-export function prepareGraticuleDrawing (sm: Skymap) {
+export function prepareGraticuleDrawing (sm: Skymaps) {
   if (!sm.container.selectAll(sm.parentElement + ' .graticule').empty()) {
     return
   }
@@ -162,7 +162,7 @@ export function prepareGraticuleDrawing (sm: Skymap) {
   }
 }
 
-export function preparePlaneLinesDrawing (sm: Skymap) {
+export function preparePlaneLinesDrawing (sm: Skymaps) {
   for (let key in sm.config.lines) {
     if (key === 'graticule') {
       continue
@@ -176,7 +176,7 @@ export function preparePlaneLinesDrawing (sm: Skymap) {
   }
 }
 
-export function prepareMilkyWayDrawing (sm: Skymap, data: GeoJsonData) {
+export function prepareMilkyWayDrawing (sm: Skymaps, data: GeoJsonData) {
   if (sm.container.selectAll(sm.parentElement + ' .mw').empty()) {
     sm.container
       .selectAll(sm.parentElement + ' .mway')
@@ -197,7 +197,7 @@ export function prepareMilkyWayDrawing (sm: Skymap, data: GeoJsonData) {
   }
 }
 
-export function prepareConstellationNamesDrawing (sm: Skymap, data: GeoJsonData) {
+export function prepareConstellationNamesDrawing (sm: Skymaps, data: GeoJsonData) {
   if (sm.container.selectAll(sm.parentElement + ' .constname').empty()) {
     sm.container
       .selectAll(sm.parentElement + ' .constnames')
@@ -208,7 +208,7 @@ export function prepareConstellationNamesDrawing (sm: Skymap, data: GeoJsonData)
   }
 }
 
-export function prepareConstellationBordersDrawing (sm: Skymap, data: GeoJsonData) {
+export function prepareConstellationBordersDrawing (sm: Skymaps, data: GeoJsonData) {
   if (sm.container.selectAll(sm.parentElement + ' .boundaryline').empty()) {
     sm.container
       .selectAll(sm.parentElement + ' .bounds')
@@ -219,7 +219,7 @@ export function prepareConstellationBordersDrawing (sm: Skymap, data: GeoJsonDat
   }
 }
 
-export function prepareConstellationLinesDrawing (sm: Skymap, data: GeoJsonData) {
+export function prepareConstellationLinesDrawing (sm: Skymaps, data: GeoJsonData) {
   if (sm.container.selectAll(sm.parentElement + ' .lines').empty()) {
     sm.container
       .selectAll(sm.parentElement + ' .lines')
@@ -230,7 +230,7 @@ export function prepareConstellationLinesDrawing (sm: Skymap, data: GeoJsonData)
   }
 }
 
-export function prepareStarsDrawing (sm: Skymap, data: GeoJsonData) {
+export function prepareStarsDrawing (sm: Skymaps, data: GeoJsonData) {
   if (sm.container.selectAll(sm.parentElement + ' .star').empty()) {
     sm.container
       .selectAll(sm.parentElement + ' .stars')
@@ -241,7 +241,7 @@ export function prepareStarsDrawing (sm: Skymap, data: GeoJsonData) {
   }
 }
 
-export function prepareDSOsDrawing (sm: Skymap, data: GeoJsonData) {
+export function prepareDSOsDrawing (sm: Skymaps, data: GeoJsonData) {
   if (sm.container.selectAll(sm.parentElement + ' .dso').empty()) {
     sm.container
       .selectAll(sm.parentElement + ' .dsos')
@@ -252,7 +252,7 @@ export function prepareDSOsDrawing (sm: Skymap, data: GeoJsonData) {
   }
 }
 
-export function preparePlanetsDrawing (sm: Skymap, data: any) {
+export function preparePlanetsDrawing (sm: Skymaps, data: any) {
   if (sm.container.selectAll(sm.parentElement + ' .planet').empty()) {
     sm.container
       .selectAll(sm.parentElement + ' .planets')
@@ -263,7 +263,7 @@ export function preparePlanetsDrawing (sm: Skymap, data: any) {
   }
 }
 
-export function prepareCustomDrawing (sm: Skymap, className: string, attrName: string, data: GeoJsonData) {
+export function prepareCustomDrawing (sm: Skymaps, className: string, attrName: string, data: GeoJsonData) {
   if (sm.container.selectAll(sm.parentElement + ' .' + attrName).empty()) {
     sm.container
       .selectAll(sm.parentElement + ' ' + className)

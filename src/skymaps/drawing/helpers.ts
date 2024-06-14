@@ -2,15 +2,15 @@
 import d3 from '../libs/d3'
 import '../libs/d3.geo.zoom'
 import '../libs/d3.geo.projection'
-import { Config, Feature, FeatureDSOProperties, FeatureStarProperties, Skymap } from '../types'
+import { Config, Feature, FeatureDSOProperties, FeatureStarProperties, Skymaps } from '../types'
 import { makeSymbol } from './symbols'
 import * as constants from '../constants'
 
-export function clip (sm: Skymap, coords: any) {
+export function clip (sm: Skymaps, coords: any) {
   return sm.projection!.clip && d3.geo.distance(sm.config.center, coords) > Math.PI / 2 ? 0 : 1
 }
 
-export function setStyle (sm: Skymap, s: any) {
+export function setStyle (sm: Skymaps, s: any) {
   sm.ctx!.fillStyle = s.fill || null
   sm.ctx!.strokeStyle = s.stroke || null
   sm.ctx!.lineWidth = s.width || null
@@ -24,7 +24,7 @@ export function setStyle (sm: Skymap, s: any) {
   sm.ctx!.beginPath()
 }
 
-export function setTextStyle (sm: Skymap, s: any) {
+export function setTextStyle (sm: Skymaps, s: any) {
   sm.ctx!.fillStyle = s.fill
   sm.ctx!.textAlign = s.align || 'left'
   sm.ctx!.textBaseline = s.baseline || 'bottom'
@@ -32,7 +32,7 @@ export function setTextStyle (sm: Skymap, s: any) {
   sm.ctx!.font = s.font
 }
 
-export function setStyleA (sm: Skymap, rank: number, s: any) {
+export function setStyleA (sm: Skymaps, rank: number, s: any) {
   rank = rank || 1
   sm.ctx!.fillStyle = Array.isArray(s.fill) ? s.fill[rank - 1] : s.fill
   sm.ctx!.strokeStyle = Array.isArray(s.stroke) ? s.stroke[rank - 1] : s.stroke
@@ -49,7 +49,7 @@ export function setStyleA (sm: Skymap, rank: number, s: any) {
   sm.ctx!.beginPath()
 }
 
-export function setSkyStyle (sm: Skymap, dist: number, pt: [number, number]) {
+export function setSkyStyle (sm: Skymaps, dist: number, pt: [number, number]) {
   var factor, color1, color2, color3,
     upper = 1.36,
     lower = 1.885
@@ -83,22 +83,22 @@ function getSkyTransparency (t: number, a: number) {
   return (Math.pow(Math.E, t * a) - 1) / (Math.pow(Math.E, a) - 1)
 }
 
-export function dsoDisplay (sm: Skymap, prop: FeatureDSOProperties, limit: number) {
+export function dsoDisplay (sm: Skymaps, prop: FeatureDSOProperties, limit: number) {
   return prop.mag === 999 && Math.sqrt(parseInt(prop.dim)) > limit || prop.mag !== 999 && prop.mag <= limit
 }
 
-export function dsoSymbol (sm: Skymap, prop: FeatureDSOProperties, pt: any) {
+export function dsoSymbol (sm: Skymaps, prop: FeatureDSOProperties, pt: any) {
   const size = dsoSize(sm, prop) || 9
   const type = dsoShape(sm, prop.type)
   makeSymbol().type(type).size(size).position(pt)(sm.ctx!)
   return Math.sqrt(size) / 2
 }
 
-export function dsoShape (sm: Skymap, type?: string) {
+export function dsoShape (sm: Skymaps, type?: string) {
   return (!type || !(type in sm.config.dsos.symbols)) ? 'circle' : sm.config.dsos.symbols[type].shape
 }
 
-export function dsoSize (sm: Skymap, prop: FeatureDSOProperties) {
+export function dsoSize (sm: Skymaps, prop: FeatureDSOProperties) {
   if (!prop.mag || prop.mag === 999) {
     return Math.pow(parseInt(prop.dim) * sm.drawParams.dsobase * sm.drawParams.adapt / 7, 0.5)
   } else {
@@ -106,7 +106,7 @@ export function dsoSize (sm: Skymap, prop: FeatureDSOProperties) {
   }
 }
 
-export function dsoName (sm: Skymap, d: Feature) {
+export function dsoName (sm: Skymaps, d: Feature) {
   const lang = sm.config.dsos.namesType
   const id = d.id
   const props = d.properties as FeatureDSOProperties
@@ -118,26 +118,26 @@ export function dsoName (sm: Skymap, d: Feature) {
   return lang in sm.dataLoader.data['dsonames']![id] ? sm.dataLoader.data['dsonames'][id][lang] : props.desig
 }
 
-export function starDesignation (sm: Skymap, id: string) {
+export function starDesignation (sm: Skymaps, id: string) {
   // @ts-ignore
   const data = sm.dataLoader.data['starnames'][id]
   return data ? data[sm.config.stars.designationType] : ''
 }
 
-export function starPropername (sm: Skymap, id: string) {
+export function starPropername (sm: Skymaps, id: string) {
   const lang = sm.config.stars.propernameType
   // @ts-ignore
   const data = sm.dataLoader.data['starnames'][id]
   return (data) ? (lang in data ? data[lang] : data) : ''
 }
 
-export function starSize (sm: Skymap, props: FeatureStarProperties) {
+export function starSize (sm: Skymaps, props: FeatureStarProperties) {
   if (props.mag === null) return 0.1
   var r = sm.config.stars.size * sm.drawParams.adapt * Math.exp(sm.config.stars.exponent * (props.mag + 2))
   return Math.max(r, 0.1)
 }
 
-export function starColor (sm: Skymap, props: FeatureStarProperties) {
+export function starColor (sm: Skymaps, props: FeatureStarProperties) {
   var bv = props.bv
   if (!sm.config.stars.colors || isNaN(bv)) {
     // @ts-ignore
@@ -146,24 +146,24 @@ export function starColor (sm: Skymap, props: FeatureStarProperties) {
   return constants.BVCOLOR(bv)
 }
 
-export function constName (sm: Skymap, d: Feature) {
+export function constName (sm: Skymaps, d: Feature) {
   // @ts-ignore
   return d.properties[sm.config.constellations.namesType] || ''
 }
 
-export function planetSize (sm: Skymap, d: any) {
+export function planetSize (sm: Skymaps, d: any) {
   var mag = d.mag
   if (mag === null) return 2
   var r = 4 * sm.drawParams.adapt * Math.exp(-0.05 * (mag + 2))
   return Math.max(r, 2)
 }
 
-export function planetSymbol (sm: Skymap, s: string) {
+export function planetSymbol (sm: Skymaps, s: string) {
   const size = Math.round(sm.drawParams.adapt * parseFloat(s.replace(/(^\D*)(\d+)(\D.+$)/i, '$2')))
   return s.replace(/(^\D*)(\d+)(\D.+$)/i, '$1' + size + '$3')
 }
 
-export function gridOrientation (sm: Skymap, pos: number[], orient: string) {
+export function gridOrientation (sm: Skymaps, pos: number[], orient: string) {
   let o = orient.split('')
   let h: CanvasTextAlign = 'center'
   let v: CanvasTextBaseline = 'middle'
@@ -295,7 +295,7 @@ function getLine (type: string, loc, orient, transform: string) {
 }
 
 
-export function getPlanet (sm: Skymap, id: string, dt: Date) {
+export function getPlanet (sm: Skymaps, id: string, dt: Date) {
   if (!sm.dataLoader.data.origin) {
     return
   }

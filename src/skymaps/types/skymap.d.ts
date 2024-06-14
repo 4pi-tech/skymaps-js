@@ -3,7 +3,7 @@ import { Projection } from './projections'
 import { DataLoader, GeoJsonData } from './data'
 import { GeographicLocation } from './coordinates'
 
-export interface SkymapSetup {
+export interface SkymapsSetup {
   scale: number
   pixelRatio: number
   container: { w: number, h: number },
@@ -11,13 +11,13 @@ export interface SkymapSetup {
   zoom: { extent: number, level: number }
 }
 
-export interface SkymapData {
+export interface SkymapsData {
   [filename: string]: GeoJsonData | null
 
   origin: any | null // Kepler Data for the Earth.
 }
 
-export interface SkymapDrawParams {
+export interface SkymapsDrawParams {
   adapt: number
   starbase: number
   starexp: number
@@ -25,24 +25,24 @@ export interface SkymapDrawParams {
   dsoexp: number
 }
 
-export interface SkymapDrawComponents {
+export interface SkymapsDrawComponents {
   horizon?: object
   daylight?: object
   graticule?: object
 }
 
-export interface SkymapCustomData {
+export interface SkymapsCustomData {
   points: GeoJsonData,
   lines: GeoJsonData
 }
 
-export interface Skymap {
+export interface Skymaps {
   date: Date
   location: GeographicLocation
   config: Config
   parentElement: HTMLElement | string | null
   zenith: number[] // KEEP?
-  customData: SkymapCustomData
+  customData: SkymapsCustomData
 
   projection?: Projection | null
   canvas?: any
@@ -52,11 +52,11 @@ export interface Skymap {
   map?: any
   geoZoom?: any
 
-  started: boolean
-  setup: SkymapSetup
+  ready: boolean
+  setup: SkymapsSetup
   dataLoader: DataLoader
-  drawParams: SkymapDrawParams
-  drawComponents: SkymapDrawComponents
+  drawParams: SkymapsDrawParams
+  drawComponents: SkymapsDrawComponents
 
   start: Function
   updateConfig: Function

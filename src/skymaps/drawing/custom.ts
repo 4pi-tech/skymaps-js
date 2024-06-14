@@ -3,7 +3,7 @@ import {
   FeatureCustomLineProperties,
   FeatureCustomPointProperties,
   GeometryMultiLineString,
-  Skymap
+  Skymaps
 } from '../types'
 import { transformData } from '../data'
 import { prepareCustomDrawing } from './preparation'
@@ -48,7 +48,7 @@ const drawCapsuleText = function (ctx: CanvasRenderingContext2D, x: number, y: n
   ctx.restore()
 }
 
-export function drawCustomPoints (sm: Skymap) {
+export function drawCustomPoints (sm: Skymaps) {
   clearClassesDrawing(sm, ['custompoints',])
   
   const formattedPointData = transformData(sm.config.transform, sm.customData.points || [])
@@ -91,7 +91,7 @@ export function drawCustomPoints (sm: Skymap) {
   sm.ctx?.restore()
 }
 
-export function drawCustomLines (sm: Skymap) {
+export function drawCustomLines (sm: Skymaps) {
   clearClassesDrawing(sm, ['customlines'])
   
   const formattedLinesData = transformData(sm.config.transform, sm.customData.lines || [])

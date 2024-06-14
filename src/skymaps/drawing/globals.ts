@@ -1,6 +1,6 @@
-import { Skymap } from '../types'
+import { Skymaps } from '../types'
 
-export function refreshDrawParams (sm: Skymap) {
+export function refreshDrawParams (sm: Skymaps) {
   const currentRotation = sm.mapGeoProjection.rotate()
   sm.config.center = [-currentRotation[0], -currentRotation[1], currentRotation[2]]
 
@@ -17,6 +17,6 @@ export function refreshDrawParams (sm: Skymap) {
   }
 }
 
-export function clearCanvas (sm: Skymap) {
+export function clearCanvas (sm: Skymaps) {
   sm.ctx?.clearRect(0, 0, sm.setup.canvas.w, sm.setup.canvas.h)
 }

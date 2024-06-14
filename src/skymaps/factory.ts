@@ -1,13 +1,13 @@
 // @ts-ignore
 import d3 from './libs/d3'
 import { defaultConfig } from './config'
-import { Config, Skymap } from './types'
+import { Config, Skymaps } from './types'
 import { makeDataLoader } from './data'
 import * as constants from './constants'
 
-export const makeInitialSkymap = function (partialConfig: object): Skymap {
+export const makeInitialSkymaps = function (partialConfig?: object): Skymaps {
   
-  const fullConfig = getMergedConfig(defaultConfig, partialConfig)
+  const fullConfig = getMergedConfig(defaultConfig, partialConfig || {})
   
   return {
     date: new Date(),
@@ -16,7 +16,7 @@ export const makeInitialSkymap = function (partialConfig: object): Skymap {
     config: fullConfig,
     parentElement: null,
     projection: null,
-    started: false,
+    ready: false,
     setup: {
       scale: 1,
       pixelRatio: 1,
@@ -51,8 +51,8 @@ export const makeInitialSkymap = function (partialConfig: object): Skymap {
   }
 }
 
-export function initCanvasAndContainer (sm: Skymap) {
-  sm.parentElement = '#' + sm.config.container
+export function initCanvasAndContainer (sm: Skymaps) {
+  sm.parentElement = '#onekiloparsec-skymaps-js'// + sm.config.container
   sm.canvas = d3.select(sm.parentElement).append('canvas').style('position', 'relative')
   sm.ctx = sm.canvas.node().getContext('2d')
   sm.container = d3.select(sm.parentElement).append('container')

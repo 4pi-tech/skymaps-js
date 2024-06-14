@@ -8,10 +8,10 @@ import { linesConfig } from './lines'
 import { backgroundConfig, daylightConfig, horizonConfig } from './other'
 
 const defaultConfig: Config = {
-  container: 'skymaps',   // ID of parent element, e.g. div
-  keepOnTop: false,
-  dataurl: '',
-
+  container: 'onekiloparsec-skymaps-js',   // ID of parent element, e.g. div
+  keepOnTop: true,
+  dataurl: 'https://statics.arcsecond.io/data/skymaps/',
+  
   projection: 'airy',
   projectionRatio: null, // Optional override for default projection ratio
   transform: 'equatorial', // Coordinate transformation: equatorial (default), ecliptic, galactic, supergalactic
@@ -21,7 +21,7 @@ const defaultConfig: Config = {
   adaptable: true,    // Sizes are increased with higher zoom-levels
   interactive: true,  // Enable zooming and rotation with mousewheel and dragging
   disableAnimations: false, // Disable all animations
-
+  
   mw: milkyWayConfig,
   dsos: dsosConfig,
   stars: starsConfig,

@@ -2,50 +2,50 @@
 import d3 from '../libs/d3'
 import '../libs/d3.geo.zoom'
 import '../libs/d3.geo.projection'
-import { Skymap } from '../types'
+import { Skymaps } from '../types'
 
-export function clearClassesDrawing (sm: Skymap, classes: string[]) {
+export function clearClassesDrawing (sm: Skymaps, classes: string[]) {
   for (let klass of classes) {
     sm.container.selectAll(sm.parentElement + ' .' + klass).remove()
   }
 }
 
-export function clearGraticuleDrawing (sm: Skymap) {
+export function clearGraticuleDrawing (sm: Skymaps) {
   clearClassesDrawing(sm, ['graticule', 'graticule_lon', 'graticule_lat'])
 }
 
-export function clearPlaneLinesDrawing (sm: Skymap) {
+export function clearPlaneLinesDrawing (sm: Skymaps) {
   clearClassesDrawing(sm, Object.keys(sm.config.lines).filter(k => k !== 'graticule'))
 }
 
-export function clearMilkyWayDrawing (sm: Skymap) {
+export function clearMilkyWayDrawing (sm: Skymaps) {
   clearClassesDrawing(sm, ['mw', 'mwbg'])
 }
 
-export function clearConstellationNamesDrawing (sm: Skymap) {
+export function clearConstellationNamesDrawing (sm: Skymaps) {
   clearClassesDrawing(sm, ['constname'])
 }
 
-export function clearConstellationBordersDrawing (sm: Skymap) {
+export function clearConstellationBordersDrawing (sm: Skymaps) {
   clearClassesDrawing(sm, ['boundaryline'])
 }
 
-export function clearConstellationLinesDrawing (sm: Skymap) {
+export function clearConstellationLinesDrawing (sm: Skymaps) {
   clearClassesDrawing(sm, ['constline'])
 }
 
-export function clearStarsDrawing (sm: Skymap) {
+export function clearStarsDrawing (sm: Skymaps) {
   clearClassesDrawing(sm, ['star'])
 }
 
-export function clearDSODrawing (sm: Skymap) {
+export function clearDSODrawing (sm: Skymaps) {
   clearClassesDrawing(sm, ['dso'])
 }
 
-export function clearPlanetDrawing (sm: Skymap) {
+export function clearPlanetDrawing (sm: Skymaps) {
   clearClassesDrawing(sm, ['planet'])
 }
 
-export function clearCustomDrawing (sm: Skymap, attrName: string) {
+export function clearCustomDrawing (sm: Skymaps, attrName: string) {
   clearClassesDrawing(sm, [attrName])
 }

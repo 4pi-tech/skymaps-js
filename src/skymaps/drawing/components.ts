@@ -6,7 +6,7 @@ import {
   FeatureDSOProperties,
   FeatureLinesProperties,
   FeatureStarProperties,
-  Skymap
+  Skymaps
 } from '../types'
 import { transformCoordinates } from '../data'
 import { makeSymbol } from './symbols'
@@ -31,7 +31,7 @@ import {
   getPlanet
 } from './helpers'
 
-function drawOutlineOrBackground (sm: Skymap, stroke: boolean) {
+function drawOutlineOrBackground (sm: Skymaps, stroke: boolean) {
   sm.ctx!.save()
   const currentRotation = sm.mapGeoProjection.rotate()
 
@@ -54,15 +54,15 @@ function drawOutlineOrBackground (sm: Skymap, stroke: boolean) {
 
 // --- DATA-FREE ---
 
-export function drawOutline (sm: Skymap) {
+export function drawOutline (sm: Skymaps) {
   drawOutlineOrBackground(sm, true)
 }
 
-export function drawBackground (sm: Skymap) {
+export function drawBackground (sm: Skymaps) {
   drawOutlineOrBackground(sm, false)
 }
 
-export function drawPlaneLines (sm: Skymap) {
+export function drawPlaneLines (sm: Skymaps) {
   sm.ctx?.save()
   for (let key in sm.config.lines) {
     // @ts-ignore
@@ -77,7 +77,7 @@ export function drawPlaneLines (sm: Skymap) {
   sm.ctx?.restore()
 }
 
-export function drawGraticule (sm: Skymap) {
+export function drawGraticule (sm: Skymaps) {
   sm.ctx?.save()
 
   if ('lon' in sm.config.lines.graticule) {
@@ -113,7 +113,7 @@ export function drawGraticule (sm: Skymap) {
 
 // --- DATA-FULL ---
 
-export function drawMilkyWay (sm: Skymap) {
+export function drawMilkyWay (sm: Skymaps) {
   sm.ctx?.save()
   sm.container
     .selectAll(sm.parentElement + ' .mw')
@@ -136,7 +136,7 @@ export function drawMilkyWay (sm: Skymap) {
   sm.ctx?.restore()
 }
 
-export function drawConstellationBorders (sm: Skymap) {
+export function drawConstellationBorders (sm: Skymaps) {
   sm.ctx?.save()
 
   sm.container
@@ -153,7 +153,7 @@ export function drawConstellationBorders (sm: Skymap) {
   drawOutline(sm)
 }
 
-export function drawConstellationLines (sm: Skymap) {
+export function drawConstellationLines (sm: Skymaps) {
   sm.ctx?.save()
 
   sm.container
@@ -169,7 +169,7 @@ export function drawConstellationLines (sm: Skymap) {
   drawOutline(sm)
 }
 
-export function drawConstellationNames (sm: Skymap) {
+export function drawConstellationNames (sm: Skymaps) {
   setTextStyle(sm, sm.config.constellations.nameStyle)
   sm.container
     .selectAll(sm.parentElement + ' .constname')
@@ -185,7 +185,7 @@ export function drawConstellationNames (sm: Skymap) {
   sm.ctx?.restore()
 }
 
-export function drawStars (sm: Skymap) {
+export function drawStars (sm: Skymaps) {
   sm.ctx?.save()
   setStyle(sm, sm.config.stars.style)
   sm.container
@@ -219,7 +219,7 @@ export function drawStars (sm: Skymap) {
   sm.ctx?.restore()
 }
 
-export function drawDSOs (sm: Skymap) {
+export function drawDSOs (sm: Skymaps) {
   sm.ctx?.save()
 
   sm.container
@@ -250,7 +250,7 @@ export function drawDSOs (sm: Skymap) {
   sm.ctx?.restore()
 }
 
-export function drawPlanets (sm: Skymap) {
+export function drawPlanets (sm: Skymaps) {
   const dt = sm.date
   const o = sm.dataLoader.data.origin(dt).spherical()
 
@@ -302,7 +302,7 @@ export function drawPlanets (sm: Skymap) {
   sm.ctx?.restore()
 }
 
-export function drawHorizon (sm: Skymap) {
+export function drawHorizon (sm: Skymaps) {
   if (sm.date && sm.location && sm.drawComponents.horizon) {
     const nadir = getNadir(getZenith(sm.date, sm.location, sm.config.transform))
     // @ts-ignore
@@ -322,7 +322,7 @@ export function drawHorizon (sm: Skymap) {
   }
 }
 
-export function drawDaylight (sm: Skymap) {
+export function drawDaylight (sm: Skymaps) {
   if (sm.date && sm.location && sm.drawComponents.daylight) {
     var sol = getPlanet(sm, 'sol', sm.date)
     if (sol) {
