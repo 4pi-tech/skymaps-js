@@ -1,4 +1,4 @@
-import { Skymap } from '../types';
-export declare function drawCustomPoints(sm: Skymap): void;
-export declare function drawCustomLines(sm: Skymap): void;
+import { Skymaps } from '../types';
+export declare function drawCustomPoints(sm: Skymaps): void;
+export declare function drawCustomLines(sm: Skymaps): void;
 //# sourceMappingURL=custom.d.ts.map

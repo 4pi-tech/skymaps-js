@@ -1,5 +1,5 @@
-import { Config, Skymap } from './types';
-export declare const makeInitialSkymap: (partialConfig: object) => Skymap;
-export declare function initCanvasAndContainer(sm: Skymap): void;
+import { Config, Skymaps } from './types';
+export declare const makeInitialSkymaps: (partialConfig?: object) => Skymaps;
+export declare function initCanvasAndContainer(sm: Skymaps): void;
 export declare function getMergedConfig(masterConfig: Config, partialConfig: any): Config;
 //# sourceMappingURL=factory.d.ts.map

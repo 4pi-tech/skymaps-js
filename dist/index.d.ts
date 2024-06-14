@@ -1,4 +1,3 @@
-import { defaultConfig } from './config';
-declare const makeSkymap: (partialConfig: object) => import("./types").Skymap;
-export { makeSkymap, defaultConfig };
+import Skymaps from './Skymaps.vue';
+export { Skymaps };
 //# sourceMappingURL=index.d.ts.map

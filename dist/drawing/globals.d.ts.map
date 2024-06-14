@@ -1,1 +1,1 @@
-{"version":3,"file":"globals.d.ts","sourceRoot":"","sources":["../../../../src/skymaps/drawing/globals.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,MAAM,EAAE,MAAM,UAAU,CAAA;AAEjC,wBAAgB,iBAAiB,CAAE,EAAE,EAAE,MAAM,QAe5C;AAED,wBAAgB,WAAW,CAAE,EAAE,EAAE,MAAM,QAEtC"}
+{"version":3,"file":"globals.d.ts","sourceRoot":"","sources":["../../../../src/skymaps/drawing/globals.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,OAAO,EAAE,MAAM,UAAU,CAAA;AAElC,wBAAgB,iBAAiB,CAAE,EAAE,EAAE,OAAO,QAe7C;AAED,wBAAgB,WAAW,CAAE,EAAE,EAAE,OAAO,QAEvC"}
