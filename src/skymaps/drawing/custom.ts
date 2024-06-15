@@ -55,6 +55,7 @@ export function drawCustomPoints (sm: Skymaps) {
   prepareCustomDrawing(sm, '.cpoints', 'custompoints', formattedPointData)
   
   const defaultStyle = { fillStyle: 'yellow', lineWidth: 3, strokeStyle: 'yellow' }
+  const defaultCapsuleStyle = { fillStyle: 'white', strokeStyle: 'white' }
   const defaultTextStyle = { textAlign: 'center', fillStyle: 'black' }
   
   sm.ctx?.save()
@@ -83,7 +84,7 @@ export function drawCustomPoints (sm: Skymaps) {
         sm.ctx!.stroke()
         
         const [w, h] = [sm.ctx!.measureText(props.name).width + 4, 14]
-        drawCapsule(sm.ctx!, pt[0] - w / 2 - 4, pt[1] + shift - 10, w + 8, h, 3, { strokeStyle: 'white' })
+        drawCapsule(sm.ctx!, pt[0] - w / 2 - 4, pt[1] + shift - 10, w + 8, h, 3, defaultCapsuleStyle)
         drawCapsuleText(sm.ctx!, pt[0], pt[1] + h - 14 + shift, props.name, defaultTextStyle)
       }
     })
