@@ -133,7 +133,7 @@ export function rotate (sm: Skymaps, newConfig: RotationUpdatedConfig) {
   const d = expRound(d3.geo.distance(originalCenter, sm.config.center), 2)
   const o = d3.geo.distance([ originalCenter[2], 0 ], [ sm.config.center![2], 0 ])
 
-  if ((d < constants.ANIMDISTANCE && o < constants.ANIMDISTANCE) || sm.config.disableAnimations) {
+  if ((d < constants.ANIMDISTANCE && o < constants.ANIMDISTANCE) || !sm.config.animate) {
     const rotation = getAngles(sm.config.center)
     sm.mapGeoProjection.rotate(rotation)
     sm.redraw()
@@ -205,12 +205,12 @@ export function rotate (sm: Skymaps, newConfig: RotationUpdatedConfig) {
   return interval
 }
 
-export function zoomToScale (sm: Skymaps, scale: number, disableAnimation?: boolean) {
+export function zoomToScale (sm: Skymaps, scale: number, animate?: boolean) {
   const ext = sm.geoZoom.scaleExtent()
   const sc0 = sm.mapGeoProjection.scale()
   const sc1 = Math.min(Math.max(ext[0], scale), ext[1])
 
-  if (sm.config.disableAnimations || disableAnimation) {
+  if (!sm.config.animate && !animate) {
     sm.mapGeoProjection.scale(sc1)
     sm.geoZoom.scale(sc1)
     sm.redraw()

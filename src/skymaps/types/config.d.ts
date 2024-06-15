@@ -112,7 +112,7 @@ export interface DaylightConfig {
 
 export interface RotationUpdatedConfig {
   center: number[]
-  disableAnimations?: boolean
+  animate?: boolean
 }
 
 export interface Config extends RotationUpdatedConfig {
@@ -128,7 +128,6 @@ export interface Config extends RotationUpdatedConfig {
   orientationfixed: boolean
   adaptable: boolean
   interactive: boolean
-  disableAnimations: boolean
 
   stars: StarsConfig
   dsos: DSOSConfig

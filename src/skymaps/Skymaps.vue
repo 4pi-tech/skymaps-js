@@ -121,34 +121,34 @@
     zoomToScale(skymaps, this.mapGeoProjection.scale() * factor)
   }
 
-  skymaps.zoomTo = function (scale: number, disableAnimation?: boolean) {
-    zoomToScale(skymaps, scale, disableAnimation)
+  skymaps.zoomTo = function (scale: number, animate: boolean = false) {
+    zoomToScale(skymaps, scale, animate)
   }
 
-  skymaps.setDate = function (date: Date, disableAnimations?: boolean) {
+  skymaps.setDate = function (date: Date, animate: boolean = false) {
     skymaps.date = date
     if (skymaps.config.follow === 'zenith') {
       const zenith = getZenith(skymaps.date, skymaps.location, skymaps.config.transform)
-      rotate(skymaps, { center: zenith, disableAnimations: disableAnimations || false })
+      rotate(skymaps, { center: zenith, animate: animate })
     } else {
-      redraw()
+      skymaps.redraw()
     }
   }
 
-  skymaps.setLocation = function (location: GeographicLocation, date?: Date, disableAnimations?: boolean) {
+  skymaps.setLocation = function (location: GeographicLocation, date?: Date, animate: boolean = false) {
     skymaps.location = location || { latitude: 0, longitude: 0 }
     skymaps.date = date || skymaps.date
     if (skymaps.config.follow === 'zenith') {
       const zenith = getZenith(skymaps.date, skymaps.location, skymaps.config.transform)
-      rotate(skymaps, { center: zenith, disableAnimations: disableAnimations || false })
+      rotate(skymaps, { center: zenith, animate })
     } else {
-      redraw()
+      skymaps.redraw()
     }
   }
 
-  skymaps.centerCoordinates = function (equCoords: EquatorialCoordinates, disableAnimations?: boolean) {
+  skymaps.centerCoordinates = function (equCoords: EquatorialCoordinates, animate: boolean = false) {
     const direction = getDirectionForEquatorialCoordinates(equCoords, skymaps.config.transform)
-    rotate(skymaps, { center: direction, disableAnimations: disableAnimations || false })
+    rotate(skymaps, { center: direction, animate })
   }
 
   skymaps.addCustomPoints = function (points: CustomPoint[]) {

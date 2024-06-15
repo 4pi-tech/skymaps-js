@@ -20,7 +20,6 @@ const defaultConfig: Config = {
   orientationfixed: true,  // Keep orientation angle the same as center[2]
   adaptable: true,    // Sizes are increased with higher zoom-levels
   interactive: true,  // Enable zooming and rotation with mousewheel and dragging
-  disableAnimations: false, // Disable all animations
   
   mw: milkyWayConfig,
   dsos: dsosConfig,
