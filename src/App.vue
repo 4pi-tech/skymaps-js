@@ -47,13 +47,15 @@
   const config = ref(defaultConfig)
   const skymaps = ref<Skymaps | null>(null)
 
-  function applyConfig () {
-    console.log('ready!')
+  function applyConfig ($event) {
+    skymaps.value = $event
   }
 
   function setCenterHD5980 () {
     const HD5980 = { rightAscension: 0.92822, declination: -72.3083 }
-    skymaps.value.centerCoordinates(HD5980, true)
+    skymaps.value.centerCoordinates(HD5980)
+    skymaps.value.addCustomPoints([{ name: 'HD 5980', coordinates: HD5980 }])
+    skymaps.value.zoomTo(2000)
   }
 
   function setLocation0 () {
