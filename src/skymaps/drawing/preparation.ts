@@ -28,7 +28,7 @@ import {
 export async function prepareDrawing (sm: Skymaps) {
   refreshDrawParams(sm)
   
-  if (!sm.started) {
+  if (!sm.ready) {
     // --- permanent ---
     prepareOutlineDrawing(sm)
     prepareBackgroundDrawing(sm)
