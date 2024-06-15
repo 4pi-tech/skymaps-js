@@ -9405,8 +9405,6 @@ const Q1 = {
   // Sizes are increased with higher zoom-levels
   interactive: !0,
   // Enable zooming and rotation with mousewheel and dragging
-  disableAnimations: !1,
-  // Disable all animations
   mw: Q1,
   dsos: V1,
   stars: Z1,
@@ -10317,7 +10315,7 @@ function Xg(t) {
   (n = t.ctx) == null || n.clearRect(0, 0, t.setup.canvas.w, t.setup.canvas.h);
 }
 async function da(t) {
-  if (kc(t), t.started || (Pc(t), Ec(t)), t.config.mw.show) {
+  if (kc(t), t.ready || (Pc(t), Ec(t)), t.config.mw.show) {
     const n = await t.dataLoader.getData("mw"), e = Zt(t.config.transform, n);
     Jg(t, e);
   } else
@@ -10405,24 +10403,24 @@ const qc = function(t, n, e, r, i, a, u = {}) {
   t.fillText(r, n, e), t.restore();
 };
 function ip(t) {
-  var i, a;
+  var a, u;
   Ot(t, ["custompoints"]);
   const n = Zt(t.config.transform, t.customData.points || []);
   Ac(t, ".cpoints", "custompoints", n);
-  const e = { fillStyle: "yellow", lineWidth: 3, strokeStyle: "yellow" }, r = { textAlign: "center", fillStyle: "black" };
-  (i = t.ctx) == null || i.save(), t.container.selectAll(t.parentElement + " .custompoints").each(function(u) {
-    if (Qt(t, u.geometry.coordinates)) {
-      const o = u.properties, s = { ...e, ...o.style };
-      for (const g of Object.keys(s))
-        t.ctx[g] = s[g];
-      const l = t.mapGeoProjection(u.geometry.coordinates);
-      t.ctx.beginPath(), t.ctx.arc(l[0], l[1], o.dim || 3, 0, 2 * Math.PI), t.ctx.closePath(), t.ctx.fill();
-      const c = -12;
-      t.ctx.beginPath(), t.ctx.moveTo(l[0], l[1]), t.ctx.lineTo(l[0], l[1] + c), t.ctx.stroke();
-      const [f, h] = [t.ctx.measureText(o.name).width + 4, 14];
-      qc(t.ctx, l[0] - f / 2 - 4, l[1] + c - 10, f + 8, h, 3, { strokeStyle: "white" }), Nc(t.ctx, l[0], l[1] + h - 14 + c, o.name, r);
+  const e = { fillStyle: "yellow", lineWidth: 3, strokeStyle: "yellow" }, r = { fillStyle: "white", strokeStyle: "white" }, i = { textAlign: "center", fillStyle: "black" };
+  (a = t.ctx) == null || a.save(), t.container.selectAll(t.parentElement + " .custompoints").each(function(o) {
+    if (Qt(t, o.geometry.coordinates)) {
+      const s = o.properties, l = { ...e, ...s.style };
+      for (const M of Object.keys(l))
+        t.ctx[M] = l[M];
+      const c = t.mapGeoProjection(o.geometry.coordinates);
+      t.ctx.beginPath(), t.ctx.arc(c[0], c[1], s.dim || 3, 0, 2 * Math.PI), t.ctx.closePath(), t.ctx.fill();
+      const f = -12;
+      t.ctx.beginPath(), t.ctx.moveTo(c[0], c[1]), t.ctx.lineTo(c[0], c[1] + f), t.ctx.stroke();
+      const [h, g] = [t.ctx.measureText(s.name).width + 4, 14];
+      qc(t.ctx, c[0] - h / 2 - 4, c[1] + f - 10, h + 8, g, 3, r), Nc(t.ctx, c[0], c[1] + g - 14 + f, s.name, i);
     }
-  }), (a = t.ctx) == null || a.restore();
+  }), (u = t.ctx) == null || u.restore();
 }
 function op(t) {
   var i, a;
@@ -10502,7 +10500,7 @@ function Ma(t, n) {
   let u = !1;
   pa(r[1], 1) === -pa(n.center[1], 1) && (u = !0), t.config = { ...t.config, ...n };
   const o = pa(p.geo.distance(e, t.config.center), 2), s = p.geo.distance([e[2], 0], [t.config.center[2], 0]);
-  if (o < as && s < as || t.config.disableAnimations) {
+  if (o < as && s < as || !t.config.animate) {
     const M = kr(t.config.center);
     return t.mapGeoProjection.rotate(M), t.redraw(), 0;
   }
@@ -10519,7 +10517,7 @@ function Ma(t, n) {
 }
 function Ms(t, n, e) {
   const r = t.geoZoom.scaleExtent(), i = t.mapGeoProjection.scale(), a = Math.min(Math.max(r[0], n), r[1]);
-  if (t.config.disableAnimations || e)
+  if (!t.config.animate && !e)
     return t.mapGeoProjection.scale(a), t.geoZoom.scale(a), t.redraw(), 0;
   const u = G1 * Math.sqrt(Math.abs(1 - n / i));
   var o = p.interpolateNumber(i, a);
@@ -10543,23 +10541,23 @@ const lp = { id: "onekiloparsec-skymaps-js" }, pp = /* @__PURE__ */ Lc({
       Xg(e), kc(e), fs(e), e.config.mw.show && Gg(e), e.config.lines.graticule.show && hs(e), Fg(e), e.config.constellations.bounds && Ug(e), e.config.constellations.lines && Hg(e), e.config.constellations.names && Bg(e), e.config.stars.show && Yg(e), e.config.dsos.show && Qg(e), e.config.planets.show && Vg(e), ip(e), op(e), e.config.horizon.show && Zg(e), e.config.daylight.show && Wg(e), Er(e);
     }, e.zoomBy = function(i) {
       !i || i === 1 || Ms(e, this.mapGeoProjection.scale() * i);
-    }, e.zoomTo = function(i, a) {
+    }, e.zoomTo = function(i, a = !1) {
       Ms(e, i, a);
-    }, e.setDate = function(i, a) {
+    }, e.setDate = function(i, a = !1) {
       if (e.date = i, e.config.follow === "zenith") {
         const u = Pr(e.date, e.location, e.config.transform);
-        Ma(e, { center: u, disableAnimations: a || !1 });
+        Ma(e, { center: u, animate: a });
       } else
-        redraw();
-    }, e.setLocation = function(i, a, u) {
+        e.redraw();
+    }, e.setLocation = function(i, a, u = !1) {
       if (e.location = i || { latitude: 0, longitude: 0 }, e.date = a || e.date, e.config.follow === "zenith") {
         const o = Pr(e.date, e.location, e.config.transform);
-        Ma(e, { center: o, disableAnimations: u || !1 });
+        Ma(e, { center: o, animate: u });
       } else
-        redraw();
-    }, e.centerCoordinates = function(i, a) {
+        e.redraw();
+    }, e.centerCoordinates = function(i, a = !1) {
       const u = gg(i, e.config.transform);
-      Ma(e, { center: u, disableAnimations: a || !1 });
+      Ma(e, { center: u, animate: a });
     }, e.addCustomPoints = function(i) {
       e.customData.points.features.push(...i.map((a) => ({
         type: "Feature",
