@@ -1,1 +1,1 @@
-{"version":3,"file":"loader.d.ts","sourceRoot":"","sources":["../../../../src/skymaps/data/loader.ts"],"names":[],"mappings":"AACA,OAAO,EAAE,UAAU,EAAe,MAAM,UAAU,CAAA;AAGlD,QAAA,MAAM,cAAc,YAAsB,MAAM,KAAG,UA4BlD,CAAA;AAED,OAAO,EAAE,cAAc,EAAE,CAAA"}
+{"version":3,"file":"loader.d.ts","sourceRoot":"","sources":["../../../../src/skymaps/data/loader.ts"],"names":[],"mappings":"AACA,OAAO,EAAE,UAAU,EAAe,MAAM,UAAU,CAAA;AASlD,QAAA,MAAM,cAAc,YAAsB,MAAM,KAAG,UAyBlD,CAAA;AAED,OAAO,EAAE,cAAc,EAAE,CAAA"}
