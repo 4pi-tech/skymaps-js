@@ -252,7 +252,7 @@ export function drawDSOs (sm: Skymaps) {
 
 export function drawPlanets (sm: Skymaps) {
   const dt = sm.date
-  const o = sm.dataLoader.data.origin(dt).spherical()
+  const o = sm.dataLoader.origin!(dt).spherical()
 
   sm.ctx?.save()
   sm.container

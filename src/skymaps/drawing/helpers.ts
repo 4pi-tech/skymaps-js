@@ -296,11 +296,11 @@ function getLine (type: string, loc, orient, transform: string) {
 
 
 export function getPlanet (sm: Skymaps, id: string, dt: Date) {
-  if (!sm.dataLoader.data.origin) {
+  if (!sm.dataLoader.origin) {
     return
   }
 
-  var o = sm.dataLoader.data.origin(dt).spherical()
+  var o = sm.dataLoader.origin(dt).spherical()
   let res = undefined
 
   sm.container.selectAll('.planet').each(function (d: Feature) {

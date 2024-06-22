@@ -35,7 +35,7 @@ export async function prepareDrawing (sm: Skymaps) {
   }
   
   if (sm.config.mw.show) {
-    const mwData = await sm.dataLoader.getData('mw')
+    const mwData = await sm.dataLoader.fetchData('mw')
     const transformedMWData = transformData(sm.config.transform, mwData)
     prepareMilkyWayDrawing(sm, transformedMWData)
   } else {
@@ -49,47 +49,47 @@ export async function prepareDrawing (sm: Skymaps) {
   clearPlaneLinesDrawing(sm)
   preparePlaneLinesDrawing(sm)
   if (sm.config.constellations.bounds) {
-    const constellationBordersData = await sm.dataLoader.getData('constellations.borders')
+    const constellationBordersData = await sm.dataLoader.fetchData('constellations.borders')
     const transformedConstellationBordersData = transformData(sm.config.transform, constellationBordersData)
     prepareConstellationBordersDrawing(sm, transformedConstellationBordersData)
   } else {
     clearConstellationBordersDrawing(sm)
   }
   if (sm.config.constellations.lines) {
-    const constellationLinesData = await sm.dataLoader.getData('constellations.lines')
+    const constellationLinesData = await sm.dataLoader.fetchData('constellations.lines')
     const transformedConstellationLinesData = transformData(sm.config.transform, constellationLinesData)
     prepareConstellationLinesDrawing(sm, transformedConstellationLinesData)
   } else {
     clearConstellationLinesDrawing(sm)
   }
   if (sm.config.constellations.names) {
-    const constellationNamesData = await sm.dataLoader.getData('constellations')
+    const constellationNamesData = await sm.dataLoader.fetchData('constellations')
     const transformedConstellationNamesData = transformData(sm.config.transform, constellationNamesData)
     prepareConstellationNamesDrawing(sm, transformedConstellationNamesData)
   } else {
     clearConstellationNamesDrawing(sm)
   }
   if (sm.config.stars.show) {
-    const starsData = await sm.dataLoader.getData(sm.config.stars.data)
+    const starsData = await sm.dataLoader.fetchData(sm.config.stars.data)
     const transformedStarsData = transformData(sm.config.transform, starsData)
     prepareStarsDrawing(sm, transformedStarsData)
-    await sm.dataLoader.getData('starnames')
+    await sm.dataLoader.fetchData('starnames')
   } else {
     clearStarsDrawing(sm)
   }
   if (sm.config.dsos.show) {
-    const dsosData = await sm.dataLoader.getData('dsos.bright')
+    const dsosData = await sm.dataLoader.fetchData('dsos.bright')
     const transformedDSOsData = transformData(sm.config.transform, dsosData)
     prepareDSOsDrawing(sm, transformedDSOsData)
-    await sm.dataLoader.getData('dsonames')
+    await sm.dataLoader.fetchData('dsonames')
   } else {
     clearDSODrawing(sm)
   }
   // Always clear planets first
   clearPlanetDrawing(sm)
-  sm.dataLoader.data.origin = prepareOriginKeplerData()
+  sm.dataLoader.origin = prepareOriginKeplerData()
   if (sm.config.planets.show) {
-    const planetsData = await sm.dataLoader.getData('planets')
+    const planetsData = await sm.dataLoader.fetchData('planets')
     const transformedPlanetsData = transformData(sm.config.transform, planetsData)
     const data = preparePlanetKeplerData(transformedPlanetsData, sm.config)
     preparePlanetsDrawing(sm, data)

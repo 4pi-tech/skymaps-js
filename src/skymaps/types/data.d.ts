@@ -1,10 +1,8 @@
-import { SkymapData } from './skymap'
-
 export interface DataLoader {
   baseURL: string
-  data: SkymapData
-  hasData: Function
-  getData: Function
+  origin: Function | null
+  data: object
+  fetchData: Function
 }
 
 export interface EmptyProperties {

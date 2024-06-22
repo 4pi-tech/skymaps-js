@@ -1,32 +1,35 @@
 import axios from 'axios'
 import { DataLoader, GeoJsonData } from '../types'
 import { decompressSync, strFromU8 } from 'fflate'
+import { createStore, get, set } from 'idb-keyval'
+
+const dbKey = 'skymaps-js-db'
+const storeKey = 'skymaps-js-data'
+
+const customStore = createStore(dbKey, storeKey)
 
 const makeDataLoader = function (baseURL: string): DataLoader {
   const loader: DataLoader = {
+    // Needed for planets ?
+    origin: null,
+    data: {},
     baseURL: baseURL,
-    data: {
-      // Needed for planets. (?)
-      origin: null
-    },
-    hasData: () => null,
-    getData: () => null
+    fetchData: () => null
   }
   
-  loader.getData = async function (filename: string): Promise<GeoJsonData | null> {
-    if (!loader.data[filename]) {
+  loader.fetchData = async function (filename: string): Promise<GeoJsonData | undefined | null> {
+    let data = await get(filename, customStore)
+    if (!data) {
       const compressedResponse = await axios.get(baseURL + filename + '.json.gz', { responseType: 'arraybuffer' })
       if (compressedResponse.status < 200 && compressedResponse.status > 300) {
         return null
       }
       const compressed = new Uint8Array(compressedResponse.data)
-      loader.data[filename] = JSON.parse(strFromU8(decompressSync(compressed)))
+      data = JSON.parse(strFromU8(decompressSync(compressed)))
+      await set(filename, data, customStore)
+      loader.data[filename] = data
     }
-    return loader.data[filename]
-  }
-  
-  loader.hasData = function (filename: string) {
-    return !!loader.data[filename]
+    return data
   }
   
   return loader
