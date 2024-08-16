@@ -9234,7 +9234,7 @@ const $1 = {
     align: "left",
     baseline: "top"
   },
-  designationLimit: 2.5,
+  designationLimit: 4,
   // Show only names for stars brighter than nameLimit
   propername: !1,
   // Show proper name (if present)
@@ -9451,9 +9451,9 @@ const lg = "skymaps-js-db", cg = "skymaps-js-data", us = bc(lg, cg), fg = functi
       if (i.status < 200 && i.status > 300)
         return null;
       const a = new Uint8Array(i.data);
-      r = JSON.parse(Hc(Bc(a))), await sg(e, r, us), n.data[e] = r;
+      r = JSON.parse(Hc(Bc(a))), await sg(e, r, us);
     }
-    return r;
+    return n.data[e] = r, r;
   }, n;
 }, k = Math.PI / 180;
 var Ue = {
