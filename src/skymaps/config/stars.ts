@@ -14,7 +14,7 @@ export const starsConfig: StarsConfig = {
     align: 'left',
     baseline: 'top'
   },
-  designationLimit: 2.5,  // Show only names for stars brighter than nameLimit
+  designationLimit: 4,  // Show only names for stars brighter than nameLimit
   propername: false,   // Show proper name (if present)
   propernameType: 'name', // Field in starnames.json that contains proper name; may vary with culture setting
   propernameStyle: {
