@@ -27,8 +27,9 @@ const makeDataLoader = function (baseURL: string): DataLoader {
       const compressed = new Uint8Array(compressedResponse.data)
       data = JSON.parse(strFromU8(decompressSync(compressed)))
       await set(filename, data, customStore)
-      loader.data[filename] = data
     }
+    // @ts-ignore
+    loader.data[filename] = data
     return data
   }
   
