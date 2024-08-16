@@ -201,6 +201,7 @@ export function drawStars (sm: Skymaps) {
         sm.ctx!.closePath()
         sm.ctx!.fill()
 
+        // @ts-ignore
         if (sm.dataLoader.data['starnames']) {
           if (sm.config.stars.designation && props.mag <= sm.config.stars.designationLimit * sm.drawParams.adapt) {
             setTextStyle(sm, sm.config.stars.designationStyle)
