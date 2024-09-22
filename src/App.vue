@@ -1,10 +1,11 @@
 <template>
-  <Skymaps ref="skymaps" style="height: calc(100% - 10rem); width: 100%;" @ready="applyConfig" />
-  <div>
-    <!--    <input type="checkbox" v-model="config.background.ou"-->
-  </div>
-  <div>
+  <Skymaps style="height: calc(100% - 10rem); width: 100%;" @ready="applyConfig" />
+  <div style="display: flex; width: 100%;">
     <button @click="setCenterHD5980">set center now HD 5980 la silla</button>
+    <div style="flex-grow: 1">
+      <input type="range" id="slide" name="slide" min="-2" max="2" v-model="slide" step="0.00001" style="width: 40%;" />
+    </div>
+
   </div>
   <div>
     <button @click="setLocation0">set loc [0,0]</button>
@@ -39,16 +40,18 @@
 </template>
 
 <script setup lang="ts">
-  import { ref } from 'vue'
+  import { ref, watch } from 'vue'
   import { lines } from './lines'
   import Skymaps from './skymaps/Skymaps.vue'
   import { defaultConfig } from './skymaps/config'
 
   const config = ref(defaultConfig)
   const skymaps = ref<Skymaps | null>(null)
+  const slide = ref(0)
 
   function applyConfig ($event) {
     skymaps.value = $event
+    skymaps.value.setDate(new Date())
   }
 
   function setCenterHD5980 () {
@@ -57,6 +60,10 @@
     skymaps.value.addCustomPoints([{ name: 'HD 5980', coordinates: HD5980 }])
     skymaps.value.zoomTo(2000)
   }
+
+  watch(slide, () => {
+    skymaps.value.setDate(new Date(skymaps.value.date.getTime() + slide.value * 86400 * 1000))
+  })
 
   function setLocation0 () {
     skymaps.value.setLocation({ latitude: 0, longitude: 0 }, new Date())

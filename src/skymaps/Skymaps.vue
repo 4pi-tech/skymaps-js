@@ -1,5 +1,11 @@
 <template>
-  <div id="onekiloparsec-skymaps-js"></div>
+  <div style="position: relative;">
+    <div id="onekiloparsec-skymaps-js" style="width: 100%; height: 100%;"></div>
+    <div v-if="showCardinals" class="cardinal horizontal" style="top: -1px;">N</div>
+    <div v-if="showCardinals" class="cardinal horizontal" style="bottom: -1px; margin-top: auto;">S</div>
+    <div v-if="showCardinals" class="cardinal vertical" style="left: -1px;">E</div>
+    <div v-if="showCardinals" class="cardinal vertical" style="right: -1px;">W</div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -49,110 +55,111 @@
 
   const skymaps = makeInitialSkymaps()
   const emit = defineEmits(['starting', 'ready'])
+  withDefaults(defineProps<{ showCardinals?: boolean }>(), { showCardinals: true })
 
   skymaps.updateConfig = async function (partialConfig: any) {
-    skymaps.config = getMergedConfig(skymaps.config, partialConfig)
+    this.config = getMergedConfig(this.config, partialConfig)
     if ('projection' in partialConfig) {
-      updateProjection(skymaps)
+      updateProjection(this)
     }
     if ('transform' in partialConfig) {
-      updateTransformation(skymaps)
+      updateTransformation(this)
     }
     if ('projection' in partialConfig || 'transform' in partialConfig) {
-      rescaleGeo(skymaps)
-      updateInteraction(skymaps)
-      await prepareDrawing(skymaps)
-      resizeCanvas(skymaps)
+      rescaleGeo(this)
+      updateInteraction(this)
+      await prepareDrawing(this)
+      resizeCanvas(this)
     } else {
-      await prepareDrawing(skymaps)
+      await prepareDrawing(this)
     }
   }
 
   skymaps.updateSizes = function () {
-    resizeCanvas(skymaps)
-    rescaleGeo(skymaps)
+    resizeCanvas(this)
+    rescaleGeo(this)
   }
 
   skymaps.redraw = function () {
-    clearCanvas(skymaps)
-    refreshDrawParams(skymaps)
+    clearCanvas(this)
+    refreshDrawParams(this)
 
-    drawBackground(skymaps)
+    drawBackground(this)
     if (skymaps.config.mw.show) {
-      drawMilkyWay(skymaps)
+      drawMilkyWay(this)
     }
     if (skymaps.config.lines.graticule.show) {
-      drawGraticule(skymaps)
+      drawGraticule(this)
     }
-    drawPlaneLines(skymaps)
+    drawPlaneLines(this)
     if (skymaps.config.constellations.bounds) {
-      drawConstellationBorders(skymaps)
+      drawConstellationBorders(this)
     }
     if (skymaps.config.constellations.lines) {
-      drawConstellationLines(skymaps)
+      drawConstellationLines(this)
     }
     if (skymaps.config.constellations.names) {
-      drawConstellationNames(skymaps)
+      drawConstellationNames(this)
     }
     if (skymaps.config.stars.show) {
-      drawStars(skymaps)
+      drawStars(this)
     }
     if (skymaps.config.dsos.show) {
-      drawDSOs(skymaps)
+      drawDSOs(this)
     }
     if (skymaps.config.planets.show) {
-      drawPlanets(skymaps)
+      drawPlanets(this)
     }
-    drawCustomPoints(skymaps)
-    drawCustomLines(skymaps)
+    drawCustomPoints(this)
+    drawCustomLines(this)
     if (skymaps.config.horizon.show) {
-      drawHorizon(skymaps)
+      drawHorizon(this)
     }
     if (skymaps.config.daylight.show) {
-      drawDaylight(skymaps)
+      drawDaylight(this)
     }
-    drawOutline(skymaps)
+    drawOutline(this)
   }
 
   skymaps.zoomBy = function (factor: number) {
     if (!factor || factor === 1) {
       return
     }
-    zoomToScale(skymaps, this.mapGeoProjection.scale() * factor)
+    zoomToScale(this, this.mapGeoProjection.scale() * factor)
   }
 
   skymaps.zoomTo = function (scale: number, animate: boolean = false) {
-    zoomToScale(skymaps, scale, animate)
+    zoomToScale(this, scale, animate)
   }
 
   skymaps.setDate = function (date: Date, animate: boolean = false) {
-    skymaps.date = date
-    if (skymaps.config.follow === 'zenith') {
-      const zenith = getZenith(skymaps.date, skymaps.location, skymaps.config.transform)
-      rotate(skymaps, { center: zenith, animate: animate })
+    this.date = date
+    if (this.config.follow === 'zenith') {
+      const zenith = getZenith(this.date, this.location, this.config.transform)
+      rotate(this, { center: zenith, animate: animate })
     } else {
-      skymaps.redraw()
+      this.redraw()
     }
   }
 
   skymaps.setLocation = function (location: GeographicLocation, date?: Date, animate: boolean = false) {
-    skymaps.location = location || { latitude: 0, longitude: 0 }
-    skymaps.date = date || skymaps.date
+    this.location = location || { latitude: 0, longitude: 0 }
+    this.date = date || this.date
     if (skymaps.config.follow === 'zenith') {
-      const zenith = getZenith(skymaps.date, skymaps.location, skymaps.config.transform)
-      rotate(skymaps, { center: zenith, animate })
+      const zenith = getZenith(this.date, this.location, this.config.transform)
+      rotate(this, { center: zenith, animate })
     } else {
-      skymaps.redraw()
+      this.redraw()
     }
   }
 
   skymaps.centerCoordinates = function (equCoords: EquatorialCoordinates, animate: boolean = false) {
-    const direction = getDirectionForEquatorialCoordinates(equCoords, skymaps.config.transform)
-    rotate(skymaps, { center: direction, animate })
+    const direction = getDirectionForEquatorialCoordinates(equCoords, this.config.transform)
+    rotate(this, { center: direction, animate })
   }
 
   skymaps.addCustomPoints = function (points: CustomPoint[]) {
-    skymaps.customData.points.features.push(...points.map(p => {
+    this.customData.points.features.push(...points.map(p => {
       return {
         type: 'Feature',
         id: p.name,
@@ -166,7 +173,7 @@
           coordinates: transformCoordinates(
             'Point',
             getEquatorialShiftedDegreesFromEquatorial(p.coordinates),
-            skymaps.config.transform
+            this.config.transform
           )
         }
       }
@@ -174,11 +181,11 @@
   }
 
   skymaps.clearCustomPoints = function () {
-    skymaps.customData.points.features = []
+    this.customData.points.features = []
   }
 
   skymaps.addCustomLines = function (lines: CustomLine[]) {
-    skymaps.customData.lines.features.push(...lines.map(l => {
+    this.customData.lines.features.push(...lines.map(l => {
       return {
         type: 'Feature',
         id: l.name,
@@ -189,7 +196,7 @@
               coordinates: transformCoordinates(
                 'Point',
                 getEquatorialShiftedDegreesFromEquatorial(label.coordinates),
-                skymaps.config.transform
+                this.config.transform
               )
             }
           }),
@@ -201,7 +208,7 @@
             transformCoordinates(
               'MultiLineString',
               l.coordinatesList.map(getEquatorialShiftedDegreesFromEquatorial),
-              skymaps.config.transform
+              this.config.transform
             )
           ]
         }
@@ -210,11 +217,11 @@
   }
 
   skymaps.clearCustomLines = function () {
-    skymaps.customData.lines.features = []
+    this.customData.lines.features = []
   }
 
   skymaps.clearAllCustomData = function () {
-    skymaps.customData = EMPTY_CUSTOM_DATA
+    this.customData = EMPTY_CUSTOM_DATA
   }
 
   onMounted(async () => {
@@ -242,3 +249,29 @@
     emit('ready', skymaps)
   })
 </script>
+
+<style scoped>
+  .cardinal {
+    position: absolute;
+    background-color: rgba(249, 249, 249, 0.3);
+    font-size: small;
+    padding: 0.1rem;
+    width: 100%;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: bold;
+    text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  }
+
+  .horizontal {
+    height: 1rem;
+    line-height: 1rem;
+    text-align: center;
+  }
+
+  .vertical {
+    width: 1rem;
+    text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+</style>
