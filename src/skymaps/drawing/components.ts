@@ -17,6 +17,7 @@ import {
   dsoDisplay,
   dsoName,
   dsoSymbol,
+  getPlanet,
   gridOrientation,
   planetSize,
   planetSymbol,
@@ -27,27 +28,26 @@ import {
   starColor,
   starDesignation,
   starPropername,
-  starSize,
-  getPlanet
+  starSize
 } from './helpers'
 
 function drawOutlineOrBackground (sm: Skymaps, stroke: boolean) {
   sm.ctx!.save()
   const currentRotation = sm.mapGeoProjection.rotate()
-
+  
   sm.mapGeoProjection.rotate([0, 0, 0])
   setStyle(sm, sm.config.background)
   sm.container
     .selectAll(sm.parentElement + ' .outline')
     .attr('d', sm.map)
-
+  
   if (stroke) {
     sm.ctx!.globalAlpha = 1
     sm.ctx!.stroke()
   } else {
     sm.ctx!.fill()
   }
-
+  
   sm.mapGeoProjection.rotate(currentRotation)
   sm.ctx!.restore()
 }
@@ -79,7 +79,7 @@ export function drawPlaneLines (sm: Skymaps) {
 
 export function drawGraticule (sm: Skymaps) {
   sm.ctx?.save()
-
+  
   if ('lon' in sm.config.lines.graticule) {
     setTextStyle(sm, sm.config.lines.graticule.lon)
     sm.container
@@ -93,7 +93,7 @@ export function drawGraticule (sm: Skymaps) {
         }
       })
   }
-
+  
   if ('lat' in sm.config.lines.graticule) {
     setTextStyle(sm, sm.config.lines.graticule.lat)
     sm.container
@@ -107,7 +107,7 @@ export function drawGraticule (sm: Skymaps) {
         }
       })
   }
-
+  
   sm.ctx?.restore()
 }
 
@@ -122,7 +122,7 @@ export function drawMilkyWay (sm: Skymaps) {
       sm.map(d)
       sm.ctx!.fill()
     })
-
+  
   // paint mw-outside in background color
   if (sm.config.transform !== 'supergalactic' && sm.config.background.opacity > 0.95)
     sm.container
@@ -132,13 +132,13 @@ export function drawMilkyWay (sm: Skymaps) {
         sm.map(d)
         sm.ctx!.fill()
       })
-
+  
   sm.ctx?.restore()
 }
 
 export function drawConstellationBorders (sm: Skymaps) {
   sm.ctx?.save()
-
+  
   sm.container
     .selectAll(sm.parentElement + ' .boundaryline')
     .each(function (d: Feature) {
@@ -146,16 +146,16 @@ export function drawConstellationBorders (sm: Skymaps) {
       sm.map(d)
       sm.ctx!.stroke()
     })
-
+  
   sm.ctx!.setLineDash([])
   sm.ctx?.restore()
-
+  
   drawOutline(sm)
 }
 
 export function drawConstellationLines (sm: Skymaps) {
   sm.ctx?.save()
-
+  
   sm.container
     .selectAll(sm.parentElement + ' .constline')
     .each(function (d: Feature) {
@@ -165,7 +165,7 @@ export function drawConstellationLines (sm: Skymaps) {
       sm.ctx!.stroke()
     })
   sm.ctx?.restore()
-
+  
   drawOutline(sm)
 }
 
@@ -181,7 +181,7 @@ export function drawConstellationNames (sm: Skymaps) {
         sm.ctx!.fillText(constName(sm, d), pt[0], pt[1])
       }
     })
-
+  
   sm.ctx?.restore()
 }
 
@@ -190,39 +190,41 @@ export function drawStars (sm: Skymaps) {
   setStyle(sm, sm.config.stars.style)
   sm.container
     .selectAll(sm.parentElement + ' .star')
+    .filter(function (d: Feature) {
+      const props = d.properties as FeatureStarProperties
+      return clip(sm, d.geometry.coordinates) && props.mag <= sm.config.stars.limit
+    })
     .each(function (d: Feature) {
       const props = d.properties as FeatureStarProperties
-      if (clip(sm, d.geometry.coordinates) && props.mag <= sm.config.stars.limit) {
-        const pt = sm.mapGeoProjection(d.geometry.coordinates)
-        const r = starSize(sm, props)
-        sm.ctx!.fillStyle = starColor(sm, props)
-        sm.ctx!.beginPath()
-        sm.ctx!.arc(pt[0], pt[1], r, 0, 2 * Math.PI)
-        sm.ctx!.closePath()
-        sm.ctx!.fill()
-
-        // @ts-ignore
-        if (sm.dataLoader.data['starnames']) {
-          if (sm.config.stars.designation && props.mag <= sm.config.stars.designationLimit * sm.drawParams.adapt) {
-            setTextStyle(sm, sm.config.stars.designationStyle)
-            // @ts-ignore
-            sm.ctx!.fillText(starDesignation(sm, d.id), pt[0] + r, pt[1])
-          }
-          if (sm.config.stars.propername && props.mag <= sm.config.stars.propernameLimit * sm.drawParams.adapt) {
-            setTextStyle(sm, sm.config.stars.propernameStyle)
-            // @ts-ignore
-            sm.ctx!.fillText(starPropername(sm, d.id), pt[0] - r, pt[1])
-          }
+      const pt = sm.mapGeoProjection(d.geometry.coordinates)
+      const r = starSize(sm, props)
+      sm.ctx!.fillStyle = starColor(sm, props)
+      sm.ctx!.beginPath()
+      sm.ctx!.arc(pt[0], pt[1], r, 0, 2 * Math.PI)
+      sm.ctx!.closePath()
+      sm.ctx!.fill()
+      
+      // @ts-ignore
+      if (sm.dataLoader.data['starnames']) {
+        if (sm.config.stars.designation && props.mag <= sm.config.stars.designationLimit * sm.drawParams.adapt) {
+          setTextStyle(sm, sm.config.stars.designationStyle)
+          // @ts-ignore
+          sm.ctx!.fillText(starDesignation(sm, d.id), pt[0] + r, pt[1])
+        }
+        if (sm.config.stars.propername && props.mag <= sm.config.stars.propernameLimit * sm.drawParams.adapt) {
+          setTextStyle(sm, sm.config.stars.propernameStyle)
+          // @ts-ignore
+          sm.ctx!.fillText(starPropername(sm, d.id), pt[0] - r, pt[1])
         }
       }
     })
-
+  
   sm.ctx?.restore()
 }
 
 export function drawDSOs (sm: Skymaps) {
   sm.ctx?.save()
-
+  
   sm.container
     .selectAll(sm.parentElement + ' .dso')
     .each(function (d: Feature) {
@@ -237,7 +239,7 @@ export function drawDSOs (sm: Skymaps) {
         } else {
           sm.ctx!.fill()
         }
-
+        
         if (sm.config.dsos.names && dsoDisplay(sm, props, sm.config.dsos.nameLimit * sm.drawParams.adapt)) {
           setTextStyle(sm, sm.config.dsos.nameStyle)
           if (sm.config.dsos.colors) {
@@ -247,14 +249,14 @@ export function drawDSOs (sm: Skymaps) {
         }
       }
     })
-
+  
   sm.ctx?.restore()
 }
 
 export function drawPlanets (sm: Skymaps) {
   const dt = sm.date
   const o = sm.dataLoader.origin!(dt).spherical()
-
+  
   sm.ctx?.save()
   sm.container
     .selectAll(sm.parentElement + ' .planet')
@@ -299,7 +301,7 @@ export function drawPlanets (sm: Skymaps) {
         }
       }
     })
-
+  
   sm.ctx?.restore()
 }
 
@@ -308,7 +310,7 @@ export function drawHorizon (sm: Skymaps) {
     const nadir = getNadir(getZenith(sm.date, sm.location, sm.config.transform))
     // @ts-ignore
     sm.drawComponents.horizon.origin(nadir)
-
+    
     sm.ctx!.save()
     setStyle(sm, sm.config.horizon)
     sm.container
@@ -332,17 +334,17 @@ export function drawDaylight (sm: Skymaps) {
       let solpos = sol.ephemeris.pos
       let dist = d3.geo.distance(up, solpos)
       let pt = sm.mapGeoProjection(solpos)
-
+      
       // @ts-ignore
       sm.drawComponents.daylight.origin(solpos)
-
+      
       sm.ctx!.save()
       setSkyStyle(sm, dist, pt)
       sm.container
         .selectAll(sm.parentElement + ' .daylight')
         .datum(sm.drawComponents.daylight)
         .attr('d', sm.map)
-
+      
       sm.ctx!.fill()
       sm.ctx!.fillStyle = '#fff'
       if (clip(sm, solpos)) {

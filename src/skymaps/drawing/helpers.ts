@@ -6,8 +6,26 @@ import { Config, Feature, FeatureDSOProperties, FeatureStarProperties, Skymaps }
 import { makeSymbol } from './symbols'
 import * as constants from '../constants'
 
+const d3_radians = Math.PI / 180
+
+function slightlyFasterDistance (a: number[], b: number[]) {
+  var Δλ = (b[0] - a[0]) * d3_radians
+  var φ0 = a[1] * d3_radians, φ1 = b[1] * d3_radians
+  
+  var sinΔλ = Math.sin(Δλ), cosΔλ = Math.cos(Δλ)
+  var sinφ0 = Math.sin(φ0), cosφ0 = Math.cos(φ0)
+  var sinφ1 = Math.sin(φ1), cosφ1 = Math.cos(φ1)
+  
+  // Precompute terms
+  var term1 = cosφ1 * sinΔλ
+  var term2 = cosφ0 * sinφ1 - sinφ0 * cosφ1 * cosΔλ
+
+  // Return final result
+  return Math.atan2(Math.sqrt(term1 * term1 + term2 * term2), sinφ0 * sinφ1 + cosφ0 * cosφ1 * cosΔλ)
+}
+
 export function clip (sm: Skymaps, coords: any) {
-  return sm.projection!.clip && d3.geo.distance(sm.config.center, coords) > Math.PI / 2 ? 0 : 1
+  return sm.projection!.clip && slightlyFasterDistance(sm.config.center, coords) > Math.PI / 2 ? 0 : 1
 }
 
 export function setStyle (sm: Skymaps, s: any) {
@@ -53,13 +71,13 @@ export function setSkyStyle (sm: Skymaps, dist: number, pt: [number, number]) {
   var factor, color1, color2, color3,
     upper = 1.36,
     lower = 1.885
-
+  
   if (dist > lower) {
     sm.ctx!.fillStyle = 'transparent'
     sm.ctx!.globalAlpha = 0
     return
   }
-
+  
   if (dist <= upper) {
     color1 = '#daf1fa'
     color2 = '#93d7f0'
@@ -252,11 +270,11 @@ function getLine (type: string, loc, orient, transform: string) {
     tp = type,
     res = [],
     lr = loc
-
+  
   if (transform === 'equatorial' && tp === 'lon') {
     tp = 'ra'
   }
-
+  
   if (tp === 'ra') {
     min = 0
     max = 23
@@ -270,7 +288,7 @@ function getLine (type: string, loc, orient, transform: string) {
     max = 80
     step = 10
   }
-
+  
   for (var i = min; i <= max; i += step) {
     var o = orient
     if (tp === 'lat') {
@@ -288,7 +306,7 @@ function getLine (type: string, loc, orient, transform: string) {
       coord = [i, lr]
       val = i.toString() + '\u00b0'
     }
-
+    
     res.push({ coordinates: coord, value: val, orientation: o })
   }
   return res
@@ -299,10 +317,10 @@ export function getPlanet (sm: Skymaps, id: string, dt: Date) {
   if (!sm.dataLoader.origin) {
     return
   }
-
+  
   var o = sm.dataLoader.origin(dt).spherical()
   let res = undefined
-
+  
   sm.container.selectAll('.planet').each(function (d: Feature) {
     // @ts-ignore
     if (id === d.id() || id === d.id) {
@@ -310,6 +328,6 @@ export function getPlanet (sm: Skymaps, id: string, dt: Date) {
       res = d(dt).equatorial(o)
     }
   })
-
+  
   return res
 }
