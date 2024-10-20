@@ -9,17 +9,17 @@ import { RotationUpdatedConfig, Skymaps } from './types'
 
 function makeGeoProjection (projectionKey: string, projectionArg: number | null) {
   let raw: any, forward: any
-
+  
   if (projectionArg !== null) {
     raw = d3.geo[projectionKey].raw(projectionArg)
   } else {
     raw = d3.geo[projectionKey].raw
   }
-
+  
   forward = function (lambda: number, phi: number) {
     return raw(-lambda, phi)
   }
-
+  
   forward.invert = function (x: number, y: number) {
     try {
       const coords = raw.invert(x, y)
@@ -29,7 +29,7 @@ function makeGeoProjection (projectionKey: string, projectionArg: number | null)
       console.log(e)
     }
   }
-
+  
   return d3.geo.projection(forward)
 }
 
@@ -53,7 +53,7 @@ export function updateInteraction (sm: Skymaps) {
 
 export function updateProjection (sm: Skymaps) {
   sm.projection = constants.PROJECTIONS[sm.config.projection]
-  sm.mapGeoProjection = makeGeoProjection(sm.config.projection, sm.projection.arg).rotate([ 0, 0, 0 ])
+  sm.mapGeoProjection = makeGeoProjection(sm.config.projection, sm.projection.arg).rotate([0, 0, 0])
   sm.map = d3.geo.path().projection(sm.mapGeoProjection).context(sm.ctx)
   sm.geoZoom = d3.geo.zoom().projection(sm.mapGeoProjection).on('zoom.redraw', sm.redraw)
 }
@@ -75,18 +75,18 @@ export function resizeCanvas (sm: Skymaps) {
   if (!parent) {
     throw new Error(`A parent could not be find with ID ${sm.config.container}.`)
   }
-
+  
   const { height, width } = parent!.getBoundingClientRect()
   sm.setup.container.w = width
   sm.setup.container.h = height // Math.round(width / ratio)
   sm.setup.canvas.w = width + (sm.config.background.thickness || 1.5)
   sm.setup.canvas.h = height + (sm.config.background.thickness || 1.5)
-
+  
   sm.setup.canvas.top = sm.config.keepOnTop ? 0 : Math.max(0, (height - Math.max(height, width)) / 2)
   sm.setup.canvas.left = 0 //Math.max(0, (width - height * ratio) / 2)
-
+  
   sm.setup.pixelRatio = window.devicePixelRatio || 1
-
+  
   sm.canvas
     .style('top', sm.setup.canvas.top + 'px')
     .style('left', sm.setup.canvas.left + 'px')
@@ -94,20 +94,20 @@ export function resizeCanvas (sm: Skymaps) {
     .style('height', sm.setup.canvas.h + 'px')
     .attr('width', sm.setup.canvas.w * sm.setup.pixelRatio)
     .attr('height', sm.setup.canvas.h * sm.setup.pixelRatio)
-
+  
   sm.ctx!.setTransform(sm.setup.pixelRatio, 0, 0, sm.setup.pixelRatio, 0, 0)
 }
 
 export function rescaleGeo (sm: Skymaps) {
   sm.setup.scale = (sm.projection ? sm.projection!.scale : 1) * sm.setup.container.w / 1024
-
+  
   sm.mapGeoProjection
-    .translate([ sm.setup.canvas.w / 2, sm.setup.canvas.h / 2 ])
+    .translate([sm.setup.canvas.w / 2, sm.setup.canvas.h / 2])
     .scale(sm.setup.scale * sm.setup.zoom.level)
     .clipAngle(sm.projection!.clip ? 90 : null)
-
+  
   sm.geoZoom
-    .scaleExtent([ sm.setup.scale * 0.5, sm.setup.scale * sm.setup.zoom.extent ])
+    .scaleExtent([sm.setup.scale * 0.5, sm.setup.scale * sm.setup.zoom.extent])
     .scale(sm.setup.scale * sm.setup.zoom.level)
 }
 
@@ -132,22 +132,22 @@ export function rotate (sm: Skymaps) {
   // Applying newConfig on top of existing one.
   // sm.config = { ...sm.config, ...newConfig }
   const d = expRound(d3.geo.distance(originalCenter, sm.config.center), 2)
-  const o = d3.geo.distance([ originalCenter[2], 0 ], [ sm.config.center![2], 0 ])
-
+  const o = d3.geo.distance([originalCenter[2], 0], [sm.config.center![2], 0])
+  
   if ((d < constants.ANIMDISTANCE && o < constants.ANIMDISTANCE) || !sm.config.animate) {
     const rotation = getAngles(sm.config.center)
     sm.mapGeoProjection.rotate(rotation)
     sm.redraw()
     return 0
   }
-
+  
   let interval = constants.ANIMINTERVAL_R
   let cTween: any = null
   let zTween: any = null
   let oTween: any = null
-
+  
   const scale = sm.projection!.scale * sm.setup.container.w / 1024
-
+  
   // Zoom interpolator
   if (originalScale > scale * constants.ANIMSCALE) {
     zTween = d3.interpolateNumber(originalScale, scale)
@@ -170,9 +170,9 @@ export function rotate (sm: Skymaps) {
   } else {
     cTween = d3.geo.interpolate(originalCenter, sm.config.center)
   }
-
+  
   interval = (d !== 0) ? interval * d : interval * o // duration scaled by ang. distance
-
+  
   d3.select({})
     .transition()
     .duration(interval)
@@ -200,9 +200,9 @@ export function rotate (sm: Skymaps) {
   // It draws a second time at the end, which makes line more fat
   // It triggers some error in the console, as if a call to a Tweens was going beyond index
   // It prevents (maybe because of the error just above) the next animation!
-
+  
   sm.config.orientationfixed = oof
-
+  
   return interval
 }
 
@@ -210,14 +210,14 @@ export function zoomToScale (sm: Skymaps, scale: number, animate?: boolean) {
   const ext = sm.geoZoom.scaleExtent()
   const sc0 = sm.mapGeoProjection.scale()
   const sc1 = Math.min(Math.max(ext[0], scale), ext[1])
-
+  
   if (!sm.config.animate && !animate) {
     sm.mapGeoProjection.scale(sc1)
     sm.geoZoom.scale(sc1)
     sm.redraw()
     return 0
   }
-
+  
   const interval = constants.ANIMINTERVAL_Z * Math.sqrt(Math.abs(1 - scale / sc0))
   var zTween = d3.interpolateNumber(sc0, sc1)
   d3.select({})
@@ -240,6 +240,6 @@ export function zoomToScale (sm: Skymaps, scale: number, animate?: boolean) {
   // It draws a second time at the end, which makes line more fat
   // It triggers some error in the console, as if a call to a Tweens was going beyond index
   // It prevents (maybe because of the error just above) the next animation!
-
+  
   return interval
 }
