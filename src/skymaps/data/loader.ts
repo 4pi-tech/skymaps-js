@@ -18,7 +18,13 @@ const makeDataLoader = function (baseURL: string): DataLoader {
   }
   
   loader.fetchData = async function (filename: string): Promise<GeoJsonData | undefined | null> {
-    let data = await get(filename, customStore)
+    let data = null
+    if (Object.keys(loader, filename)) {
+      data = loader.data[filename]
+    }
+    if (!data) {
+      data = await get(filename, customStore)
+    }
     if (!data) {
       const compressedResponse = await axios.get(baseURL + filename + '.json.gz', { responseType: 'arraybuffer' })
       if (compressedResponse.status < 200 && compressedResponse.status > 300) {
