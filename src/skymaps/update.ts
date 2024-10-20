@@ -118,19 +118,19 @@ export function resizeAndRedraw (sm: Skymaps) {
 }
 
 
-export function rotate (sm: Skymaps, newConfig: RotationUpdatedConfig) {
-  const originalCenter = sm.config.center || [ 0, 0, 0 ]
+export function rotate (sm: Skymaps) {
+  const originalCenter = sm.config.center || [0, 0, 0]
   const originalRotation = sm.mapGeoProjection.rotate()
   const originalScale = sm.mapGeoProjection.scale()
   const oof = sm.config.orientationfixed
-
-  let keep = false
-  if (expRound(originalRotation[1], 1) === -expRound(newConfig.center[1], 1)) {
-    keep = true // keep latitude fixed if equal
-  }
-
+  
+  let keep = true
+  // if (expRound(originalRotation[1], 1) === -expRound(newConfig.center[1], 1)) {
+  //   keep = true // keep latitude fixed if equal
+  // }
+  
   // Applying newConfig on top of existing one.
-  sm.config = { ...sm.config, ...newConfig }
+  // sm.config = { ...sm.config, ...newConfig }
   const d = expRound(d3.geo.distance(originalCenter, sm.config.center), 2)
   const o = d3.geo.distance([ originalCenter[2], 0 ], [ sm.config.center![2], 0 ])
 
