@@ -58,11 +58,16 @@ export function drawCustomPoints (sm: Skymaps) {
   const defaultCapsuleStyle = { fillStyle: 'white', strokeStyle: 'white' }
   const defaultTextStyle = { textAlign: 'center', fillStyle: 'black' }
   
+  const doClip = sm.projection!.clip
+  const [a0, a1] = sm.config.center
+  
   sm.ctx?.save()
   sm.container
     .selectAll(sm.parentElement + ' .custompoints')
     .each(function (d: Feature) {
-      if (clip(sm, d.geometry.coordinates)) {
+      const [b0, b1] = d.geometry.coordinates
+      
+      if (doClip && clip(a0, a1, b0, b1)) {
         const props = d.properties as FeatureCustomPointProperties
         const options = { ...defaultStyle, ...props.style }
         for (const key of Object.keys(options)) {
@@ -103,6 +108,9 @@ export function drawCustomLines (sm: Skymaps) {
   
   sm.ctx?.save()
   
+  const doClip = sm.projection!.clip
+  const [a0, a1] = sm.config.center
+  
   sm.container
     .selectAll(sm.parentElement + ' .customlines')
     .each(function (d: Feature) {
@@ -118,7 +126,8 @@ export function drawCustomLines (sm: Skymaps) {
       const geom = d.geometry as GeometryMultiLineString
       geom.coordinates.forEach((coords: number[][]) => {
         coords.forEach((c, index) => {
-          if (clip(sm, c)) {
+          const [b0, b1] = c
+          if (doClip && clip(a0, a1, b0, b1)) {
             const pt = sm.mapGeoProjection(c)
             if (index === 0) {
               sm.ctx!.moveTo(pt[0], pt[1])
@@ -142,7 +151,8 @@ export function drawCustomLines (sm: Skymaps) {
       const shift = -12
       
       props.labels.forEach(label => {
-        if (clip(sm, label.coordinates)) {
+        const [b0, b1] = label.coordinates
+        if (doClip && clip(a0, a1, b0, b1)) {
           const pt = sm.mapGeoProjection(label.coordinates)
           
           sm.ctx!.beginPath()
