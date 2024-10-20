@@ -1,3 +1,4 @@
+import debounce from 'lodash/debounce'
 // @ts-ignore
 import d3 from './libs/d3'
 import './libs/d3.geo.zoom'
@@ -46,7 +47,7 @@ export function updateInteraction (sm: Skymaps) {
   } else {
     sm.canvas.attr('style', 'cursor: default!important')
   }
-  d3.select(window).on('resize', () => resizeAndRedraw(sm))
+  d3.select(window).on('resize', debounce(() => resizeAndRedraw(sm), 1000))
 }
 
 
