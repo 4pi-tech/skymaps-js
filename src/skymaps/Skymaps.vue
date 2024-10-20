@@ -135,8 +135,8 @@
   skymaps.setDate = function (date: Date, animate: boolean = false) {
     this.date = date
     if (this.config.follow === 'zenith') {
-      const zenith = getZenith(this.date, this.location, this.config.transform)
-      rotate(this, { center: zenith, animate: animate })
+      this.config.center = getZenith(this.date, this.location, this.config.transform)
+      rotate(this)
     } else {
       this.redraw()
     }
@@ -145,17 +145,17 @@
   skymaps.setLocation = function (location: GeographicLocation, date?: Date, animate: boolean = false) {
     this.location = location || { latitude: 0, longitude: 0 }
     this.date = date || this.date
-    if (skymaps.config.follow === 'zenith') {
-      const zenith = getZenith(this.date, this.location, this.config.transform)
-      rotate(this, { center: zenith, animate })
+    if (this.config.follow === 'zenith') {
+      this.config.center = getZenith(this.date, this.location, this.config.transform)
+      rotate(this)
     } else {
       this.redraw()
     }
   }
 
   skymaps.centerCoordinates = function (equCoords: EquatorialCoordinates, animate: boolean = false) {
-    const direction = getDirectionForEquatorialCoordinates(equCoords, this.config.transform)
-    rotate(this, { center: direction, animate })
+    this.config.center = getDirectionForEquatorialCoordinates(equCoords, this.config.transform)
+    rotate(this)
   }
 
   skymaps.addCustomPoints = function (points: CustomPoint[]) {
