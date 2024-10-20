@@ -1,5 +1,6 @@
 <template>
   <Skymaps style="height: calc(100% - 10rem); width: 100%;" @ready="applyConfig" />
+<!--  <div style="height: calc(100% - 10rem); width: 100%;"></div>-->
   <div style="display: flex; width: 100%;">
     <button @click="setCenterHD5980">set center now HD 5980 la silla</button>
     <div style="flex-grow: 1">
