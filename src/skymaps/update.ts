@@ -177,7 +177,7 @@ export function rotate (sm: Skymaps, newConfig: RotationUpdatedConfig) {
     .transition()
     .duration(interval)
     .tween('center', function () {
-      return async function (t: any) {
+      return function (t: any) {
         var c = getAngles(cTween(t))
         c[2] = oTween(t)
         const z = t < 0.5 ? zTween(t) : zTween(1 - t)
