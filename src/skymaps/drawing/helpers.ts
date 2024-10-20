@@ -8,9 +8,9 @@ import * as constants from '../constants'
 
 const d3_radians = Math.PI / 180
 
-function slightlyFasterDistance (a: number[], b: number[]) {
-  var DeltaLambda = (b[0] - a[0]) * d3_radians
-  var Phi0 = a[1] * d3_radians, Phi1 = b[1] * d3_radians
+function slightlyFasterDistance (a0: number, a1: number, b0: number, b1) {
+  var DeltaLambda = (b0 - a0) * d3_radians
+  var Phi0 = a1 * d3_radians, Phi1 = b1 * d3_radians
   
   var sinDeltaLambda = Math.sin(DeltaLambda), cosDeltaLambda = Math.cos(DeltaLambda)
   var sinPhi0 = Math.sin(Phi0), cosPhi0 = Math.cos(Phi0)
@@ -19,13 +19,13 @@ function slightlyFasterDistance (a: number[], b: number[]) {
   // Precompute terms
   var term1 = cosPhi1 * sinDeltaLambda
   var term2 = cosPhi0 * sinPhi1 - sinPhi0 * cosPhi1 * cosDeltaLambda
-
+  
   // Return final result
   return Math.atan2(Math.sqrt(term1 * term1 + term2 * term2), sinPhi0 * sinPhi1 + cosPhi0 * cosPhi1 * cosDeltaLambda)
 }
 
-export function clip (sm: Skymaps, coords: any) {
-  return sm.projection!.clip && slightlyFasterDistance(sm.config.center, coords) > Math.PI / 2 ? 0 : 1
+export function clip (a0: number, a1: number, b0: number, b1: number) {
+  return slightlyFasterDistance(a0, a1, b0, b1) > Math.PI / 2 ? 0 : 1
 }
 
 export function setStyle (sm: Skymaps, s: any) {
