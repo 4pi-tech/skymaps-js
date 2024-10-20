@@ -41,7 +41,8 @@
     "aa-js": "^4.0.1",
     "axios": "^1.6.8",
     "fflate": "^0.8.2",
-    "idb-keyval": "^6.2.1"
+    "idb-keyval": "^6.2.1",
+    "lodash": "^4.17.21"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^4.4.0",
