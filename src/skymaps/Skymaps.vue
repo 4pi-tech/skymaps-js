@@ -58,108 +58,108 @@
   withDefaults(defineProps<{ showCardinals?: boolean }>(), { showCardinals: true })
 
   skymaps.updateConfig = async function (partialConfig: any) {
-    this.config = getMergedConfig(this.config, partialConfig)
+    skymaps.config = getMergedConfig(skymaps.config, partialConfig)
     if ('projection' in partialConfig) {
-      updateProjection(this)
+      updateProjection(skymaps)
     }
     if ('transform' in partialConfig) {
-      updateTransformation(this)
+      updateTransformation(skymaps)
     }
     if ('projection' in partialConfig || 'transform' in partialConfig) {
-      rescaleGeo(this)
-      updateInteraction(this)
-      await prepareDrawing(this)
-      resizeCanvas(this)
+      rescaleGeo(skymaps)
+      updateInteraction(skymaps)
+      await prepareDrawing(skymaps)
+      resizeCanvas(skymaps)
     } else {
-      await prepareDrawing(this)
+      await prepareDrawing(skymaps)
     }
   }
 
   skymaps.updateSizes = function () {
-    resizeCanvas(this)
-    rescaleGeo(this)
+    resizeCanvas(skymaps)
+    rescaleGeo(skymaps)
   }
 
   skymaps.redraw = function () {
-    clearCanvas(this)
-    refreshDrawParams(this)
+    clearCanvas(skymaps)
+    refreshDrawParams(skymaps)
 
-    drawBackground(this)
+    drawBackground(skymaps)
     if (skymaps.config.mw.show) {
-      drawMilkyWay(this)
+      drawMilkyWay(skymaps)
     }
     if (skymaps.config.lines.graticule.show) {
-      drawGraticule(this)
+      drawGraticule(skymaps)
     }
-    drawPlaneLines(this)
+    drawPlaneLines(skymaps)
     if (skymaps.config.constellations.bounds) {
-      drawConstellationBorders(this)
+      drawConstellationBorders(skymaps)
     }
     if (skymaps.config.constellations.lines) {
-      drawConstellationLines(this)
+      drawConstellationLines(skymaps)
     }
     if (skymaps.config.constellations.names) {
-      drawConstellationNames(this)
+      drawConstellationNames(skymaps)
     }
     if (skymaps.config.stars.show) {
-      drawStars(this)
+      drawStars(skymaps)
     }
     if (skymaps.config.dsos.show) {
-      drawDSOs(this)
+      drawDSOs(skymaps)
     }
     if (skymaps.config.planets.show) {
-      drawPlanets(this)
+      drawPlanets(skymaps)
     }
-    drawCustomPoints(this)
-    drawCustomLines(this)
+    drawCustomPoints(skymaps)
+    drawCustomLines(skymaps)
     if (skymaps.config.horizon.show) {
-      drawHorizon(this)
+      drawHorizon(skymaps)
     }
     if (skymaps.config.daylight.show) {
-      drawDaylight(this)
+      drawDaylight(skymaps)
     }
-    drawOutline(this)
+    drawOutline(skymaps)
   }
 
   skymaps.zoomBy = function (factor: number) {
     if (!factor || factor === 1) {
       return
     }
-    zoomToScale(this, this.mapGeoProjection.scale() * factor)
+    zoomToScale(skymaps, skymaps.mapGeoProjection.scale() * factor)
   }
 
   skymaps.zoomTo = function (scale: number, animate: boolean = false) {
-    zoomToScale(this, scale, animate)
+    zoomToScale(skymaps, scale, animate)
   }
 
   skymaps.setDate = function (date: Date, animate: boolean = false) {
-    this.date = date
-    if (this.config.follow === 'zenith') {
-      this.config.center = getZenith(this.date, this.location, this.config.transform)
-      rotate(this)
+    skymaps.date = date
+    if (skymaps.config.follow === 'zenith') {
+      skymaps.config.center = getZenith(skymaps.date, skymaps.location, skymaps.config.transform)
+      rotate(skymaps)
     } else {
-      this.redraw()
+      skymaps.redraw()
     }
   }
 
   skymaps.setLocation = function (location: GeographicLocation, date?: Date, animate: boolean = false) {
-    this.location = location || { latitude: 0, longitude: 0 }
-    this.date = date || this.date
-    if (this.config.follow === 'zenith') {
-      this.config.center = getZenith(this.date, this.location, this.config.transform)
-      rotate(this)
+    skymaps.location = location || { latitude: 0, longitude: 0 }
+    skymaps.date = date || skymaps.date
+    if (skymaps.config.follow === 'zenith') {
+      skymaps.config.center = getZenith(skymaps.date, skymaps.location, skymaps.config.transform)
+      rotate(skymaps)
     } else {
-      this.redraw()
+      skymaps.redraw()
     }
   }
 
   skymaps.centerCoordinates = function (equCoords: EquatorialCoordinates, animate: boolean = false) {
-    this.config.center = getDirectionForEquatorialCoordinates(equCoords, this.config.transform)
-    rotate(this)
+    skymaps.config.center = getDirectionForEquatorialCoordinates(equCoords, skymaps.config.transform)
+    rotate(skymaps)
   }
 
   skymaps.addCustomPoints = function (points: CustomPoint[]) {
-    this.customData.points.features.push(...points.map(p => {
+    skymaps.customData.points.features.push(...points.map(p => {
       return {
         type: 'Feature',
         id: p.name,
@@ -173,7 +173,7 @@
           coordinates: transformCoordinates(
             'Point',
             getEquatorialShiftedDegreesFromEquatorial(p.coordinates),
-            this.config.transform
+            skymaps.config.transform
           )
         }
       }
@@ -181,11 +181,11 @@
   }
 
   skymaps.clearCustomPoints = function () {
-    this.customData.points.features = []
+    skymaps.customData.points.features = []
   }
 
   skymaps.addCustomLines = function (lines: CustomLine[]) {
-    this.customData.lines.features.push(...lines.map(l => {
+    skymaps.customData.lines.features.push(...lines.map(l => {
       return {
         type: 'Feature',
         id: l.name,
@@ -196,7 +196,7 @@
               coordinates: transformCoordinates(
                 'Point',
                 getEquatorialShiftedDegreesFromEquatorial(label.coordinates),
-                this.config.transform
+                skymaps.config.transform
               )
             }
           }),
@@ -208,7 +208,7 @@
             transformCoordinates(
               'MultiLineString',
               l.coordinatesList.map(getEquatorialShiftedDegreesFromEquatorial),
-              this.config.transform
+              skymaps.config.transform
             )
           ]
         }
@@ -217,11 +217,11 @@
   }
 
   skymaps.clearCustomLines = function () {
-    this.customData.lines.features = []
+    skymaps.customData.lines.features = []
   }
 
   skymaps.clearAllCustomData = function () {
-    this.customData = EMPTY_CUSTOM_DATA
+    skymaps.customData = EMPTY_CUSTOM_DATA
   }
 
   onMounted(async () => {

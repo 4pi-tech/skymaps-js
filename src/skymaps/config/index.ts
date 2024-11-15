@@ -19,7 +19,7 @@ const defaultConfig: Config = {
   follow: 'zenith',   // on which coordinates to center the map, default: zenith, if location enabled, otherwise center
   orientationfixed: true,  // Keep orientation angle the same as center[2]
   adaptable: true,    // Sizes are increased with higher zoom-levels
-  interactive: false,  // Enable zooming and rotation with mousewheel and dragging
+  interactive: true,  // Enable zooming and rotation with mousewheel and dragging
   
   mw: milkyWayConfig,
   dsos: dsosConfig,
