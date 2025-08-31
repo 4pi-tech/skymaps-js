@@ -8,7 +8,7 @@ import * as constants from '../constants'
 
 const d3_radians = Math.PI / 180
 
-function slightlyFasterDistance (a0: number, a1: number, b0: number, b1) {
+function slightlyFasterDistance (a0: number, a1: number, b0: number, b1: number) {
   var DeltaLambda = (b0 - a0) * d3_radians
   var Phi0 = a1 * d3_radians, Phi1 = b1 * d3_radians
   
@@ -155,13 +155,199 @@ export function starSize (sm: Skymaps, props: FeatureStarProperties) {
   return Math.max(r, 0.1)
 }
 
+function hexToHsl (hex: string) {
+  hex = hex.replace(/^#/, '')
+  let r = parseInt(hex.substring(0, 2), 16) / 255
+  let g = parseInt(hex.substring(2, 4), 16) / 255
+  let b = parseInt(hex.substring(4, 6), 16) / 255
+  
+  let max = Math.max(r, g, b), min = Math.min(r, g, b)
+  let [h, s, l] = [(max + min) / 2, (max + min) / 2, (max + min) / 2]
+  
+  if (max === min) {
+    h = s = 0 // gray
+  } else {
+    let d = max - min
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min)
+    switch (max) {
+      case r:
+        h = (g - b) / d + (g < b ? 6 : 0)
+        break
+      case g:
+        h = (b - r) / d + 2
+        break
+      case b:
+        h = (r - g) / d + 4
+        break
+    }
+    h /= 6
+  }
+  return [h * 360, s * 100, l * 100]
+}
+
+function hslToHex (h: number, s: number, l: number) {
+  s /= 100
+  l /= 100
+  let c = (1 - Math.abs(2 * l - 1)) * s
+  let x = c * (1 - Math.abs(((h / 60) % 2) - 1))
+  let m = l - c / 2
+  let [r, g, b] = [0, 0, 0]
+  
+  if (h < 60) [r, g, b] = [c, x, 0]
+  else if (h < 120) [r, g, b] = [x, c, 0]
+  else if (h < 180) [r, g, b] = [0, c, x]
+  else if (h < 240) [r, g, b] = [0, x, c]
+  else if (h < 300) [r, g, b] = [x, 0, c]
+  else [r, g, b] = [c, 0, x]
+  
+  return (
+    '#' +
+    [r, g, b]
+      .map((n) => Math.round((n + m) * 255).toString(16).padStart(2, '0'))
+      .join('')
+  )
+}
+
+function darkenColorHsl (hex: string, amount = 20) {
+  let [h, s, l] = hexToHsl(hex)
+  l = Math.max(0, l - amount)
+  return hslToHex(h, s, l)
+}
+
+function invertColor (hex: string) {
+  hex = hex.replace(/^#/, '')
+  
+  if (hex.length === 3) {
+    hex = hex.split('').map(x => x + x).join('') // expand shorthand like #f00
+  }
+  
+  let r = 255 - parseInt(hex.substring(0, 2), 16)
+  let g = 255 - parseInt(hex.substring(2, 4), 16)
+  let b = 255 - parseInt(hex.substring(4, 6), 16)
+  
+  return (
+    '#' +
+    [r, g, b]
+      .map(x => x.toString(16).padStart(2, '0'))
+      .join('')
+  )
+}
+
+function invertHex (hex: string) {
+  hex = hex.replace(/^#/, '')
+  
+  if (hex.length === 3) {
+    hex = hex.split('').map(x => x + x).join('') // expand shorthand
+  }
+  
+  const r = 255 - parseInt(hex.substring(0, 2), 16)
+  const g = 255 - parseInt(hex.substring(2, 4), 16)
+  const b = 255 - parseInt(hex.substring(4, 6), 16)
+  
+  return (
+    '#' +
+    [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('')
+  )
+}
+
+function bestContrastColor (hex: string) {
+  hex = hex.replace(/^#/, '')
+  let r = parseInt(hex.substring(0, 2), 16)
+  let g = parseInt(hex.substring(2, 4), 16)
+  let b = parseInt(hex.substring(4, 6), 16)
+  
+  // Relative luminance (perceived brightness)
+  let luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255
+  
+  return luminance > 0.5 ? '#000000' : '#ffffff'
+}
+
+export function invertHexLight (hex: string, minLightness = 0.6) {
+  hex = hex.replace(/^#/, '')
+  if (hex.length === 3) {
+    hex = hex.split('').map(x => x + x).join('')
+  }
+  
+  let r = 255 - parseInt(hex.substring(0, 2), 16)
+  let g = 255 - parseInt(hex.substring(2, 4), 16)
+  let b = 255 - parseInt(hex.substring(4, 6), 16)
+  
+  // Convert to HSL
+  const toHsl = (r: number, g: number, b: number) => {
+    r /= 255
+    g /= 255
+    b /= 255
+    const max = Math.max(r, g, b), min = Math.min(r, g, b)
+    let [h, s, l] = [(max + min) / 2, (max + min) / 2, (max + min) / 2]
+    if (max === min) {
+      h = s = 0
+    } else {
+      const d = max - min
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min)
+      switch (max) {
+        case r:
+          h = (g - b) / d + (g < b ? 6 : 0)
+          break
+        case g:
+          h = (b - r) / d + 2
+          break
+        case b:
+          h = (r - g) / d + 4
+          break
+      }
+      h /= 6
+    }
+    return [h * 360, s, l]
+  }
+  
+  const toRgb = (h: number, s: number, l: number) => {
+    let r, g, b
+    h /= 360
+    if (s === 0) {
+      r = g = b = l // gray
+    } else {
+      const hue2rgb = (p: number, q: number, t: number) => {
+        if (t < 0) t += 1
+        if (t > 1) t -= 1
+        if (t < 1 / 6) return p + (q - p) * 6 * t
+        if (t < 1 / 2) return q
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6
+        return p
+      }
+      const q = l < 0.5 ? l * (1 + s) : l + s - l * s
+      const p = 2 * l - q
+      r = hue2rgb(p, q, h + 1 / 3)
+      g = hue2rgb(p, q, h)
+      b = hue2rgb(p, q, h - 1 / 3)
+    }
+    return [
+      Math.round(r * 255),
+      Math.round(g * 255),
+      Math.round(b * 255),
+    ]
+  }
+  
+  let [h, s, l] = toHsl(r, g, b)
+  
+  // Ensure minimum lightness
+  if (l < minLightness) l = minLightness;
+  
+  [r, g, b] = toRgb(h, s, l)
+  
+  return (
+    '#' +
+    [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('')
+  )
+}
+
+
 export function starColor (sm: Skymaps, props: FeatureStarProperties) {
   var bv = props.bv
   if (!sm.config.stars.colors || isNaN(bv)) {
     // @ts-ignore
     return sm.config.stars.style.fill
   }
-  return constants.BVCOLOR(bv)
+  return invertHexLight(constants.BVCOLOR(bv))
 }
 
 export function constName (sm: Skymaps, d: Feature) {
