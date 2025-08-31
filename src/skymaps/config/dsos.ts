@@ -1,7 +1,7 @@
 import { DSOSConfig } from '../types'
 
 export const dsosConfig: DSOSConfig = {
-  show: false,    // Show Deep Space Objects
+  show: true,    // Show Deep Space Objects
   limit: 5,      // Show only DSOs brighter than limit magnitude
   colors: true,  // Show DSOs in symbol colors if true, use style setting below if false
   style: { fill: '#cccccc', stroke: '#cccccc', width: 2, opacity: 1 }, // Default style for dsos

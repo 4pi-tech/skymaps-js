@@ -54,9 +54,13 @@ export function drawCustomPoints (sm: Skymaps) {
   const formattedPointData = transformData(sm.config.transform, sm.customData.points || [])
   prepareCustomDrawing(sm, '.cpoints', 'custompoints', formattedPointData)
   
-  const defaultStyle = { fillStyle: 'yellow', lineWidth: 3, strokeStyle: 'yellow' }
-  const defaultCapsuleStyle = { fillStyle: 'white', strokeStyle: 'white' }
-  const defaultTextStyle = { textAlign: 'center', fillStyle: 'black' }
+  const defaultStyle = { fillStyle: 'transparent', lineWidth: 1, strokeStyle: 'red' }
+  const defaultCapsuleStyle = { fillStyle: 'rgba(255, 255, 255, 0.7)', opacity: 0.5, strokeStyle: 'lightgray' }
+  const defaultTextStyle = {
+    textAlign: 'center',
+    fillStyle: 'black',
+    font: '15px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, serif',
+  }
   
   const doClip = sm.projection!.clip
   const [a0, a1] = sm.config.center
@@ -65,7 +69,7 @@ export function drawCustomPoints (sm: Skymaps) {
   sm.container
     .selectAll(sm.parentElement + ' .custompoints')
     .each(function (d: Feature) {
-      const [b0, b1] = d.geometry.coordinates
+      const [b0, b1] = d.geometry.coordinates as number[]
       
       if (doClip && clip(a0, a1, b0, b1)) {
         const props = d.properties as FeatureCustomPointProperties
@@ -76,21 +80,24 @@ export function drawCustomPoints (sm: Skymaps) {
         }
         const pt = sm.mapGeoProjection(d.geometry.coordinates)
         
+        const dim = props.dim || 6
+        
         sm.ctx!.beginPath()
-        sm.ctx!.arc(pt[0], pt[1], props.dim || 3, 0, 2 * Math.PI)
+        sm.ctx!.arc(pt[0], pt[1], dim, 0, 2 * Math.PI)
+        sm.ctx!.stroke()
         sm.ctx!.closePath()
         sm.ctx!.fill()
         
-        const shift = -12
-        
         sm.ctx!.beginPath()
-        sm.ctx!.moveTo(pt[0], pt[1])
-        sm.ctx!.lineTo(pt[0], pt[1] + shift)
+        sm.ctx!.moveTo(pt[0], pt[1] + dim)
+        sm.ctx!.lineTo(pt[0], pt[1] - dim)
+        sm.ctx!.moveTo(pt[0] - dim, pt[1])
+        sm.ctx!.lineTo(pt[0] + dim, pt[1])
         sm.ctx!.stroke()
         
-        const [w, h] = [sm.ctx!.measureText(props.name).width + 4, 14]
-        drawCapsule(sm.ctx!, pt[0] - w / 2 - 4, pt[1] + shift - 10, w + 8, h, 3, defaultCapsuleStyle)
-        drawCapsuleText(sm.ctx!, pt[0], pt[1] + h - 14 + shift, props.name, defaultTextStyle)
+        const [w, h] = [sm.ctx!.measureText(props.name).width, 20]
+        drawCapsule(sm.ctx!, pt[0] - w / 2, pt[1] - dim * 3 - 10, w, h, 3, defaultCapsuleStyle)
+        drawCapsuleText(sm.ctx!, pt[0], pt[1] + h - 19 - dim * 3, props.name, defaultTextStyle)
       }
     })
   

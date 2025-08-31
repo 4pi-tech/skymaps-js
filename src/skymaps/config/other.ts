@@ -1,7 +1,7 @@
 import { BackgroundConfig, DaylightConfig, HorizonConfig } from '../types'
 
 export const backgroundConfig: BackgroundConfig = {
-  fill: '#120450',
+  fill: '#ffffff',
   opacity: 1,
   stroke: '#120450', // Outline
   thickness: 1.5
@@ -9,10 +9,10 @@ export const backgroundConfig: BackgroundConfig = {
 
 export const horizonConfig: HorizonConfig = {
   show: true,
-  stroke: '#cccccc', // Line
+  stroke: '#111111', // Line
   width: 1.0,
   fill: '#000000', // Area below horizon
-  opacity: 0.4
+  opacity: 0.05
 }
 
 export const daylightConfig: DaylightConfig = {

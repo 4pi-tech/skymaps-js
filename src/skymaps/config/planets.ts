@@ -31,7 +31,7 @@ export const planetsConfig: PlanetsConfig = {
     baseline: 'middle'
   },
   symbolType: 'symbol',  // Type of planetary symbol to be displayed: 'symbol', 'letter' or 'disk'
-  names: false,  // Show name next to symbol
+  names: true,  // Show name next to symbol
   // Style options for planetary names
   nameStyle: {
     fill: '#cccccc',
