@@ -1,6 +1,6 @@
 <template>
-  <Skymaps style="height: calc(100% - 10rem); width: 100%;" @ready="applyConfig" />
-<!--  <div style="height: calc(100% - 10rem); width: 100%;"></div>-->
+  <!--  <div id="onekiloparsec-skymaps-js" style="width: 100%; height: 100%;"></div>-->
+  <div id="onekiloparsec-skymaps-js" style="height: calc(100% - 10rem); width: 100%;"></div>
   <div style="display: flex; width: 100%;">
     <button @click="setCenterHD5980">set center now HD 5980 la silla</button>
     <div style="flex-grow: 1">
@@ -41,90 +41,96 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, watch } from 'vue'
+  import { onMounted, ref, watch } from 'vue'
   import { lines } from './lines'
-  import Skymaps from './skymaps/Skymaps.vue'
+  import { useSkymaps } from './skymaps'
   import { defaultConfig } from './skymaps/config'
 
   const config = ref(defaultConfig)
-  const skymaps = ref<Skymaps | null>(null)
+  const skymaps = useSkymaps()
   const slide = ref(0)
 
-  function applyConfig ($event) {
-    skymaps.value = $event
-    skymaps.value.setDate(new Date())
-  }
+  onMounted(async () => {
+    await skymaps.start()
+    setCenterHD5980()
+  })
+
+
+  // function applyConfig ($event) {
+  //   skymaps = $event
+  //   skymaps.setDate(new Date())
+  // }
 
   function setCenterHD5980 () {
     const HD5980 = { rightAscension: 0.92822, declination: -72.3083 }
-    skymaps.value.centerCoordinates(HD5980)
-    skymaps.value.addCustomPoints([{ name: 'HD 5980', coordinates: HD5980 }])
-    skymaps.value.zoomTo(2000)
+    skymaps.centerCoordinates(HD5980)
+    skymaps.addCustomPoints([{ name: 'HD 5980', coordinates: HD5980 }])
+    skymaps.zoomTo(2000)
   }
 
   watch(slide, () => {
-    skymaps.value.setDate(new Date(skymaps.value.date.getTime() + slide.value * 86400 * 1000))
+    skymaps.setDate(new Date(skymaps.date.getTime() + slide.value * 86400 * 1000))
   })
 
   function setLocation0 () {
-    skymaps.value.setLocation({ latitude: 0, longitude: 0 }, new Date())
+    skymaps.setLocation({ latitude: 0, longitude: 0 }, new Date())
   }
 
   function setLocation1 () {
-    skymaps.value.setLocation({ latitude: 45.1822, longitude: 5.7269 }, new Date())
+    skymaps.setLocation({ latitude: 45.1822, longitude: 5.7269 }, new Date())
   }
 
   function setLocation2 () {
-    skymaps.value.setLocation({ latitude: -45.1822, longitude: 5.7269 }, new Date())
+    skymaps.setLocation({ latitude: -45.1822, longitude: 5.7269 }, new Date())
   }
 
   function setLocation3 () {
-    skymaps.value.setLocation({ latitude: 45.1822, longitude: -70.2334 }, new Date())
+    skymaps.setLocation({ latitude: 45.1822, longitude: -70.2334 }, new Date())
   }
 
   function setDayMinus () {
-    skymaps.value.setDate(new Date(skymaps.value.date.getTime() - 86400 * 1000))
+    skymaps.setDate(new Date(skymaps.date.getTime() - 86400 * 1000))
   }
 
   function setNow () {
-    skymaps.value.setDate(new Date())
+    skymaps.setDate(new Date())
   }
 
   function setDayPlus () {
-    skymaps.value.setDate(new Date(skymaps.value.date.getTime() + 86400 * 1000))
+    skymaps.setDate(new Date(skymaps.date.getTime() + 86400 * 1000))
   }
 
   function setZoomMinus () {
-    skymaps.value.zoomBy(0.8)
+    skymaps.zoomBy(0.8)
   }
 
   function setZoom () {
-    skymaps.value.zoomTo(2000)
+    skymaps.zoomTo(2000)
   }
 
   function setZoomPlus () {
-    skymaps.value.zoomBy(1.2)
+    skymaps.zoomBy(1.2)
   }
 
   function addPoint () {
     const coordinates = { rightAscension: Math.random() * 24, declination: (Math.random() - 0.5) * 60 }
-    skymaps.value.addCustomPoints([{ name: 'point', coordinates }])
-    skymaps.value.redraw()
+    skymaps.addCustomPoints([{ name: 'point', coordinates }])
+    skymaps.redraw()
   }
 
   function clearPoints () {
-    skymaps.value.clearCustomPoints()
-    skymaps.value.redraw()
+    skymaps.clearCustomPoints()
+    skymaps.redraw()
   }
 
   function clearLines () {
-    skymaps.value.clearCustomLines()
-    skymaps.value.redraw()
+    skymaps.clearCustomLines()
+    skymaps.redraw()
   }
 
   function addLine () {
     const coordinates = { rightAscension: Math.random() * 24, declination: (Math.random() - 0.5) * 60 }
-    skymaps.value.addCustomLines([
+    skymaps.addCustomLines([
       {
         name: 'line0',
         labels: [{ text: 'line0', coordinates: coordinates }],
@@ -135,33 +141,33 @@
         ]
       }
     ])
-    skymaps.value.redraw()
+    skymaps.redraw()
   }
 
   function addCometLines () {
-    skymaps.value.addCustomLines(lines)
-    skymaps.value.redraw()
+    skymaps.addCustomLines(lines)
+    skymaps.redraw()
   }
 
   const planetKeys = ['sol', 'mer', 'ven', 'ter', 'lun', 'mar', 'jup', 'sat', 'ura', 'nep', 'cer', 'plu']
 
   async function randomizePlanets () {
-    await skymaps.value.updateConfig({
+    await skymaps.updateConfig({
       planets: {
         which: planetKeys.filter(k => k === 'ter' || Math.random() > 0.4)
       }
     })
-    skymaps.value.redraw()
+    skymaps.redraw()
   }
 
   async function setProjectionAiry () {
-    await skymaps.value.updateConfig({ projection: 'airy' })
-    skymaps.value.redraw()
+    await skymaps.updateConfig({ projection: 'airy' })
+    skymaps.redraw()
   }
 
   async function setProjectionAitoff () {
-    await skymaps.value.updateConfig({ projection: 'aitoff' })
-    skymaps.value.redraw()
+    await skymaps.updateConfig({ projection: 'aitoff' })
+    skymaps.redraw()
   }
 </script>
 
