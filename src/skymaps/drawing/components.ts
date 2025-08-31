@@ -89,7 +89,7 @@ export function drawGraticule (sm: Skymaps) {
       .selectAll(sm.parentElement + ' .graticule_lon')
       .each(function (d: Feature) {
         const props = d.properties as FeatureLinesProperties
-        const [b0, b1] = d.geometry.coordinates
+        const [b0, b1] = d.geometry.coordinates as number[]
         if (doClip && clip(a0, a1, b0, b1)) {
           const pt = sm.mapGeoProjection(d.geometry.coordinates)
           gridOrientation(sm, pt, props.orientation)
@@ -104,7 +104,7 @@ export function drawGraticule (sm: Skymaps) {
       .selectAll(sm.parentElement + ' .graticule_lat')
       .each(function (d: Feature) {
         const props = d.properties as FeatureLinesProperties
-        const [b0, b1] = d.geometry.coordinates
+        const [b0, b1] = d.geometry.coordinates as number[]
         if (doClip && clip(a0, a1, b0, b1)) {
           var pt = sm.mapGeoProjection(d.geometry.coordinates)
           gridOrientation(sm, pt, props.orientation)
@@ -186,7 +186,7 @@ export function drawConstellationNames (sm: Skymaps) {
     .selectAll(sm.parentElement + ' .constname')
     .each(function (d: Feature) {
       const props = d.properties as FeatureConstellationsProperties
-      const [b0, b1] = d.geometry.coordinates
+      const [b0, b1] = d.geometry.coordinates as number[]
       if (doClip && clip(a0, a1, b0, b1)) {
         setStyleA(sm, props.rank, sm.config.constellations.nameStyle)
         var pt = sm.mapGeoProjection(d.geometry.coordinates)
@@ -208,7 +208,7 @@ export function drawStars (sm: Skymaps) {
     .selectAll(sm.parentElement + ' .star')
     .filter(function (d: Feature) {
       const props = d.properties as FeatureStarProperties
-      const [b0, b1] = d.geometry.coordinates
+      const [b0, b1] = d.geometry.coordinates as number[]
       return doClip && props.mag <= sm.config.stars.limit && clip(a0, a1, b0, b1)
     })
     .each(function (d: Feature) {
@@ -248,7 +248,7 @@ export function drawDSOs (sm: Skymaps) {
     .selectAll(sm.parentElement + ' .dso')
     .each(function (d: Feature) {
       const props = d.properties as FeatureDSOProperties
-      const [b0, b1] = d.geometry.coordinates
+      const [b0, b1] = d.geometry.coordinates as number[]
       if (doClip && dsoDisplay(sm, props, sm.config.dsos.limit) && clip(a0, a1, b0, b1)) {
         const pt = sm.mapGeoProjection(d.geometry.coordinates)
         const type = props.type
