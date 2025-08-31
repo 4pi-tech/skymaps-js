@@ -208,6 +208,30 @@ function hslToHex (h: number, s: number, l: number) {
   )
 }
 
+
+export function darkenColor (hex: string, factor = 0.8) {
+  // Remove # if present
+  hex = hex.replace(/^#/, '')
+  
+  // Parse r, g, b
+  let r = parseInt(hex.substring(0, 2), 16)
+  let g = parseInt(hex.substring(2, 4), 16)
+  let b = parseInt(hex.substring(4, 6), 16)
+  
+  // Scale them down
+  r = Math.floor(r * factor)
+  g = Math.floor(g * factor)
+  b = Math.floor(b * factor)
+  
+  // Convert back to hex
+  return (
+    '#' +
+    [r, g, b]
+      .map((x) => x.toString(16).padStart(2, '0'))
+      .join('')
+  )
+}
+
 function darkenColorHsl (hex: string, amount = 20) {
   let [h, s, l] = hexToHsl(hex)
   l = Math.max(0, l - amount)
