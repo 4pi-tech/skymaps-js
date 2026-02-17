@@ -1,3 +1,5 @@
+import { SkymapThemeName } from './themes'
+
 export interface Constellations {
   [id: string]: {
     center: number[]
@@ -119,6 +121,7 @@ export interface Config extends RotationUpdatedConfig {
   container: string
   keepOnTop: boolean,
   dataurl: string
+  theme: SkymapThemeName
 
   projection: string // TODO: make enum
   projectionRatio: null | number

@@ -64,6 +64,7 @@ export interface Skymaps {
 
   start: Function
   updateConfig: Function
+  setTheme: Function
   updateSizes: Function
   redraw: Function
   zoomBy: Function

@@ -1,6 +1,6 @@
 import { EquatorialCoordinates } from 'aa-js'
 import { EMPTY_CUSTOM_DATA } from './constants'
-import { CustomLine, CustomPoint, GeographicLocation } from './types'
+import type { CustomLine, CustomPoint, GeographicLocation, SkymapThemeName } from './types'
 import { getMergedConfig, initCanvasAndContainer, makeInitialSkymaps } from './factory'
 import { getEquatorialShiftedDegreesFromEquatorial, transformCoordinates } from './data'
 import { getDirectionForEquatorialCoordinates, getZenith } from './utils'
@@ -37,10 +37,10 @@ import {
   zoomToScale
 } from './update'
 
-export const useSkymaps = function () {
-  const skymaps = makeInitialSkymaps()
+export const useSkymaps = function (initialConfig: any = {}) {
+  const skymaps = makeInitialSkymaps(initialConfig)
   
-  skymaps.updateConfig = async function (partialConfig: any) {
+  skymaps.updateConfig = async function (partialConfig: any = {}) {
     skymaps.config = getMergedConfig(skymaps.config, partialConfig)
     if ('projection' in partialConfig) {
       updateProjection(skymaps)
@@ -56,6 +56,11 @@ export const useSkymaps = function () {
     } else {
       await prepareDrawing(skymaps)
     }
+  }
+
+  skymaps.setTheme = async function (theme: SkymapThemeName) {
+    await skymaps.updateConfig({ theme })
+    skymaps.redraw()
   }
   
   skymaps.updateSizes = function () {
@@ -231,3 +236,6 @@ export const useSkymaps = function () {
   
   return skymaps
 }
+
+export { defaultSkymapTheme, getSkymapThemeConfig, isSkymapThemeName, skymapThemes } from './themes'
+export type { SkymapThemeDefinition, SkymapThemeName } from './types'

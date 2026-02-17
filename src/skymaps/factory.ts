@@ -1,12 +1,16 @@
 import { select } from 'd3-selection'
 import { defaultConfig } from './config'
-import { Config, Skymaps } from './types'
+import type { Config, Skymaps } from './types'
 import { makeDataLoader } from './data'
 import * as constants from './constants'
+import { getSkymapThemeConfig, isSkymapThemeName } from './themes'
 
 export const makeInitialSkymaps = function (partialConfig?: object): Skymaps {
   
-  const fullConfig = getMergedConfig(defaultConfig, partialConfig || {})
+  const fullConfig = getMergedConfig(defaultConfig, {
+    theme: defaultConfig.theme,
+    ...(partialConfig || {})
+  })
   
   return {
     date: new Date(),
@@ -37,6 +41,7 @@ export const makeInitialSkymaps = function (partialConfig?: object): Skymaps {
     customData: constants.EMPTY_CUSTOM_DATA,
     start: () => null,
     updateConfig: () => null,
+    setTheme: () => null,
     updateSizes: () => null,
     redraw: () => null,
     zoomBy: () => null,
@@ -59,7 +64,7 @@ export function initCanvasAndContainer (sm: Skymaps) {
   sm.container = select(sm.parentElement).append('container')
 }
 
-export function getMergedConfig (masterConfig: Config, partialConfig: any): Config {
+function mergeConfigLayers (masterConfig: Config, partialConfig: any): Config {
   return {
     ...masterConfig,
     ...partialConfig,
@@ -148,4 +153,30 @@ export function getMergedConfig (masterConfig: Config, partialConfig: any): Conf
       }
     },
   }
+}
+
+export function getMergedConfig (masterConfig: Config, partialConfig: any): Config {
+  if (!partialConfig) {
+    return mergeConfigLayers(masterConfig, {})
+  }
+  const selectedTheme = partialConfig.theme
+  if (selectedTheme !== undefined && !isSkymapThemeName(selectedTheme)) {
+    throw new Error(`Unknown skymap theme "${String(selectedTheme)}".`)
+  }
+
+  let workingMasterConfig = masterConfig
+  if (isSkymapThemeName(selectedTheme)) {
+    workingMasterConfig = mergeConfigLayers(masterConfig, {
+      ...getSkymapThemeConfig(selectedTheme),
+      theme: selectedTheme
+    })
+  }
+
+  const cleanPartialConfig = { ...partialConfig }
+  delete cleanPartialConfig.theme
+
+  const merged = mergeConfigLayers(workingMasterConfig, cleanPartialConfig)
+  return isSkymapThemeName(selectedTheme)
+    ? { ...merged, theme: selectedTheme }
+    : merged
 }

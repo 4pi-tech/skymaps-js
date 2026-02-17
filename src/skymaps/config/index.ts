@@ -6,11 +6,13 @@ import { planetsConfig } from './planets'
 import { constellationsConfig } from './constellations'
 import { linesConfig } from './lines'
 import { backgroundConfig, daylightConfig, horizonConfig } from './other'
+import { defaultSkymapTheme } from '../themes'
 
 const defaultConfig: Config = {
   container: 'onekiloparsec-skymaps-js',   // ID of parent element, e.g. div
   keepOnTop: true,
   dataurl: 'https://statics.arcsecond.io/data/skymaps/',
+  theme: defaultSkymapTheme,
   
   projection: 'airy',
   projectionRatio: null, // Optional override for default projection ratio

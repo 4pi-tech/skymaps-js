@@ -1,65 +1,85 @@
 <template>
-  <!--  <div id="onekiloparsec-skymaps-js" style="width: 100%; height: 100%;"></div>-->
-  <div id="onekiloparsec-skymaps-js" style="height: calc(100% - 10rem); width: 100%;"></div>
-  <div style="display: flex; width: 100%;">
-    <button @click="setCenterHD5980">set center now HD 5980 la silla</button>
-    <div style="flex-grow: 1">
-      <input type="range" id="slide" name="slide" min="-2" max="2" v-model="slide" step="0.00001" style="width: 40%;" />
+  <div class="demo-layout">
+    <div id="onekiloparsec-skymaps-js" class="skymap-view"></div>
+    <div class="controls-panel">
+      <div class="control-row">
+        <label class="theme-label" for="theme-select">Theme</label>
+        <select
+          id="theme-select"
+          v-model="selectedTheme"
+          class="theme-select"
+          @change="applySelectedTheme"
+        >
+          <option v-for="option in themeOptions" :key="option.key" :value="option.key">
+            {{ option.label }}
+          </option>
+        </select>
+        <span class="theme-description">{{ selectedThemeInfo.description }}</span>
+      </div>
+      <div class="control-row">
+        <button @click="setCenterHD5980">set center now HD 5980 la silla</button>
+        <input type="range" id="slide" name="slide" min="-2" max="2" v-model="slide" step="0.00001" />
+      </div>
+      <div class="control-row">
+        <button @click="setLocation0">set loc [0,0]</button>
+        <button @click="setLocation1">set loc here</button>
+        <button @click="setLocation2">set loc [-45,0]</button>
+        <button @click="setLocation3">set loc [45,-70]</button>
+      </div>
+      <div class="control-row">
+        <button @click="setDayMinus">-1d</button>
+        <button @click="setNow">set now</button>
+        <button @click="setDayPlus">+1d</button>
+        <button @click="setZoomMinus">-1z</button>
+        <button @click="setZoom">set 2000</button>
+        <button @click="setZoomPlus">+1z</button>
+      </div>
+      <div class="control-row">
+        <button @click="addPoint">addPoint</button>
+        <button @click="clearPoints">clearPoints</button>
+        <button @click="addLine">addLine</button>
+        <button @click="addCometLines">addCometLines</button>
+        <button @click="clearLines">clearLines</button>
+      </div>
+      <div class="control-row">
+        <button @click="setProjectionAiry">setProjectionAiry</button>
+        <button @click="setProjectionAitoff">setProjectionAitoff</button>
+      </div>
+      <div class="control-row">
+        <button @click="randomizePlanets">randomizePlanets</button>
+      </div>
     </div>
-
-  </div>
-  <div>
-    <button @click="setLocation0">set loc [0,0]</button>
-    <button @click="setLocation1">set loc here</button>
-    <button @click="setLocation2">set loc [-45,0]</button>
-    <button @click="setLocation3">set loc [45,-70]</button>
-  </div>
-  <div>
-    <button @click="setDayMinus">-1d</button>
-    <button @click="setNow">set now</button>
-    <button @click="setDayPlus">+1d</button>
-    &nbsp;&nbsp;
-    <button @click="setZoomMinus">-1z</button>
-    <button @click="setZoom">set 2000</button>
-    <button @click="setZoomPlus">+1z</button>
-  </div>
-  <div>
-    <button @click="addPoint">addPoint</button>
-    <button @click="clearPoints">clearPoints</button>
-    &nbsp;&nbsp;
-    <button @click="addLine">addLine</button>
-    <button @click="addCometLines">addCometLines</button>
-    <button @click="clearLines">clearLines</button>
-  </div>
-  <div>
-    <button @click="setProjectionAiry">setProjectionAiry</button>
-    <button @click="setProjectionAitoff">setProjectionAitoff</button>
-  </div>
-  <div>
-    <button @click="randomizePlanets">randomizePlanets</button>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { onMounted, ref, watch } from 'vue'
+  import { computed, onMounted, ref, watch } from 'vue'
   import { lines } from './lines'
-  import { useSkymaps } from './skymaps'
-  import { defaultConfig } from './skymaps/config'
+  import { skymapThemes, useSkymaps } from './skymaps'
+  import type { SkymapThemeName } from './skymaps'
 
-  const config = ref(defaultConfig)
   const skymaps = useSkymaps()
   const slide = ref(0)
+  const isMapReady = ref(false)
+  const selectedTheme = ref<SkymapThemeName>('findingChart')
+  const themeOptions = skymapThemes
+  const selectedThemeInfo = computed(() => {
+    return themeOptions.find((theme) => theme.key === selectedTheme.value) || themeOptions[0]
+  })
 
   onMounted(async () => {
     await skymaps.start()
+    isMapReady.value = true
+    await applySelectedTheme()
     setCenterHD5980()
   })
 
-
-  // function applyConfig ($event) {
-  //   skymaps = $event
-  //   skymaps.setDate(new Date())
-  // }
+  async function applySelectedTheme () {
+    if (!isMapReady.value) {
+      return
+    }
+    await skymaps.setTheme(selectedTheme.value)
+  }
 
   function setCenterHD5980 () {
     const HD5980 = { rightAscension: 0.92822, declination: -72.3083 }
@@ -174,4 +194,86 @@
 <style>
   @import './style.css';
   @import "./skymaps/skymaps.css";
+
+  .demo-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .skymap-view {
+    flex: 1 1 auto;
+    min-height: 320px;
+    width: 100%;
+  }
+
+  .controls-panel {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.6rem 0.75rem;
+    background: #eef2f7;
+    border-top: 1px solid #c7d0dc;
+    color: #253346;
+    font: 13px/1.35 'Avenir Next', 'Segoe UI', sans-serif;
+  }
+
+  .control-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .theme-label {
+    font-weight: 600;
+  }
+
+  .theme-select {
+    min-width: 180px;
+    border: 1px solid #9ca8b8;
+    border-radius: 4px;
+    padding: 0.16rem 0.32rem;
+    color: #1f2a38;
+    background: #ffffff;
+  }
+
+  .theme-description {
+    color: #5a6b7f;
+    max-width: 560px;
+  }
+
+  .controls-panel button {
+    border: 1px solid #a8b3c2;
+    border-radius: 4px;
+    padding: 0.16rem 0.44rem;
+    background: #ffffff;
+    color: #223041;
+    cursor: pointer;
+  }
+
+  .controls-panel button:hover {
+    background: #f5f8fc;
+  }
+
+  .controls-panel input[type='range'] {
+    flex: 1 1 200px;
+    max-width: 480px;
+    min-width: 140px;
+  }
+
+  @media (max-width: 860px) {
+    .controls-panel {
+      padding: 0.55rem 0.55rem 0.7rem;
+      font-size: 12px;
+    }
+
+    .theme-description {
+      width: 100%;
+      max-width: none;
+    }
+  }
 </style>
