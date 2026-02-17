@@ -82,14 +82,6 @@ function getProjectionConstructor (projectionKey: string): any {
   if (projectionKey === 'naturalEarth') {
     return (d3Geo as any).geoNaturalEarth1
   }
-  if (projectionKey === 'cassini') {
-    // Closest maintained projection in d3-geo.
-    return (d3Geo as any).geoTransverseMercator
-  }
-  if (projectionKey === 'hatano') {
-    // Hatano is not present in d3-geo-projection v4; use a close equal-area fallback.
-    return (d3GeoProjection as any).geoMollweide
-  }
   if (projectionKey === 'quincuncial') {
     return (d3GeoProjection as any).geoPeirceQuincuncial
   }
@@ -331,6 +323,9 @@ export function updateInteraction (sm: Skymaps) {
 export function updateProjection (sm: Skymaps) {
   sm.geoZoom?.unbind?.()
   sm.projection = constants.PROJECTIONS[sm.config.projection]
+  if (!sm.projection) {
+    throw new Error(`Unsupported projection "${sm.config.projection}". Choose one from constants.PROJECTIONS.`)
+  }
   sm.mapGeoProjection = makeGeoProjection(sm.config.projection, sm.projection.arg).rotate([0, 0, 0])
   sm.map = geoPath().projection(sm.mapGeoProjection).context(sm.ctx)
   sm.geoZoom = makeGeoZoomController(sm, sm.mapGeoProjection)
