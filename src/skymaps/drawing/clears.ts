@@ -1,7 +1,3 @@
-// @ts-ignore
-import d3 from '../libs/d3'
-import '../libs/d3.geo.zoom'
-import '../libs/d3.geo.projection'
 import { Skymaps } from '../types'
 
 export function clearClassesDrawing (sm: Skymaps, classes: string[]) {
@@ -35,10 +31,12 @@ export function clearConstellationLinesDrawing (sm: Skymaps) {
 }
 
 export function clearStarsDrawing (sm: Skymaps) {
+  sm.drawComponents.stars = []
   clearClassesDrawing(sm, ['star'])
 }
 
 export function clearDSODrawing (sm: Skymaps) {
+  sm.drawComponents.dsos = []
   clearClassesDrawing(sm, ['dso'])
 }
 

@@ -1,5 +1,4 @@
-// @ts-ignore
-import d3 from './libs/d3'
+import { interpolateNumber } from 'd3-interpolate'
 import {
   getEquatorialShiftedDegreesFromEquatorial,
   getEquatorialShiftedDegreesFromHorizontal,
@@ -32,7 +31,7 @@ export function interpolateAngle (a1: number, a2: number) {
     if (a1 > a2) a1 = a1 - tau
     else if (a2 > a1) a2 = a2 - tau
   }
-  return d3.interpolateNumber(a1 / deg2rad, a2 / deg2rad)
+  return interpolateNumber(a1 / deg2rad, a2 / deg2rad)
 }
 
 export function getDirectionForEquatorialCoordinates (equatorialCoordinates: EquatorialCoordinates, transform: string) {

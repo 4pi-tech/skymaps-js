@@ -1,14 +1,15 @@
-// @ts-ignore
-import d3 from '../libs/d3'
+function toFunctor (value: any) {
+  return typeof value === 'function' ? value : () => value
+}
 
 export const makeSymbol = function () {
 
-  let type = d3.functor('circle')
-  let size = d3.functor(64)
-  let age = d3.functor(Math.PI) //crescent shape 0..2Pi
-  let color = d3.functor('#fff')
-  let text = d3.functor('')
-  let padding = d3.functor([2, 2])
+  let type: any = toFunctor('circle')
+  let size: any = toFunctor(64)
+  let age: any = toFunctor(Math.PI) //crescent shape 0..2Pi
+  let color: any = toFunctor('#fff')
+  let text: any = toFunctor('')
+  let padding: any = toFunctor([2, 2])
   let pos: any = null
 
   const drawSymbol = {
@@ -134,7 +135,7 @@ export const makeSymbol = function () {
     }
   }
 
-  function canvasSymbol (ctx: CanvasRenderingContext2D) {
+  const canvasSymbol: any = function (ctx: CanvasRenderingContext2D) {
     // @ts-ignore
     drawSymbol[type()](ctx)
   }
@@ -143,7 +144,7 @@ export const makeSymbol = function () {
     if (!arguments.length) {
       return type
     }
-    type = d3.functor(_)
+    type = toFunctor(_)
     return canvasSymbol
   }
 
@@ -151,7 +152,7 @@ export const makeSymbol = function () {
     if (!arguments.length) {
       return size
     }
-    size = d3.functor(_)
+    size = toFunctor(_)
     return canvasSymbol
   }
 
@@ -159,7 +160,7 @@ export const makeSymbol = function () {
     if (!arguments.length) {
       return age
     }
-    age = d3.functor(_)
+    age = toFunctor(_)
     return canvasSymbol
   }
 
@@ -167,7 +168,7 @@ export const makeSymbol = function () {
     if (!arguments.length) {
       return text
     }
-    text = d3.functor(_)
+    text = toFunctor(_)
     return canvasSymbol
   }
 
@@ -181,4 +182,3 @@ export const makeSymbol = function () {
 
   return canvasSymbol
 }
-

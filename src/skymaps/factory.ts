@@ -1,5 +1,4 @@
-// @ts-ignore
-import d3 from './libs/d3'
+import { select } from 'd3-selection'
 import { defaultConfig } from './config'
 import { Config, Skymaps } from './types'
 import { makeDataLoader } from './data'
@@ -32,6 +31,8 @@ export const makeInitialSkymaps = function (partialConfig?: object): Skymaps {
       dsobase: 1,
       dsoexp: 1
     },
+    redrawFrameId: null,
+    tweenFrameId: null,
     drawComponents: {},
     customData: constants.EMPTY_CUSTOM_DATA,
     start: () => null,
@@ -53,9 +54,9 @@ export const makeInitialSkymaps = function (partialConfig?: object): Skymaps {
 
 export function initCanvasAndContainer (sm: Skymaps) {
   sm.parentElement = '#onekiloparsec-skymaps-js'// + sm.config.container
-  sm.canvas = d3.select(sm.parentElement).append('canvas').style('position', 'relative')
+  sm.canvas = select(sm.parentElement).append('canvas').style('position', 'relative')
   sm.ctx = sm.canvas.node().getContext('2d')
-  sm.container = d3.select(sm.parentElement).append('container')
+  sm.container = select(sm.parentElement).append('container')
 }
 
 export function getMergedConfig (masterConfig: Config, partialConfig: any): Config {

@@ -1,5 +1,4 @@
-// @ts-ignore
-import d3 from '../libs/d3'
+import { geoDistance } from 'd3-geo'
 import {
   Feature,
   FeatureConstellationsProperties,
@@ -203,38 +202,36 @@ export function drawStars (sm: Skymaps) {
   
   const doClip = sm.projection!.clip
   const [a0, a1] = sm.config.center
+  const stars = sm.drawComponents.stars || []
   
-  sm.container
-    .selectAll(sm.parentElement + ' .star')
-    .filter(function (d: Feature) {
-      const props = d.properties as FeatureStarProperties
-      const [b0, b1] = d.geometry.coordinates as number[]
-      return doClip && props.mag <= sm.config.stars.limit && clip(a0, a1, b0, b1)
-    })
-    .each(function (d: Feature) {
-      const props = d.properties as FeatureStarProperties
-      const pt = sm.mapGeoProjection(d.geometry.coordinates)
-      const r = starSize(sm, props)
-      sm.ctx!.fillStyle = starColor(sm, props)
-      sm.ctx!.beginPath()
-      sm.ctx!.arc(pt[0], pt[1], r, 0, 2 * Math.PI)
-      sm.ctx!.closePath()
-      sm.ctx!.fill()
-      
-      // @ts-ignore
-      if (sm.dataLoader.data['starnames']) {
-        if (sm.config.stars.designation && props.mag <= sm.config.stars.designationLimit * sm.drawParams.adapt) {
-          setTextStyle(sm, sm.config.stars.designationStyle)
-          // @ts-ignore
-          sm.ctx!.fillText(starDesignation(sm, d.id), pt[0] + r, pt[1])
-        }
-        if (sm.config.stars.propername && props.mag <= sm.config.stars.propernameLimit * sm.drawParams.adapt) {
-          setTextStyle(sm, sm.config.stars.propernameStyle)
-          // @ts-ignore
-          sm.ctx!.fillText(starPropername(sm, d.id), pt[0] - r, pt[1])
-        }
+  for (const d of stars) {
+    const props = d.properties as FeatureStarProperties
+    const [b0, b1] = d.geometry.coordinates as number[]
+    if (!(doClip && props.mag <= sm.config.stars.limit && clip(a0, a1, b0, b1))) {
+      continue
+    }
+    const pt = sm.mapGeoProjection(d.geometry.coordinates)
+    const r = starSize(sm, props)
+    sm.ctx!.fillStyle = starColor(sm, props)
+    sm.ctx!.beginPath()
+    sm.ctx!.arc(pt[0], pt[1], r, 0, 2 * Math.PI)
+    sm.ctx!.closePath()
+    sm.ctx!.fill()
+    
+    // @ts-ignore
+    if (sm.dataLoader.data['starnames']) {
+      if (sm.config.stars.designation && props.mag <= sm.config.stars.designationLimit * sm.drawParams.adapt) {
+        setTextStyle(sm, sm.config.stars.designationStyle)
+        // @ts-ignore
+        sm.ctx!.fillText(starDesignation(sm, d.id), pt[0] + r, pt[1])
       }
-    })
+      if (sm.config.stars.propername && props.mag <= sm.config.stars.propernameLimit * sm.drawParams.adapt) {
+        setTextStyle(sm, sm.config.stars.propernameStyle)
+        // @ts-ignore
+        sm.ctx!.fillText(starPropername(sm, d.id), pt[0] - r, pt[1])
+      }
+    }
+  }
   
   sm.ctx?.restore()
 }
@@ -243,32 +240,32 @@ export function drawDSOs (sm: Skymaps) {
   sm.ctx?.save()
   const doClip = sm.projection!.clip
   const [a0, a1] = sm.config.center
+  const dsos = sm.drawComponents.dsos || []
   
-  sm.container
-    .selectAll(sm.parentElement + ' .dso')
-    .each(function (d: Feature) {
-      const props = d.properties as FeatureDSOProperties
-      const [b0, b1] = d.geometry.coordinates as number[]
-      if (doClip && dsoDisplay(sm, props, sm.config.dsos.limit) && clip(a0, a1, b0, b1)) {
-        const pt = sm.mapGeoProjection(d.geometry.coordinates)
-        const type = props.type
-        setStyle(sm, sm.config.dsos.colors ? sm.config.dsos.symbols[type] : sm.config.dsos.style)
-        const r = dsoSymbol(sm, props, pt)
-        if ('stroke' in sm.config.dsos.symbols[type]) {
-          sm.ctx!.stroke()
-        } else {
-          sm.ctx!.fill()
-        }
-        
-        if (sm.config.dsos.names && dsoDisplay(sm, props, sm.config.dsos.nameLimit * sm.drawParams.adapt)) {
-          setTextStyle(sm, sm.config.dsos.nameStyle)
-          if (sm.config.dsos.colors) {
-            sm.ctx!.fillStyle = sm.config.dsos.symbols[type].fill
-          }
-          sm.ctx!.fillText(dsoName(sm, d), pt[0] + r, pt[1] - r)
-        }
+  for (const d of dsos) {
+    const props = d.properties as FeatureDSOProperties
+    const [b0, b1] = d.geometry.coordinates as number[]
+    if (!(doClip && dsoDisplay(sm, props, sm.config.dsos.limit) && clip(a0, a1, b0, b1))) {
+      continue
+    }
+    const pt = sm.mapGeoProjection(d.geometry.coordinates)
+    const type = props.type
+    setStyle(sm, sm.config.dsos.colors ? sm.config.dsos.symbols[type] : sm.config.dsos.style)
+    const r = dsoSymbol(sm, props, pt)
+    if ('stroke' in sm.config.dsos.symbols[type]) {
+      sm.ctx!.stroke()
+    } else {
+      sm.ctx!.fill()
+    }
+    
+    if (sm.config.dsos.names && dsoDisplay(sm, props, sm.config.dsos.nameLimit * sm.drawParams.adapt)) {
+      setTextStyle(sm, sm.config.dsos.nameStyle)
+      if (sm.config.dsos.colors) {
+        sm.ctx!.fillStyle = sm.config.dsos.symbols[type].fill
       }
-    })
+      sm.ctx!.fillText(dsoName(sm, d), pt[0] + r, pt[1] - r)
+    }
+  }
   
   sm.ctx?.restore()
 }
@@ -332,13 +329,13 @@ export function drawHorizon (sm: Skymaps) {
   if (sm.date && sm.location && sm.drawComponents.horizon) {
     const nadir = getNadir(getZenith(sm.date, sm.location, sm.config.transform))
     // @ts-ignore
-    sm.drawComponents.horizon.origin(nadir)
+    sm.drawComponents.horizon.center(nadir)
     
     sm.ctx!.save()
     setStyle(sm, sm.config.horizon)
     sm.container
       .selectAll(sm.parentElement + ' .horizon')
-      .datum(sm.drawComponents.horizon)
+      .datum((sm.drawComponents.horizon as any)())
       .attr('d', sm.map)
     sm.ctx!.fill()
     if (sm.config.horizon.stroke) {
@@ -355,17 +352,17 @@ export function drawDaylight (sm: Skymaps) {
       let up = getZenith(sm.date, sm.location, sm.config.transform)
       // @ts-ignore
       let solpos = sol.ephemeris.pos
-      let dist = d3.geo.distance(up, solpos)
+      let dist = geoDistance(up as [number, number], solpos as [number, number])
       let pt = sm.mapGeoProjection(solpos)
       
       // @ts-ignore
-      sm.drawComponents.daylight.origin(solpos)
+      sm.drawComponents.daylight.center(solpos)
       
       sm.ctx!.save()
       setSkyStyle(sm, dist, pt)
       sm.container
         .selectAll(sm.parentElement + ' .daylight')
-        .datum(sm.drawComponents.daylight)
+        .datum((sm.drawComponents.daylight as any)())
         .attr('d', sm.map)
       
       sm.ctx!.fill()

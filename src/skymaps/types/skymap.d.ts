@@ -1,6 +1,6 @@
 import { Config } from './config'
 import { Projection } from './projections'
-import { DataLoader, GeoJsonData } from './data'
+import { DataLoader, Feature, GeoJsonData } from './data'
 import { GeographicLocation } from './coordinates'
 
 export interface SkymapsSetup {
@@ -29,6 +29,8 @@ export interface SkymapsDrawComponents {
   horizon?: object
   daylight?: object
   graticule?: object
+  stars?: Feature[]
+  dsos?: Feature[]
 }
 
 export interface SkymapsCustomData {
@@ -57,6 +59,8 @@ export interface Skymaps {
   dataLoader: DataLoader
   drawParams: SkymapsDrawParams
   drawComponents: SkymapsDrawComponents
+  redrawFrameId?: number | null
+  tweenFrameId?: number | null
 
   start: Function
   updateConfig: Function

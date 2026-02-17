@@ -1,1 +1,1 @@
-{"version":3,"file":"symbols.d.ts","sourceRoot":"","sources":["../../../../src/skymaps/drawing/symbols.ts"],"names":[],"mappings":"AAGA,eAAO,MAAM,UAAU;UAqIO,wBAAwB;YAKnB,GAAG;YAQH,GAAG;WAQJ,GAAG;YAQF,GAAG;gBAQC,GAAG;CASzC,CAAA"}
+{"version":3,"file":"symbols.d.ts","sourceRoot":"","sources":["../../../../src/skymaps/drawing/symbols.ts"],"names":[],"mappings":"AAIA,eAAO,MAAM,UAAU,WAmLtB,CAAA"}

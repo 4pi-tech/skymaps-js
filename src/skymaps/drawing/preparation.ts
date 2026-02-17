@@ -1,7 +1,4 @@
-// @ts-ignore
-import d3 from '../libs/d3'
-import '../libs/d3.geo.zoom'
-import '../libs/d3.geo.projection'
+import { geoCircle, geoGraticule } from 'd3-geo'
 import { GeoJsonData, Skymaps } from '../types'
 import {
   POLES_COORDS,
@@ -100,31 +97,31 @@ export async function prepareDrawing (sm: Skymaps) {
 
 export function prepareOutlineDrawing (sm: Skymaps) {
   const args = (sm.config.transform === 'equatorial') ? [15, 10] : [10, 10]
-  sm.drawComponents.graticule = d3.geo.graticule().minorStep(args)
+  sm.drawComponents.graticule = geoGraticule().stepMinor(args as [number, number])
   
   if (sm.container.selectAll(sm.parentElement + ' .outline').empty()) {
     sm.container
       .append('path')
       // @ts-ignore
-      .datum(sm.drawComponents.graticule!.outline)
+      .datum(sm.drawComponents.graticule!.outline())
       .attr('class', 'outline')
   }
 }
 
 export function prepareBackgroundDrawing (sm: Skymaps) {
   if (sm.container.selectAll(sm.parentElement + ' .horizon').empty()) {
-    sm.drawComponents.horizon = d3.geo.circle().angle([90])
+    sm.drawComponents.horizon = geoCircle().radius(90)
     sm.container
       .append('path')
-      .datum(sm.drawComponents.horizon)
+      .datum((sm.drawComponents.horizon as any)())
       .attr('class', 'horizon')
   }
   
   if (sm.container.selectAll(sm.parentElement + ' .daylight').empty()) {
-    sm.drawComponents.daylight = d3.geo.circle().angle([179.9])
+    sm.drawComponents.daylight = geoCircle().radius(179.9)
     sm.container
       .append('path')
-      .datum(sm.drawComponents.daylight)
+      .datum((sm.drawComponents.daylight as any)())
       .attr('class', 'daylight')
   }
 }
@@ -170,7 +167,7 @@ export function preparePlaneLinesDrawing (sm: Skymaps) {
     if (sm.container.selectAll(sm.parentElement + ' .' + key).empty()) {
       sm.container
         .append('path')
-        .datum(d3.geo.circle().angle([90]).origin(transformCoordinates('Point', POLES_COORDS[key], sm.config.transform)))
+        .datum(geoCircle().radius(90).center(transformCoordinates('Point', POLES_COORDS[key], sm.config.transform) as [number, number])())
         .attr('class', key)
     }
   }
@@ -231,25 +228,11 @@ export function prepareConstellationLinesDrawing (sm: Skymaps, data: GeoJsonData
 }
 
 export function prepareStarsDrawing (sm: Skymaps, data: GeoJsonData) {
-  if (sm.container.selectAll(sm.parentElement + ' .star').empty()) {
-    sm.container
-      .selectAll(sm.parentElement + ' .stars')
-      .data(data.features)
-      .enter()
-      .append('path')
-      .attr('class', 'star')
-  }
+  sm.drawComponents.stars = data.features
 }
 
 export function prepareDSOsDrawing (sm: Skymaps, data: GeoJsonData) {
-  if (sm.container.selectAll(sm.parentElement + ' .dso').empty()) {
-    sm.container
-      .selectAll(sm.parentElement + ' .dsos')
-      .data(data.features)
-      .enter()
-      .append('path')
-      .attr('class', 'dso')
-  }
+  sm.drawComponents.dsos = data.features
 }
 
 export function preparePlanetsDrawing (sm: Skymaps, data: any) {

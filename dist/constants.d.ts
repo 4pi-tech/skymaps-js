@@ -16,7 +16,7 @@ export declare const EMPTY_CUSTOM_DATA: {
         features: never[];
     };
 };
-export declare const BVCOLOR: any;
+export declare const BVCOLOR: import('d3-scale').ScaleQuantize<string>;
 export declare const PROJECTIONS: ProjectionMap;
 export declare var FORMATS: {
     starnames: {

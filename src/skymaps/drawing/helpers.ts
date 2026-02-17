@@ -1,7 +1,4 @@
-// @ts-ignore
-import d3 from '../libs/d3'
-import '../libs/d3.geo.zoom'
-import '../libs/d3.geo.projection'
+import { interpolateLab } from 'd3-interpolate'
 import { Config, Feature, FeatureDSOProperties, FeatureStarProperties, Skymaps } from '../types'
 import { makeSymbol } from './symbols'
 import * as constants from '../constants'
@@ -85,9 +82,9 @@ export function setSkyStyle (sm: Skymaps, dist: number, pt: [number, number]) {
     factor = -(upper - dist) / 10
   } else {
     factor = (dist - upper) / (lower - upper)
-    color1 = d3.interpolateLab('#daf1fa', '#e8c866')(factor)
-    color2 = d3.interpolateLab('#93c7d0', '#ff854a')(factor)
-    color3 = d3.interpolateLab('#57b0c8', '#6caae2')(factor)
+    color1 = interpolateLab('#daf1fa', '#e8c866')(factor)
+    color2 = interpolateLab('#93c7d0', '#ff854a')(factor)
+    color3 = interpolateLab('#57b0c8', '#6caae2')(factor)
   }
   var grad = sm.ctx!.createRadialGradient(pt[0], pt[1], 0, pt[0], pt[1], 300)
   grad.addColorStop(0, color1)

@@ -12,6 +12,8 @@ export declare function dsoName(sm: Skymaps, d: Feature): any;
 export declare function starDesignation(sm: Skymaps, id: string): any;
 export declare function starPropername(sm: Skymaps, id: string): any;
 export declare function starSize(sm: Skymaps, props: FeatureStarProperties): number;
+export declare function darkenColor(hex: string, factor?: number): string;
+export declare function invertHexLight(hex: string, minLightness?: number): string;
 export declare function starColor(sm: Skymaps, props: FeatureStarProperties): any;
 export declare function constName(sm: Skymaps, d: Feature): any;
 export declare function planetSize(sm: Skymaps, d: any): number;

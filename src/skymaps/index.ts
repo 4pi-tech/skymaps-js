@@ -1,8 +1,4 @@
 import { EquatorialCoordinates } from 'aa-js'
-// @ts-ignore
-import d3 from './libs/d3'
-import './libs/d3.geo.zoom'
-import './libs/d3.geo.projection'
 import { EMPTY_CUSTOM_DATA } from './constants'
 import { CustomLine, CustomPoint, GeographicLocation } from './types'
 import { getMergedConfig, initCanvasAndContainer, makeInitialSkymaps } from './factory'

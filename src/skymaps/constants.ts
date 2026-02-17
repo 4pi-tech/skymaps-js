@@ -1,6 +1,5 @@
-// @ts-ignore
-import d3 from './libs/d3'
 import { ProjectionMap } from './types'
+import { scaleQuantize } from 'd3-scale'
 
 export const ANIMDISTANCE = 0.035  // Rotation animation threshold, ~2deg in radians
 export const ANIMSCALE = 1.4       // Zoom animation threshold, scale factor
@@ -23,7 +22,7 @@ export const EMPTY_CUSTOM_DATA = {
 
 //b-v color index to rgb color value scale
 export const BVCOLOR =
-  d3.scale.quantize().domain([3.347, -0.335]) //main sequence <= 1.7
+  scaleQuantize<string>().domain([3.347, -0.335]) //main sequence <= 1.7
     .range([
       '#ff4700', '#ff4b00', '#ff4f00',
       '#ff5300', '#ff5600', '#ff5900', '#ff5b00', '#ff5d00', '#ff6000', '#ff6300', '#ff6500', '#ff6700', '#ff6900', '#ff6b00', '#ff6d00', '#ff7000',

@@ -1,3 +1,2 @@
-import Skymaps from './Skymaps.vue';
-export { Skymaps };
+export declare const useSkymaps: () => import('./types').Skymaps;
 //# sourceMappingURL=index.d.ts.map
