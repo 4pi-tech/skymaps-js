@@ -1,4 +1,4 @@
-import { Skymaps } from './types';
+import { Skymaps } from './types/index.js';
 export declare function updateInteraction(sm: Skymaps): void;
 export declare function updateProjection(sm: Skymaps): void;
 export declare function updateTransformation(sm: Skymaps): void;

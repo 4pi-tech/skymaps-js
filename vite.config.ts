@@ -8,12 +8,24 @@ export default defineConfig({
   plugins: [
     vue(),
     dts({
-      include: ['src/skymaps/**/*.ts'],
+      include: ['src/skymaps/**/*.ts', 'src/skymaps/**/*.d.ts'],
+      copyDtsFiles: true,
       insertTypesEntry: true,
-      beforeWriteFile: (filePath, content) => ({
-        filePath: filePath.replace('/src/skymaps', ''),
-        content
-      })
+      beforeWriteFile: (filePath, content) => {
+        const withNode16Specifiers = content
+          .replace(/(from\s+['"])(\.{1,2}\/[^'"]+?)(['"])/g, (match, start, specifier, end) => {
+            return /\.[^/.]+$/.test(specifier) ? match : `${start}${specifier}.js${end}`
+          })
+          .replace(/(import\(['"])(\.{1,2}\/[^'"]+?)(['"]\))/g, (match, start, specifier, end) => {
+            return /\.[^/.]+$/.test(specifier) ? match : `${start}${specifier}.js${end}`
+          })
+          .replace(/(['"])(\.{1,2}\/types)\.js(['"])/g, '$1$2/index.js$3')
+
+        return {
+          filePath: filePath.replace('/src/skymaps', ''),
+          content: withNode16Specifiers
+        }
+      }
     })
   ],
   resolve: {

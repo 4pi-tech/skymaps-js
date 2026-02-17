@@ -1,4 +1,4 @@
-import { Config, Feature, FeatureDSOProperties, FeatureStarProperties, Skymaps } from '../types';
+import { Config, Feature, FeatureDSOProperties, FeatureStarProperties, Skymaps } from '../types/index.js';
 export declare function clip(a0: number, a1: number, b0: number, b1: number): 1 | 0;
 export declare function setStyle(sm: Skymaps, s: any): void;
 export declare function setTextStyle(sm: Skymaps, s: any): void;

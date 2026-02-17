@@ -1,4 +1,4 @@
-import { GeoJsonData, Skymaps } from '../types';
+import { GeoJsonData, Skymaps } from '../types/index.js';
 export declare function prepareDrawing(sm: Skymaps): Promise<void>;
 export declare function prepareOutlineDrawing(sm: Skymaps): void;
 export declare function prepareBackgroundDrawing(sm: Skymaps): void;

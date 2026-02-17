@@ -1,4 +1,4 @@
-import { ProjectionMap } from './types';
+import { ProjectionMap } from './types/index.js';
 export declare const ANIMDISTANCE = 0.035;
 export declare const ANIMSCALE = 1.4;
 export declare const ANIMINTERVAL_R = 2000;

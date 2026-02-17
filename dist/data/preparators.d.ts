@@ -1,4 +1,4 @@
-import { Config, Constellations, Feature, GeoJsonData } from '../types';
+import { Config, Constellations, Feature, GeoJsonData } from '../types/index.js';
 declare function prepareMWBackground(data: any): any;
 declare function prepareConstellationList(features: Feature[]): Constellations;
 declare function preparePlanetKeplerData(planetsData: GeoJsonData, config: Config): any[];

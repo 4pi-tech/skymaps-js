@@ -1,0 +1,79 @@
+import { Config } from './config.js';
+import { Projection } from './projections.js';
+import { DataLoader, Feature, GeoJsonData } from './data.js';
+import { GeographicLocation } from './coordinates.js';
+export interface SkymapsSetup {
+  scale: number
+  pixelRatio: number
+  container: { w: number, h: number },
+  canvas: { w: number, h: number, top: number, left: number },
+  zoom: { extent: number, level: number }
+}
+
+export interface SkymapsData {
+  [filename: string]: GeoJsonData | null
+
+  origin: any | null // Kepler Data for the Earth.
+}
+
+export interface SkymapsDrawParams {
+  adapt: number
+  starbase: number
+  starexp: number
+  dsobase: number
+  dsoexp: number
+}
+
+export interface SkymapsDrawComponents {
+  horizon?: object
+  daylight?: object
+  graticule?: object
+  stars?: Feature[]
+  dsos?: Feature[]
+}
+
+export interface SkymapsCustomData {
+  points: GeoJsonData,
+  lines: GeoJsonData
+}
+
+export interface Skymaps {
+  date: Date
+  location: GeographicLocation
+  config: Config
+  parentElement: HTMLElement | string | null
+  zenith: number[] // KEEP?
+  customData: SkymapsCustomData
+
+  projection?: Projection | null
+  canvas?: any
+  ctx?: CanvasRenderingContext2D | null
+  container?: any // d3.select(this.parentElement).append('container')
+  mapGeoProjection?: any
+  map?: any
+  geoZoom?: any
+
+  ready: boolean
+  setup: SkymapsSetup
+  dataLoader: DataLoader
+  drawParams: SkymapsDrawParams
+  drawComponents: SkymapsDrawComponents
+  redrawFrameId?: number | null
+  tweenFrameId?: number | null
+
+  start: Function
+  updateConfig: Function
+  setTheme: Function
+  updateSizes: Function
+  redraw: Function
+  zoomBy: Function
+  zoomTo: Function
+  centerCoordinates: Function
+  setLocation: Function
+  setDate: Function
+  addCustomPoints: Function
+  clearCustomPoints: Function
+  addCustomLines: Function
+  clearCustomLines: Function
+  clearAllCustomData: Function
+}

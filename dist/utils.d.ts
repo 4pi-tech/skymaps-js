@@ -1,4 +1,4 @@
-import { GeographicLocation } from './types';
+import { GeographicLocation } from './types/index.js';
 import { EquatorialCoordinates, HorizontalCoordinates } from 'aa-js';
 export declare function expRound(x: number, dg: number): number;
 export declare function getAngles(coords: number[]): number[];

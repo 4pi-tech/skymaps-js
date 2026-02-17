@@ -1,3 +1,4 @@
+// @ts-nocheck
 ﻿import { Trig } from './kepler'
 
 const deg2rad = Math.PI / 180

@@ -1,5 +1,5 @@
 import { Degree, EquatorialCoordinates, HorizontalCoordinates, Radian } from 'aa-js';
-import { GeographicLocation, GeoJsonData } from '../types';
+import { GeographicLocation, GeoJsonData } from '../types/index.js';
 export declare const EULER_ANGLES: {
     [key: string]: Radian[];
 };

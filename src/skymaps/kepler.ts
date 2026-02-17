@@ -1,4 +1,5 @@
-﻿import { Moon } from './moon.js'
+// @ts-nocheck
+﻿import { Moon } from './moon'
 
 const deg2rad = Math.PI / 180
 

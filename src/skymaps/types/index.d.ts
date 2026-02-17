@@ -1,3 +1,5 @@
+/// <reference path="./vendor.d.ts" />
+
 export * from './config'
 export * from './coordinates'
 export * from './data'

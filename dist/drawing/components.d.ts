@@ -1,4 +1,4 @@
-import { Skymaps } from '../types';
+import { Skymaps } from '../types/index.js';
 export declare function drawOutline(sm: Skymaps): void;
 export declare function drawBackground(sm: Skymaps): void;
 export declare function drawPlaneLines(sm: Skymaps): void;
