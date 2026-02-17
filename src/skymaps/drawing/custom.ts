@@ -48,6 +48,38 @@ const drawCapsuleText = function (ctx: CanvasRenderingContext2D, x: number, y: n
   ctx.restore()
 }
 
+type LineIconCacheRecord = {
+  image: HTMLImageElement
+  ready: boolean
+  error: boolean
+  redraw?: () => void
+}
+
+const lineIconCache = new Map<string, LineIconCacheRecord>()
+
+function getCustomLineIcon (sm: Skymaps, src: string): HTMLImageElement | null {
+  if (!src || typeof Image === 'undefined') {
+    return null
+  }
+  let record = lineIconCache.get(src)
+  if (!record) {
+    const image = new Image()
+    record = { image, ready: false, error: false, redraw: () => sm.redraw() }
+    image.onload = () => {
+      record!.ready = true
+      record!.redraw?.()
+    }
+    image.onerror = () => {
+      record!.error = true
+    }
+    image.src = src
+    lineIconCache.set(src, record)
+  } else if (!record.redraw) {
+    record.redraw = () => sm.redraw()
+  }
+  return record.ready && !record.error ? record.image : null
+}
+
 export function drawCustomPoints (sm: Skymaps) {
   clearClassesDrawing(sm, ['custompoints',])
   
@@ -119,6 +151,7 @@ export function drawCustomLines (sm: Skymaps) {
   const labelPaddingX = sm.config.customLines.labelPaddingX
   const labelShiftX = sm.config.customLines.labelShiftX
   const labelShiftY = sm.config.customLines.labelShiftY
+  const defaultIcon = sm.config.customLines.icon
   
   sm.ctx?.save()
   
@@ -135,6 +168,11 @@ export function drawCustomLines (sm: Skymaps) {
       for (const key of Object.keys(options)) {
         // @ts-ignore
         sm.ctx![key] = options[key]
+      }
+      if (Array.isArray((props.style as any)?.dash)) {
+        sm.ctx!.setLineDash((props.style as any).dash)
+      } else {
+        sm.ctx!.setLineDash([])
       }
       
       const geom = d.geometry as GeometryMultiLineString
@@ -153,15 +191,24 @@ export function drawCustomLines (sm: Skymaps) {
       })
       
       sm.ctx!.stroke()
+      sm.ctx!.setLineDash([])
       
       // --- labels
       
-      const labelOptions = { ...defaultStyle, ...props.style }
+      const labelOptions = {
+        ...defaultStyle,
+        ...props.style,
+        lineWidth: Math.max(1, Number(defaultStyle.lineWidth || 2) * 0.55),
+        shadowBlur: 0,
+        shadowOffsetX: 0,
+        shadowOffsetY: 0
+      }
       for (const key of Object.keys(labelOptions)) {
         // @ts-ignore
         sm.ctx![key] = labelOptions[key]
       }
       const shift = labelShiftX
+      const iconImage = defaultIcon.show ? getCustomLineIcon(sm, defaultIcon.src) : null
       
       props.labels.forEach(label => {
         const [b0, b1] = label.coordinates
@@ -174,13 +221,30 @@ export function drawCustomLines (sm: Skymaps) {
           sm.ctx!.stroke()
 
           sm.ctx!.font = defaultTextStyle.font
-          const w = sm.ctx!.measureText(label.text).width + labelPaddingX * 2
+          const textWidth = sm.ctx!.measureText(label.text).width
+          const iconSpan = iconImage ? defaultIcon.size + defaultIcon.gap : 0
+          const w = textWidth + labelPaddingX * 2 + iconSpan
           const h = labelHeight
           const anchorX = pt[0] + shift
           const capsuleX = anchorX - w - 6
           const capsuleY = pt[1] - labelShiftY
           drawCapsule(sm.ctx!, capsuleX, capsuleY, w, h, 3, defaultCapsuleStyle)
-          drawCapsuleText(sm.ctx!, capsuleX + w / 2, capsuleY + h / 2, label.text, defaultTextStyle)
+
+          if (iconImage) {
+            sm.ctx!.save()
+            sm.ctx!.globalAlpha = defaultIcon.opacity
+            sm.ctx!.drawImage(
+              iconImage,
+              capsuleX + labelPaddingX,
+              capsuleY + Math.max(0, (h - defaultIcon.size) / 2),
+              defaultIcon.size,
+              defaultIcon.size
+            )
+            sm.ctx!.restore()
+          }
+
+          const textX = capsuleX + labelPaddingX + iconSpan + textWidth / 2
+          drawCapsuleText(sm.ctx!, textX, capsuleY + h / 2, label.text, defaultTextStyle)
         }
       })
       

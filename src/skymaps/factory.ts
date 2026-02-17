@@ -158,6 +158,10 @@ function mergeConfigLayers (masterConfig: Config, partialConfig: any): Config {
       textStyle: {
         ...masterConfig.customLines.textStyle,
         ...partialConfig.customLines?.textStyle
+      },
+      icon: {
+        ...masterConfig.customLines.icon,
+        ...partialConfig.customLines?.icon
       }
     },
     lines: {

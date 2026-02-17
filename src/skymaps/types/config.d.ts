@@ -157,6 +157,13 @@ export interface CustomLinesConfig {
   labelPaddingX: number
   labelShiftX: number
   labelShiftY: number
+  icon: {
+    show: boolean
+    src: string
+    size: number
+    gap: number
+    opacity: number
+  }
 }
 
 export interface RotationUpdatedConfig {

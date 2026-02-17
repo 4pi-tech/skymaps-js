@@ -44,5 +44,12 @@ export const customLinesConfig: CustomLinesConfig = {
   labelHeight: 16,
   labelPaddingX: 6,
   labelShiftX: -12,
-  labelShiftY: 10
+  labelShiftY: 10,
+  icon: {
+    show: false,
+    src: '',
+    size: 13,
+    gap: 6,
+    opacity: 0.95
+  }
 }
