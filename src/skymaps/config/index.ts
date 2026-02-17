@@ -6,6 +6,7 @@ import { planetsConfig } from './planets'
 import { constellationsConfig } from './constellations'
 import { linesConfig } from './lines'
 import { backgroundConfig, daylightConfig, horizonConfig } from './other'
+import { customLinesConfig, customPointsConfig } from './custom'
 import { defaultSkymapTheme } from '../themes'
 
 const defaultConfig: Config = {
@@ -31,7 +32,9 @@ const defaultConfig: Config = {
   lines: linesConfig,
   background: backgroundConfig,
   horizon: horizonConfig,
-  daylight: daylightConfig
+  daylight: daylightConfig,
+  customPoints: customPointsConfig,
+  customLines: customLinesConfig
 }
 
 export { defaultConfig }

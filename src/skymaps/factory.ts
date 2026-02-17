@@ -128,6 +128,38 @@ function mergeConfigLayers (masterConfig: Config, partialConfig: any): Config {
       ...masterConfig.daylight,
       ...partialConfig.daylight
     },
+    customPoints: {
+      ...masterConfig.customPoints,
+      ...partialConfig.customPoints,
+      markerStyle: {
+        ...masterConfig.customPoints.markerStyle,
+        ...partialConfig.customPoints?.markerStyle
+      },
+      capsuleStyle: {
+        ...masterConfig.customPoints.capsuleStyle,
+        ...partialConfig.customPoints?.capsuleStyle
+      },
+      textStyle: {
+        ...masterConfig.customPoints.textStyle,
+        ...partialConfig.customPoints?.textStyle
+      }
+    },
+    customLines: {
+      ...masterConfig.customLines,
+      ...partialConfig.customLines,
+      style: {
+        ...masterConfig.customLines.style,
+        ...partialConfig.customLines?.style
+      },
+      capsuleStyle: {
+        ...masterConfig.customLines.capsuleStyle,
+        ...partialConfig.customLines?.capsuleStyle
+      },
+      textStyle: {
+        ...masterConfig.customLines.textStyle,
+        ...partialConfig.customLines?.textStyle
+      }
+    },
     lines: {
       ...masterConfig.lines,
       ...partialConfig.lines,

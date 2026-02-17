@@ -112,6 +112,53 @@ export interface DaylightConfig {
   show: boolean
 }
 
+export interface CustomPointsConfig {
+  markerStyle: {
+    fillStyle: string
+    strokeStyle: string
+    lineWidth: number
+  }
+  capsuleStyle: {
+    fillStyle: string
+    strokeStyle: string
+    lineWidth: number
+    globalAlpha: number
+  }
+  textStyle: {
+    fillStyle: string
+    font: string
+    textAlign: string
+    textBaseline: string
+  }
+  labelHeight: number
+  labelPaddingX: number
+  labelOffsetY: number
+}
+
+export interface CustomLinesConfig {
+  style: {
+    fillStyle: string
+    strokeStyle: string
+    lineWidth: number
+  }
+  capsuleStyle: {
+    fillStyle: string
+    strokeStyle: string
+    lineWidth: number
+    globalAlpha: number
+  }
+  textStyle: {
+    fillStyle: string
+    font: string
+    textAlign: string
+    textBaseline: string
+  }
+  labelHeight: number
+  labelPaddingX: number
+  labelShiftX: number
+  labelShiftY: number
+}
+
 export interface RotationUpdatedConfig {
   center: number[]
   animate?: boolean
@@ -141,4 +188,6 @@ export interface Config extends RotationUpdatedConfig {
   background: BackgroundConfig
   horizon: HorizonConfig
   daylight: DaylightConfig
+  customPoints: CustomPointsConfig
+  customLines: CustomLinesConfig
 }

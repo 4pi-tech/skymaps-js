@@ -6,6 +6,7 @@ const DSO_NAME_FONT = '11px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica,
 const GRID_FONT = '10px \'Lucida Sans Unicode\', Helvetica, Arial, sans-serif'
 const PLANET_SYMBOL_FONT = 'bold 20px \'DejaVu Sans Mono\', \'Arial Unicode MS\', sans-serif'
 const PLANET_NAME_FONT = '14px \'Lucida Sans Unicode\', \'DejaVu Sans\', sans-serif'
+const CUSTOM_POINT_TEXT_FONT = '15px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, serif'
 const CONSTELLATION_FONTS = [
   '24px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, sans-serif',
   '22px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, sans-serif',
@@ -34,6 +35,16 @@ type ThemePalette = {
   horizonFill: string
   horizonOpacity: number
   planetLabels: string
+  customPointStroke: string
+  customPointFill: string
+  customCapsuleFill: string
+  customCapsuleStroke: string
+  customText: string
+  customLineStroke: string
+  customLineFill: string
+  customLineCapsuleFill: string
+  customLineCapsuleStroke: string
+  customLineText: string
 }
 
 type ThemeConfig = Record<string, any>
@@ -87,6 +98,51 @@ function makeThemeConfig (palette: ThemePalette): ThemeConfig {
         align: 'right',
         baseline: 'top'
       }
+    },
+    customPoints: {
+      markerStyle: {
+        fillStyle: palette.customPointFill,
+        strokeStyle: palette.customPointStroke,
+        lineWidth: 1.4
+      },
+      capsuleStyle: {
+        fillStyle: palette.customCapsuleFill,
+        strokeStyle: palette.customCapsuleStroke,
+        lineWidth: 1.1,
+        globalAlpha: 0.93
+      },
+      textStyle: {
+        fillStyle: palette.customText,
+        font: CUSTOM_POINT_TEXT_FONT,
+        textAlign: 'center',
+        textBaseline: 'middle'
+      },
+      labelHeight: 20,
+      labelPaddingX: 8,
+      labelOffsetY: 12
+    },
+    customLines: {
+      style: {
+        fillStyle: palette.customLineFill,
+        strokeStyle: palette.customLineStroke,
+        lineWidth: 2.4
+      },
+      capsuleStyle: {
+        fillStyle: palette.customLineCapsuleFill,
+        strokeStyle: palette.customLineCapsuleStroke,
+        lineWidth: 1,
+        globalAlpha: 0.93
+      },
+      textStyle: {
+        fillStyle: palette.customLineText,
+        font: '13px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, serif',
+        textAlign: 'center',
+        textBaseline: 'middle'
+      },
+      labelHeight: 16,
+      labelPaddingX: 6,
+      labelShiftX: -12,
+      labelShiftY: 10
     }
   }
 }
@@ -117,7 +173,17 @@ const themeMap: Record<SkymapThemeName, SkymapThemeDefinition & { config: ThemeC
       horizonStroke: '#8e8e8e',
       horizonFill: '#aeb4b8',
       horizonOpacity: 0.09,
-      planetLabels: '#707070'
+      planetLabels: '#707070',
+      customPointStroke: '#4f6a8f',
+      customPointFill: 'transparent',
+      customCapsuleFill: '#f3f8ff',
+      customCapsuleStroke: '#4f6a8f',
+      customText: '#25384f',
+      customLineStroke: '#4f6a8f',
+      customLineFill: '#4f6a8f',
+      customLineCapsuleFill: '#f3f8ff',
+      customLineCapsuleStroke: '#4f6a8f',
+      customLineText: '#25384f'
     })
   },
   classicSky: {
@@ -145,7 +211,17 @@ const themeMap: Record<SkymapThemeName, SkymapThemeDefinition & { config: ThemeC
       horizonStroke: '#9cb6ec',
       horizonFill: '#000813',
       horizonOpacity: 0.2,
-      planetLabels: '#f2d06d'
+      planetLabels: '#f2d06d',
+      customPointStroke: '#f2d06d',
+      customPointFill: 'transparent',
+      customCapsuleFill: '#081c3f',
+      customCapsuleStroke: '#f2d06d',
+      customText: '#f8e7a8',
+      customLineStroke: '#f2d06d',
+      customLineFill: '#f2d06d',
+      customLineCapsuleFill: '#081c3f',
+      customLineCapsuleStroke: '#f2d06d',
+      customLineText: '#f8e7a8'
     })
   },
   deepSpace: {
@@ -173,7 +249,17 @@ const themeMap: Record<SkymapThemeName, SkymapThemeDefinition & { config: ThemeC
       horizonStroke: '#3b5e86',
       horizonFill: '#000000',
       horizonOpacity: 0.22,
-      planetLabels: '#82d6f3'
+      planetLabels: '#82d6f3',
+      customPointStroke: '#74ddff',
+      customPointFill: 'transparent',
+      customCapsuleFill: '#041120',
+      customCapsuleStroke: '#74ddff',
+      customText: '#b8ecff',
+      customLineStroke: '#74ddff',
+      customLineFill: '#74ddff',
+      customLineCapsuleFill: '#041120',
+      customLineCapsuleStroke: '#74ddff',
+      customLineText: '#b8ecff'
     })
   },
   nightVision: {
@@ -201,7 +287,17 @@ const themeMap: Record<SkymapThemeName, SkymapThemeDefinition & { config: ThemeC
       horizonStroke: '#7a2f2f',
       horizonFill: '#050000',
       horizonOpacity: 0.26,
-      planetLabels: '#d96666'
+      planetLabels: '#d96666',
+      customPointStroke: '#ff7a7a',
+      customPointFill: 'transparent',
+      customCapsuleFill: '#250000',
+      customCapsuleStroke: '#ff7a7a',
+      customText: '#ff9a9a',
+      customLineStroke: '#ff7a7a',
+      customLineFill: '#ff7a7a',
+      customLineCapsuleFill: '#250000',
+      customLineCapsuleStroke: '#ff7a7a',
+      customLineText: '#ff9a9a'
     })
   },
   blueprint: {
@@ -229,7 +325,17 @@ const themeMap: Record<SkymapThemeName, SkymapThemeDefinition & { config: ThemeC
       horizonStroke: '#6d88b8',
       horizonFill: '#d4e2f4',
       horizonOpacity: 0.24,
-      planetLabels: '#3d5e97'
+      planetLabels: '#3d5e97',
+      customPointStroke: '#2f5f9d',
+      customPointFill: 'transparent',
+      customCapsuleFill: '#fafdff',
+      customCapsuleStroke: '#2f5f9d',
+      customText: '#224872',
+      customLineStroke: '#2f5f9d',
+      customLineFill: '#2f5f9d',
+      customLineCapsuleFill: '#fafdff',
+      customLineCapsuleStroke: '#2f5f9d',
+      customLineText: '#224872'
     })
   }
 }

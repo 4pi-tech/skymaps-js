@@ -54,13 +54,12 @@ export function drawCustomPoints (sm: Skymaps) {
   const formattedPointData = transformData(sm.config.transform, sm.customData.points || [])
   prepareCustomDrawing(sm, '.cpoints', 'custompoints', formattedPointData)
   
-  const defaultStyle = { fillStyle: 'transparent', lineWidth: 1, strokeStyle: 'red' }
-  const defaultCapsuleStyle = { fillStyle: 'rgba(255, 255, 255, 0.7)', opacity: 0.5, strokeStyle: 'lightgray' }
-  const defaultTextStyle = {
-    textAlign: 'center',
-    fillStyle: 'black',
-    font: '15px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, serif',
-  }
+  const defaultStyle = sm.config.customPoints.markerStyle
+  const defaultCapsuleStyle = sm.config.customPoints.capsuleStyle
+  const defaultTextStyle = sm.config.customPoints.textStyle
+  const labelHeight = sm.config.customPoints.labelHeight
+  const labelPaddingX = sm.config.customPoints.labelPaddingX
+  const labelOffsetY = sm.config.customPoints.labelOffsetY
   
   const doClip = sm.projection!.clip
   const [a0, a1] = sm.config.center
@@ -95,9 +94,12 @@ export function drawCustomPoints (sm: Skymaps) {
         sm.ctx!.lineTo(pt[0] + dim, pt[1])
         sm.ctx!.stroke()
         
-        const [w, h] = [sm.ctx!.measureText(props.name).width, 20]
-        drawCapsule(sm.ctx!, pt[0] - w / 2, pt[1] - dim * 3 - 10, w, h, 3, defaultCapsuleStyle)
-        drawCapsuleText(sm.ctx!, pt[0], pt[1] + h - 19 - dim * 3, props.name, defaultTextStyle)
+        sm.ctx!.font = defaultTextStyle.font
+        const w = sm.ctx!.measureText(props.name).width + labelPaddingX * 2
+        const h = labelHeight
+        const capsuleY = pt[1] - dim * 3 - labelOffsetY
+        drawCapsule(sm.ctx!, pt[0] - w / 2, capsuleY, w, h, 3, defaultCapsuleStyle)
+        drawCapsuleText(sm.ctx!, pt[0], capsuleY + h / 2, props.name, defaultTextStyle)
       }
     })
   
@@ -110,8 +112,13 @@ export function drawCustomLines (sm: Skymaps) {
   const formattedLinesData = transformData(sm.config.transform, sm.customData.lines || [])
   prepareCustomDrawing(sm, '.clines', 'customlines', formattedLinesData)
   
-  const defaultStyle = { fillStyle: 'yellow', lineWidth: 3, strokeStyle: 'yellow' }
-  const defaultTextStyle = { textAlign: 'center', fillStyle: 'black' }
+  const defaultStyle = sm.config.customLines.style
+  const defaultCapsuleStyle = sm.config.customLines.capsuleStyle
+  const defaultTextStyle = sm.config.customLines.textStyle
+  const labelHeight = sm.config.customLines.labelHeight
+  const labelPaddingX = sm.config.customLines.labelPaddingX
+  const labelShiftX = sm.config.customLines.labelShiftX
+  const labelShiftY = sm.config.customLines.labelShiftY
   
   sm.ctx?.save()
   
@@ -154,8 +161,7 @@ export function drawCustomLines (sm: Skymaps) {
         // @ts-ignore
         sm.ctx![key] = labelOptions[key]
       }
-      
-      const shift = -12
+      const shift = labelShiftX
       
       props.labels.forEach(label => {
         const [b0, b1] = label.coordinates
@@ -166,10 +172,15 @@ export function drawCustomLines (sm: Skymaps) {
           sm.ctx!.moveTo(pt[0], pt[1])
           sm.ctx!.lineTo(pt[0] + shift, pt[1])
           sm.ctx!.stroke()
-          
-          const [w, h] = [sm.ctx!.measureText(label.text).width + 4, 14]
-          drawCapsule(sm.ctx!, pt[0] - w - 10 + shift, pt[1] - 10, w + 8, h, 3, { strokeStyle: 'white' })
-          drawCapsuleText(sm.ctx!, pt[0] - w / 2 - 4 + shift, pt[1] + h - 14, label.text, defaultTextStyle)
+
+          sm.ctx!.font = defaultTextStyle.font
+          const w = sm.ctx!.measureText(label.text).width + labelPaddingX * 2
+          const h = labelHeight
+          const anchorX = pt[0] + shift
+          const capsuleX = anchorX - w - 6
+          const capsuleY = pt[1] - labelShiftY
+          drawCapsule(sm.ctx!, capsuleX, capsuleY, w, h, 3, defaultCapsuleStyle)
+          drawCapsuleText(sm.ctx!, capsuleX + w / 2, capsuleY + h / 2, label.text, defaultTextStyle)
         }
       })
       
