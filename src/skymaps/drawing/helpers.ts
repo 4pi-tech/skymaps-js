@@ -126,11 +126,11 @@ export function dsoName (sm: Skymaps, d: Feature) {
   const id = d.id
   const props = d.properties as FeatureDSOProperties
   // @ts-ignore
-  if (lang === 'desig' || !(id in sm.dataLoader.data['dsonames']!)) {
+  const dsonames = sm.dataLoader.data['dsonames']
+  if (!dsonames || lang === 'desig' || !(id in dsonames)) {
     return props.desig
   }
-  // @ts-ignore
-  return lang in sm.dataLoader.data['dsonames']![id] ? sm.dataLoader.data['dsonames'][id][lang] : props.desig
+  return lang in dsonames[id] ? dsonames[id][lang] : props.desig
 }
 
 export function starDesignation (sm: Skymaps, id: string) {
