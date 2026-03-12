@@ -501,8 +501,9 @@ export const Kepler = function () {
     // rotate around earth's polar axis to align coordinate system from Greenwich to vernal equinox
     var angle = gmst * deg2rad // sideral time gmst given in hours. Convert to radians
 
-    cart.x = cart.x * Math.cos(angle) - cart.y * Math.sin(angle)
-    cart.y = cart.x * Math.sin(angle) + cart.y * Math.cos(angle)
+    const ox = cart.x
+    cart.x = ox * Math.cos(angle) - cart.y * Math.sin(angle)
+    cart.y = ox * Math.sin(angle) + cart.y * Math.cos(angle)
     return (cart)
   }
 
