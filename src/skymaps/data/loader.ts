@@ -19,7 +19,7 @@ const makeDataLoader = function (baseURL: string): DataLoader {
   
   loader.fetchData = async function (filename: string): Promise<GeoJsonData | undefined | null> {
     let data = null
-    if (filename in Object.keys(loader.data)) {
+    if (filename in loader.data) {
       // @ts-ignore
       data = loader.data[filename]
     }
