@@ -55,6 +55,7 @@ type LineIconCacheRecord = {
   redraw?: () => void
 }
 
+const MAX_ICON_CACHE_SIZE = 100
 const lineIconCache = new Map<string, LineIconCacheRecord>()
 
 function getCustomLineIcon (sm: Skymaps, src: string): HTMLImageElement | null {
@@ -68,13 +69,19 @@ function getCustomLineIcon (sm: Skymaps, src: string): HTMLImageElement | null {
     image.onload = () => {
       record!.ready = true
       record!.redraw?.()
+      record!.redraw = undefined // release sm reference once the redraw has fired
     }
     image.onerror = () => {
       record!.error = true
+      record!.redraw = undefined // release sm reference on error too
     }
     image.src = src
+    if (lineIconCache.size >= MAX_ICON_CACHE_SIZE) {
+      // evict oldest entry (Map preserves insertion order)
+      lineIconCache.delete(lineIconCache.keys().next().value!)
+    }
     lineIconCache.set(src, record)
-  } else if (!record.redraw) {
+  } else if (!record.redraw && !record.ready && !record.error) {
     record.redraw = () => sm.redraw()
   }
   return record.ready && !record.error ? record.image : null
