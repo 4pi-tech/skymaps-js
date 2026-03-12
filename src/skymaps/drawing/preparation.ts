@@ -22,17 +22,26 @@ import {
   clearStarsDrawing
 } from './clears'
 
+// Tracks the latest prepare generation per sm instance so stale in-flight
+// calls can detect they've been superseded and exit early.
+const prepareGenerations = new WeakMap<Skymaps, number>()
+
 export async function prepareDrawing (sm: Skymaps) {
+  const gen = (prepareGenerations.get(sm) ?? 0) + 1
+  prepareGenerations.set(sm, gen)
+  const isCurrent = () => prepareGenerations.get(sm) === gen
+
   refreshDrawParams(sm)
-  
+
   if (!sm.ready) {
     // --- permanent ---
     prepareOutlineDrawing(sm)
     prepareBackgroundDrawing(sm)
   }
-  
+
   if (sm.config.mw.show) {
     const mwData = await sm.dataLoader.fetchData('mw')
+    if (!isCurrent()) return
     const transformedMWData = transformData(sm.config.transform, mwData)
     prepareMilkyWayDrawing(sm, transformedMWData)
   } else {
@@ -47,6 +56,7 @@ export async function prepareDrawing (sm: Skymaps) {
   preparePlaneLinesDrawing(sm)
   if (sm.config.constellations.bounds) {
     const constellationBordersData = await sm.dataLoader.fetchData('constellations.borders')
+    if (!isCurrent()) return
     const transformedConstellationBordersData = transformData(sm.config.transform, constellationBordersData)
     prepareConstellationBordersDrawing(sm, transformedConstellationBordersData)
   } else {
@@ -54,6 +64,7 @@ export async function prepareDrawing (sm: Skymaps) {
   }
   if (sm.config.constellations.lines) {
     const constellationLinesData = await sm.dataLoader.fetchData('constellations.lines')
+    if (!isCurrent()) return
     const transformedConstellationLinesData = transformData(sm.config.transform, constellationLinesData)
     prepareConstellationLinesDrawing(sm, transformedConstellationLinesData)
   } else {
@@ -61,6 +72,7 @@ export async function prepareDrawing (sm: Skymaps) {
   }
   if (sm.config.constellations.names) {
     const constellationNamesData = await sm.dataLoader.fetchData('constellations')
+    if (!isCurrent()) return
     const transformedConstellationNamesData = transformData(sm.config.transform, constellationNamesData)
     prepareConstellationNamesDrawing(sm, transformedConstellationNamesData)
   } else {
@@ -68,17 +80,21 @@ export async function prepareDrawing (sm: Skymaps) {
   }
   if (sm.config.stars.show) {
     const starsData = await sm.dataLoader.fetchData(sm.config.stars.data)
+    if (!isCurrent()) return
     const transformedStarsData = transformData(sm.config.transform, starsData)
     prepareStarsDrawing(sm, transformedStarsData)
     await sm.dataLoader.fetchData('starnames')
+    if (!isCurrent()) return
   } else {
     clearStarsDrawing(sm)
   }
   if (sm.config.dsos.show) {
     const dsosData = await sm.dataLoader.fetchData('dsos.bright')
+    if (!isCurrent()) return
     const transformedDSOsData = transformData(sm.config.transform, dsosData)
     prepareDSOsDrawing(sm, transformedDSOsData)
     await sm.dataLoader.fetchData('dsonames')
+    if (!isCurrent()) return
   } else {
     clearDSODrawing(sm)
   }
@@ -87,6 +103,7 @@ export async function prepareDrawing (sm: Skymaps) {
   sm.dataLoader.origin = prepareOriginKeplerData()
   if (sm.config.planets.show) {
     const planetsData = await sm.dataLoader.fetchData('planets')
+    if (!isCurrent()) return
     const transformedPlanetsData = transformData(sm.config.transform, planetsData)
     const data = preparePlanetKeplerData(transformedPlanetsData, sm.config)
     preparePlanetsDrawing(sm, data)
