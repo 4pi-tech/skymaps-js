@@ -28,7 +28,7 @@ const makeDataLoader = function (baseURL: string): DataLoader {
     }
     if (!data) {
       const compressedResponse = await axios.get(baseURL + filename + '.json.gz', { responseType: 'arraybuffer' })
-      if (compressedResponse.status < 200 && compressedResponse.status > 300) {
+      if (compressedResponse.status < 200 || compressedResponse.status >= 300) {
         return null
       }
       const compressed = new Uint8Array(compressedResponse.data)
