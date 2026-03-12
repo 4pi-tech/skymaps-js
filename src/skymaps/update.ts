@@ -320,6 +320,20 @@ export function updateInteraction (sm: Skymaps) {
   }
 }
 
+export function unbindInteraction (sm: Skymaps) {
+  const bindingState = getInteractionBindingState(sm)
+  sm.geoZoom?.unbind?.()
+  if (bindingState.dblclickTarget && bindingState.dblclickHandler) {
+    bindingState.dblclickTarget.removeEventListener('dblclick', bindingState.dblclickHandler)
+    bindingState.dblclickTarget = null
+    bindingState.dblclickHandler = undefined
+  }
+  if (bindingState.resizeHandler) {
+    window.removeEventListener('resize', bindingState.resizeHandler as EventListener)
+    bindingState.resizeHandler = undefined
+  }
+}
+
 export function updateProjection (sm: Skymaps) {
   sm.geoZoom?.unbind?.()
   sm.projection = constants.PROJECTIONS[sm.config.projection]

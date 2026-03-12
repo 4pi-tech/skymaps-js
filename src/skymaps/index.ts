@@ -31,6 +31,7 @@ import {
   rescaleGeo,
   resizeCanvas,
   rotate,
+  unbindInteraction,
   updateInteraction,
   updateProjection,
   updateTransformation,
@@ -210,6 +211,18 @@ export const useSkymaps = function (initialConfig: any = {}) {
     skymaps.customData = EMPTY_CUSTOM_DATA
   }
   
+  skymaps.stop = function () {
+    if (skymaps.redrawFrameId != null) {
+      window.cancelAnimationFrame(skymaps.redrawFrameId)
+      skymaps.redrawFrameId = null
+    }
+    if (skymaps.tweenFrameId != null) {
+      window.cancelAnimationFrame(skymaps.tweenFrameId)
+      skymaps.tweenFrameId = null
+    }
+    unbindInteraction(skymaps)
+  }
+
   skymaps.start = async function () {
     initCanvasAndContainer(skymaps)
     updateProjection(skymaps)

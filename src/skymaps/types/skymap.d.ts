@@ -63,6 +63,7 @@ export interface Skymaps {
   tweenFrameId?: number | null
 
   start: Function
+  stop: Function
   updateConfig: Function
   setTheme: Function
   updateSizes: Function
