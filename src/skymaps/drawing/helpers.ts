@@ -283,7 +283,12 @@ function bestContrastColor (hex: string) {
   return luminance > 0.5 ? '#000000' : '#ffffff'
 }
 
+const invertHexLightCache = new Map<string, string>()
+
 export function invertHexLight (hex: string, minLightness = 0.6) {
+  const cacheKey = hex + ':' + minLightness
+  const cached = invertHexLightCache.get(cacheKey)
+  if (cached !== undefined) return cached
   hex = hex.replace(/^#/, '')
   if (hex.length === 3) {
     hex = hex.split('').map(x => x + x).join('')
@@ -354,11 +359,10 @@ export function invertHexLight (hex: string, minLightness = 0.6) {
   if (l < minLightness) l = minLightness;
   
   [r, g, b] = toRgb(h, s, l)
-  
-  return (
-    '#' +
-    [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('')
-  )
+
+  const result = '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('')
+  invertHexLightCache.set(cacheKey, result)
+  return result
 }
 
 
