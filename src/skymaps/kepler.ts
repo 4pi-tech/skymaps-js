@@ -439,8 +439,49 @@ export const Kepler = function () {
     return dat
   }
 
-  function transform (angles) {
+  // Rotate ecliptic spherical coordinates (de.l, de.b) by the given Euler angles
+  // and store the result in de.tl (longitude) and de.tb (latitude), both in radians.
+  // Called only when de.ref is set to a non-ecliptic reference frame (e.g. a moon
+  // whose orbital elements are referenced to the parent planet's equatorial plane).
+  // The algorithm mirrors data/transformer.ts:transform().
+  function transform (de, angles) {
+    var epsilon = 1.0e-5
+    var x, y, z, theta
 
+    var lambda = de.l
+    if (lambda < 0) lambda += Math.PI * 2
+    var phi = de.b
+
+    lambda -= angles[0]
+    var beta  = angles[1]
+    var gamma = angles[2]
+
+    x = Math.sin(phi) * Math.sin(beta) - Math.cos(phi) * Math.cos(beta) * Math.cos(lambda)
+    if (Math.abs(x) < epsilon) {
+      x = -Math.cos(phi + beta) + Math.cos(phi) * Math.cos(beta) * (1 - Math.cos(lambda))
+    }
+    y = -Math.cos(phi) * Math.sin(lambda)
+
+    var dPsi = (x !== 0 || y !== 0) ? Math.atan2(y, x) : lambda - Math.PI
+    var psi = gamma + dPsi
+    if (psi > Math.PI) psi -= Math.PI * 2
+
+    if (lambda % Math.PI === 0) {
+      theta = phi + Math.cos(lambda) * beta
+      if (theta >  Math.PI / 2) theta =  Math.PI - theta
+      if (theta < -Math.PI / 2) theta = -Math.PI - theta
+    } else {
+      z = Math.sin(phi) * Math.cos(beta) + Math.cos(phi) * Math.sin(beta) * Math.cos(lambda)
+      if (Math.abs(z) > 0.99) {
+        theta = Math.abs(Math.acos(Math.sqrt(x * x + y * y)))
+        if (z < 0) theta *= -1
+      } else {
+        theta = Math.asin(z)
+      }
+    }
+
+    de.tl = psi
+    de.tb = theta
   }
 
   function polar2cart (pos) {
