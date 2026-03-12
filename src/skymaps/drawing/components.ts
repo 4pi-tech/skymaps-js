@@ -271,8 +271,9 @@ export function drawDSOs (sm: Skymaps) {
 }
 
 export function drawPlanets (sm: Skymaps) {
+  if (!sm.dataLoader.origin) return
   const dt = sm.date
-  const o = sm.dataLoader.origin!(dt).spherical()
+  const o = sm.dataLoader.origin(dt).spherical()
   
   const doClip = sm.projection!.clip
   const [a0, a1] = sm.config.center
