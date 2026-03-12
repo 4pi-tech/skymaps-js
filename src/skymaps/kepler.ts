@@ -32,7 +32,7 @@ export const Trig = {
   },
   spherical: function (p) {
     const r = Math.sqrt(p.x * p.x + p.y * p.y + p.z * p.z)
-    const theta = Math.atan(p.y / p.x)
+    const theta = Math.atan2(p.y, p.x)
     const phi = Math.acos(p.z / r)
     return [theta / deg2rad, phi / deg2rad, r]
   },
