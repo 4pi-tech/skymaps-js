@@ -58,5 +58,5 @@ export function getNadir (zenith: [number, number]) {
   if (l > 180) {
     l -= 360
   }
-  return [l, b - 0.001]
+  return [l, Math.max(-90, b - 0.001)]
 }
