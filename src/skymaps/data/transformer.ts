@@ -120,11 +120,16 @@ export function transformCoordinates (type: string, coordinates: Degree[] | Degr
 
 export function transformData (transform: string, data: GeoJsonData) {
   if (transform !== 'equatorial' && data.features) {
-    const clone = JSON.parse(JSON.stringify(data))
-    clone.features.forEach((feature: Feature) => {
-      feature.geometry.coordinates = transformCoordinates(feature.geometry.type, feature.geometry.coordinates, transform)
-    })
-    return clone
+    return {
+      ...data,
+      features: data.features.map((feature: Feature) => ({
+        ...feature,
+        geometry: {
+          ...feature.geometry,
+          coordinates: transformCoordinates(feature.geometry.type, feature.geometry.coordinates, transform)
+        }
+      }))
+    }
   }
   return data
 }
