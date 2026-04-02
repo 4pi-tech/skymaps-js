@@ -1,27 +1,30 @@
-# Vue 3 + TypeScript + Vite
+# skymaps-js
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue
-3 `<script setup>` SFCs, check out
-the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+`@onekiloparsec/skymaps-js` is published to GitHub Packages from this repository.
 
-## Recommended IDE Setup
+## Release
 
-- [VS Code](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (
-  and disable
-  Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
+1. Update `package.json` to the release version you want.
+2. Make sure the release commit is on `master`.
+3. Create and push a matching tag such as `v4.6.0`.
 
-## Type Support For `.vue` Imports in TS
+```bash
+npm version 4.6.0 --no-git-tag-version
+git add package.json package-lock.json
+git commit -m "chore(release): v4.6.0"
+git tag v4.6.0
+git push origin master --follow-tags
+```
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for
-type checking. In editors, we
-need [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin)
-to make the TypeScript language service aware of `.vue` types.
+Pushing the tag triggers [`.github/workflows/publish-package.yml`](/Users/onekiloparsec/arcsecond/skymaps-js/.github/workflows/publish-package.yml), which:
 
-If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has also implemented
-a [Take Over Mode](https://github.com/johnsoncodehk/volar/discussions/471#discussioncomment-1361669) that is more
-performant. You can enable it by the following steps:
+- verifies the tag matches `package.json`
+- runs `npm ci`
+- runs the test suite when test files exist
+- runs `tsc`
+- builds the package
+- publishes to GitHub Packages
 
-1. Disable the built-in TypeScript Extension
-    1. Run `Extensions: Show Built-in Extensions` from VSCode's command palette
-    2. Find `TypeScript and JavaScript Language Features`, right click and select `Disable (Workspace)`
-2. Reload the VSCode window by running `Developer: Reload Window` from the command palette.
+## GitHub Packages Access
+
+The workflow publishes with `GITHUB_TOKEN`, so the repository needs write access to the package. If this package already exists in GitHub Packages, open the package settings once and confirm this repository is listed under `Manage Actions access` with write permission.
