@@ -40,6 +40,7 @@ export const makeInitialSkymaps = function (partialConfig?: object): Skymaps {
     drawComponents: {},
     customData: constants.EMPTY_CUSTOM_DATA,
     start: () => null,
+    stop: () => null,
     updateConfig: () => null,
     setTheme: () => null,
     updateSizes: () => null,
