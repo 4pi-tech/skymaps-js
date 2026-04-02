@@ -125,9 +125,8 @@ export function dsoName (sm: Skymaps, d: Feature) {
   const lang = sm.config.dsos.namesType
   const id = d.id
   const props = d.properties as FeatureDSOProperties
-  // @ts-ignore
-  const dsonames = sm.dataLoader.data['dsonames']
-  if (!dsonames || lang === 'desig' || !(id in dsonames)) {
+  const dsonames = (sm.dataLoader.data as Record<string, Record<string, Record<string, string>>>)['dsonames']
+  if (!dsonames || lang === 'desig' || typeof id !== 'string' || !(id in dsonames)) {
     return props.desig
   }
   return lang in dsonames[id] ? dsonames[id][lang] : props.desig
