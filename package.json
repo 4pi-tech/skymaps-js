@@ -14,7 +14,8 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/skymaps-js.js",
       "require": "./dist/skymaps-js.umd.cjs"
-    }
+    },
+    "./style.css": "./dist/skymaps-js.css"
   },
   "types": "./dist/index.d.ts",
   "scripts": {

@@ -209,9 +209,8 @@
 
 <style>
   @import './style.css';
-  @import './skymaps/skymaps.css';
 
-  .demo-layout {
+.demo-layout {
     display: flex;
     flex-direction: column;
     height: 100%;
