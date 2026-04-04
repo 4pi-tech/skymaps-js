@@ -3,29 +3,6 @@ declare module 'lodash/debounce' {
   export default debounce
 }
 
-declare module 'aa-js' {
-  export type Degree = number
-  export type Radian = number
-
-  export interface EquatorialCoordinates {
-    ra: Degree | Radian
-    dec: Degree | Radian
-    [key: string]: any
-  }
-
-  export interface HorizontalCoordinates {
-    az?: Degree | Radian
-    alt?: Degree | Radian
-    azimuth?: Degree | Radian
-    altitude?: Degree | Radian
-    [key: string]: any
-  }
-
-  export const DEG2RAD: number
-  export const coordinates: Record<string, (...args: any[]) => any>
-  export const juliandays: Record<string, (...args: any[]) => any>
-}
-
 declare module 'd3-interpolate' {
   export function interpolateNumber (a: number, b: number): (t: number) => number
   export function interpolateLab (a: string, b: string): (t: number) => string
