@@ -12,6 +12,9 @@ export default defineConfig({
       copyDtsFiles: true,
       insertTypesEntry: true,
       beforeWriteFile: (filePath, content) => {
+        if (filePath.endsWith('vendor.d.ts')) {
+          return false
+        }
         const withNode16Specifiers = content
           .replace(/(from\s+['"])(\.{1,2}\/[^'"]+?)(['"])/g, (match, start, specifier, end) => {
             return /\.[^/.]+$/.test(specifier) ? match : `${start}${specifier}.js${end}`
@@ -20,6 +23,7 @@ export default defineConfig({
             return /\.[^/.]+$/.test(specifier) ? match : `${start}${specifier}.js${end}`
           })
           .replace(/(['"])(\.{1,2}\/types)\.js(['"])/g, '$1$2/index.js$3')
+          .replace(/\/\/\/\s*<reference path=".*vendor\.d\.ts"\s*\/>\n?/g, '')
 
         return {
           filePath: filePath.replace('/src/skymaps', ''),

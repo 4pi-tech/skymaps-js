@@ -1,8 +1,3 @@
-declare module 'lodash/debounce' {
-  const debounce: any
-  export default debounce
-}
-
 declare module 'd3-interpolate' {
   export function interpolateNumber (a: number, b: number): (t: number) => number
   export function interpolateLab (a: string, b: string): (t: number) => string

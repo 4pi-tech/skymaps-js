@@ -1,9 +1,9 @@
 export type Degree = number
 
 export interface EquatorialCoordinates {
-  ra: Degree
-  dec: Degree
-  [key: string]: any
+  rightAscension: Degree
+  declination: Degree
+  epoch?: Degree
 }
 
 export interface GeographicLocation {
