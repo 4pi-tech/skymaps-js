@@ -1,7 +1,6 @@
 import './skymaps.css'
-import { EquatorialCoordinates } from 'aa-js'
 import { EMPTY_CUSTOM_DATA } from './constants'
-import type { CustomLine, CustomPoint, GeographicLocation, SkymapThemeName } from './types'
+import type { CustomLine, CustomPoint, EquatorialCoordinates, GeographicLocation, SkymapThemeName } from './types'
 import { getMergedConfig, initCanvasAndContainer, makeInitialSkymaps } from './factory'
 import { getEquatorialShiftedDegreesFromEquatorial, transformCoordinates } from './data'
 import { getDirectionForEquatorialCoordinates, getZenith } from './utils'

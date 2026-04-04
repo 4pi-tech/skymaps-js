@@ -1,4 +1,10 @@
-import { Degree, EquatorialCoordinates } from 'aa-js'
+export type Degree = number
+
+export interface EquatorialCoordinates {
+  ra: Degree
+  dec: Degree
+  [key: string]: any
+}
 
 export interface GeographicLocation {
   latitude: Degree
