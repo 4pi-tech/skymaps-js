@@ -5,7 +5,7 @@ import * as d3Geo from 'd3-geo'
 // @ts-ignore
 import * as d3GeoProjection from 'd3-geo-projection'
 import * as constants from './constants'
-import { expRound, getAngles, interpolateAngle } from './utils'
+import { expRound, getAngles, getZenith, interpolateAngle } from './utils'
 import { Skymaps } from './types'
 
 const radians = Math.PI / 180
@@ -350,7 +350,14 @@ export function updateTransformation (sm: Skymaps) {
   if (sm.config.follow === 'center' && 'center' in sm.config) {
     rotation = getAngles(sm.config.center)
   } else if (sm.config.follow === 'zenith') {
-    rotation = getAngles(sm.zenith)
+    // Recompute the zenith for the current date/location/transform instead of reading the
+    // cached `sm.zenith` (which was never refreshed). This keeps the projection centred on
+    // the zenith when the projection or coordinate transform changes via updateConfig(), and
+    // keeps `sm.zenith`/`config.center` consistent with setLocation()/setDate().
+    const zenith = getZenith(sm.date, sm.location, sm.config.transform)
+    sm.zenith = zenith
+    sm.config.center = [...zenith]
+    rotation = getAngles(zenith)
   }
   if (rotation) {
     sm.mapGeoProjection.rotate(rotation)
