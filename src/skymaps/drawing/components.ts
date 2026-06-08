@@ -509,46 +509,63 @@ export function drawHorizon (sm: Skymaps) {
   }
 }
 
-// Draw cardinal direction markers (N / E / 180º / 270º) and azimuth ticks around the horizon
-// edge. On a zenith-centred map the visible disk rim IS the horizon (altitude 0), so the
-// markers land on the rim; positions follow the current date/location/transform and the
-// `flipEastWest` orientation automatically (they go through the projection).
+// Draw cardinal direction markers (N / E / 180º / 270º) and azimuth ticks around the map.
+// They are pinned to the visible disk rim (the outline circle) in the BEARING of each
+// direction, so they hug the circle even after a drag-recenter moves the true horizon inward
+// (when zenith-centred the rim already IS the horizon, so this is exact). Positions follow the
+// current date/location/transform and the `flipEastWest` orientation via the projection.
 export function drawCardinals (sm: Skymaps) {
   const cfg = sm.config.cardinals
   if (!cfg.show || !sm.date || !sm.location) {
     return
   }
 
-  // aa-js measures azimuth from the South; we take North-based azimuths (0=N, 90=E, 180=S,
-  // 270=W) and convert with +180 (same correction night-explorer applies the other way).
-  const project = (azimuth: number, altitude: number): [number, number] | null => {
-    const dir = getDirectionForHorizontalCoordinates({ altitude, azimuth: azimuth + 180 }, sm.date, sm.location, sm.config.transform)
-    return sm.mapGeoProjection([dir[0], dir[1]]) as [number, number] | null
+  const projection = sm.mapGeoProjection
+  const [cx, cy] = projection.translate()
+
+  // Disk-rim radius = projection of a point 90° from the current centre.
+  const rotation = projection.rotate()
+  const viewCenter = [-rotation[0], -rotation[1]]
+  const rimPoint = projection([viewCenter[0], viewCenter[1] >= 0 ? viewCenter[1] - 90 : viewCenter[1] + 90])
+  const radius = rimPoint
+    ? Math.hypot(rimPoint[0] - cx, rimPoint[1] - cy)
+    : Math.min(sm.setup.canvas.w, sm.setup.canvas.h) / 2
+
+  // Screen angle from the centre toward an azimuth on the horizon. aa-js measures azimuth from
+  // the South, so North-based azimuths (0=N, 90=E, 180=S, 270=W) are converted with +180.
+  const bearing = (azimuth: number): number | null => {
+    const dir = getDirectionForHorizontalCoordinates({ altitude: 0, azimuth: azimuth + 180 }, sm.date, sm.location, sm.config.transform)
+    const p = projection([dir[0], dir[1]])
+    if (!p) {
+      return null
+    }
+    return Math.atan2(p[1] - cy, p[0] - cx)
   }
 
   sm.ctx!.save()
 
-  // Radial azimuth ticks every 10°, from the horizon rim slightly inward.
+  // Radial azimuth ticks every 10°, sitting on the rim and pointing inward.
   sm.ctx!.beginPath()
   sm.ctx!.strokeStyle = cfg.stroke
   sm.ctx!.lineWidth = 1
   sm.ctx!.globalAlpha = cfg.opacity
   for (let az = 0; az < 360; az += 10) {
-    const edge = project(az, 0)
-    const inner = project(az, 3)
-    if (edge && inner) {
-      sm.ctx!.moveTo(edge[0], edge[1])
-      sm.ctx!.lineTo(inner[0], inner[1])
+    const a = bearing(az)
+    if (a === null) {
+      continue
     }
+    const dx = Math.cos(a)
+    const dy = Math.sin(a)
+    sm.ctx!.moveTo(cx + radius * dx, cy + radius * dy)
+    sm.ctx!.lineTo(cx + (radius - 6) * dx, cy + (radius - 6) * dy)
   }
   sm.ctx!.stroke()
 
-  // Labels placed just outside the rim, along the radial direction from the centre.
+  // Labels just outside the rim, along each direction's bearing.
   sm.ctx!.fillStyle = cfg.fill
   sm.ctx!.font = cfg.font
   sm.ctx!.textAlign = 'center'
   sm.ctx!.textBaseline = 'middle'
-  const [cx, cy] = sm.mapGeoProjection.translate()
   const labels: Array<[number, string]> = [
     [0, cfg.northLabel],
     [90, cfg.eastLabel],
@@ -556,15 +573,11 @@ export function drawCardinals (sm: Skymaps) {
     [270, '270º']
   ]
   for (const [az, text] of labels) {
-    const edge = project(az, 0)
-    if (!edge) {
+    const a = bearing(az)
+    if (a === null) {
       continue
     }
-    const dx = edge[0] - cx
-    const dy = edge[1] - cy
-    const len = Math.hypot(dx, dy) || 1
-    const off = 12
-    sm.ctx!.fillText(text, edge[0] + (dx / len) * off, edge[1] + (dy / len) * off)
+    sm.ctx!.fillText(text, cx + (radius + 12) * Math.cos(a), cy + (radius + 12) * Math.sin(a))
   }
 
   sm.ctx!.restore()
