@@ -9,10 +9,10 @@ export const backgroundConfig: BackgroundConfig = {
 
 export const horizonConfig: HorizonConfig = {
   show: true,
-  stroke: '#111111', // Line
-  width: 1.0,
-  fill: '#000000', // Area below horizon
-  opacity: 0.05
+  stroke: '#111111', // Horizon line (drawn at full opacity, independent of the fill)
+  width: 1.3,
+  fill: '#000000', // Area below horizon (drawn faintly, see opacity)
+  opacity: 0.1
 }
 
 export const daylightConfig: DaylightConfig = {

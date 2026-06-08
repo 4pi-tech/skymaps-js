@@ -9,22 +9,24 @@ export const constellationsConfig: ConstellationsConfig = {
     align: 'center',
     baseline: 'middle',
     font: [
-      '24px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, sans-serif',  // Different fonts for brighter &
-      '22px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, sans-serif',  // darker constellations
-      '21px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, sans-serif'
+      '14px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, sans-serif',  // Different fonts for brighter &
+      '13px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, sans-serif',  // darker constellations
+      '12px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, sans-serif'
     ]
   },
   lines: true,   // Show constellation lines
   lineStyle: {
     stroke: '#7876AF', // '#a5a8cc' // '$ccff00',
-    width: 3.5,
+    width: 1.3,
     opacity: 0.5
   },
   bounds: true,  // Show constellation boundaries
   boundStyle: {
     stroke: '#7876AF',
-    width: 3.0,
+    width: 1.0,
     opacity: 0.5,
     dash: [4, 4]
-  }
+  },
+  lineScale: 1,   // Host-tunable multiplier (clamped ~0.6-1.6) for line & boundary width
+  labelScale: 1   // Host-tunable multiplier (clamped ~0.6-1.6) for constellation name font size
 }

@@ -8,9 +8,9 @@ const PLANET_SYMBOL_FONT = 'bold 20px \'DejaVu Sans Mono\', \'Arial Unicode MS\'
 const PLANET_NAME_FONT = '14px \'Lucida Sans Unicode\', \'DejaVu Sans\', sans-serif'
 const CUSTOM_POINT_TEXT_FONT = '15px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, serif'
 const CONSTELLATION_FONTS = [
-  '24px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, sans-serif',
-  '22px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, sans-serif',
-  '21px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, sans-serif'
+  '14px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, sans-serif',
+  '13px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, sans-serif',
+  '12px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, sans-serif'
 ]
 
 type ThemePalette = {
@@ -67,8 +67,8 @@ function makeThemeConfig (palette: ThemePalette): ThemeConfig {
     },
     constellations: {
       nameStyle: { fill: palette.constellations, align: 'center', baseline: 'middle', font: CONSTELLATION_FONTS },
-      lineStyle: { stroke: palette.constellations, width: 3.2, opacity: 0.55 },
-      boundStyle: { stroke: palette.constellations, width: 2.6, opacity: 0.45, dash: [4, 4] }
+      lineStyle: { stroke: palette.constellations, width: 1.3, opacity: 0.55 },
+      boundStyle: { stroke: palette.constellations, width: 1.0, opacity: 0.45, dash: [4, 4] }
     },
     lines: {
       graticule: {
