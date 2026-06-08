@@ -275,6 +275,98 @@ function makeGeoZoomController (sm: Skymaps, projection: any) {
   return controller
 }
 
+function clampPan (sm: Skymaps) {
+  const extent = sm.config.panExtent || 0
+  const max = extent * Math.min(sm.setup.canvas.w, sm.setup.canvas.h)
+  sm.setup.pan.x = clamp(sm.setup.pan.x, -max, max)
+  sm.setup.pan.y = clamp(sm.setup.pan.y, -max, max)
+}
+
+// A drag controller that pans (translates) the map without rotating it. The offset is clamped
+// to ±panExtent·min(w,h) so the zenith/centre never leaves the visible area — used to nudge a
+// near-horizon object into view on an otherwise locked (non-interactive) map.
+function makePanController (sm: Skymaps) {
+  let element: HTMLElement | null = null
+  let activePointerId: number | null = null
+  let start: [number, number] = [0, 0]
+  let startPan = { x: 0, y: 0 }
+
+  const applyTranslate = () => {
+    sm.mapGeoProjection.translate([
+      sm.setup.canvas.w / 2 + sm.setup.pan.x,
+      sm.setup.canvas.h / 2 + sm.setup.pan.y
+    ])
+  }
+
+  const onPointerDown = (event: PointerEvent) => {
+    if (!element || event.button !== 0) {
+      return
+    }
+    activePointerId = event.pointerId
+    start = getEventPosition(event, element)
+    startPan = { x: sm.setup.pan.x, y: sm.setup.pan.y }
+    // @ts-ignore
+    element.setPointerCapture?.(event.pointerId)
+    element.style.cursor = 'grabbing'
+    event.preventDefault()
+  }
+
+  const onPointerMove = (event: PointerEvent) => {
+    if (!element || activePointerId === null || event.pointerId !== activePointerId) {
+      return
+    }
+    const p = getEventPosition(event, element)
+    const max = (sm.config.panExtent || 0) * Math.min(sm.setup.canvas.w, sm.setup.canvas.h)
+    sm.setup.pan.x = clamp(startPan.x + (p[0] - start[0]), -max, max)
+    sm.setup.pan.y = clamp(startPan.y + (p[1] - start[1]), -max, max)
+    applyTranslate()
+    scheduleRedraw(sm)
+  }
+
+  const onPointerUp = (event: PointerEvent) => {
+    if (activePointerId === null || event.pointerId !== activePointerId) {
+      return
+    }
+    activePointerId = null
+    if (element) {
+      element.style.cursor = 'grab'
+    }
+  }
+
+  const controller: any = {}
+
+  controller.bind = function (target: HTMLElement) {
+    if (element === target) {
+      return controller
+    }
+    controller.unbind()
+    element = target
+    element.style.touchAction = 'none'
+    element.style.cursor = 'grab'
+    element.addEventListener('pointerdown', onPointerDown)
+    window.addEventListener('pointermove', onPointerMove)
+    window.addEventListener('pointerup', onPointerUp)
+    window.addEventListener('pointercancel', onPointerUp)
+    return controller
+  }
+
+  controller.unbind = function () {
+    if (!element) {
+      return controller
+    }
+    element.removeEventListener('pointerdown', onPointerDown)
+    window.removeEventListener('pointermove', onPointerMove)
+    window.removeEventListener('pointerup', onPointerUp)
+    window.removeEventListener('pointercancel', onPointerUp)
+    element.style.cursor = ''
+    activePointerId = null
+    element = null
+    return controller
+  }
+
+  return controller
+}
+
 export function updateInteraction (sm: Skymaps) {
   if (sm.config.interactive && (!sm.geoZoom || !sm.parentElement || !sm.canvas)) {
     throw new Error('You must init parentElement and geoZoom first.')
@@ -290,6 +382,7 @@ export function updateInteraction (sm: Skymaps) {
     if (!canvasNode) {
       throw new Error('Canvas node is missing.')
     }
+    sm.geoPan?.unbind?.()
     sm.geoZoom.bind(canvasNode)
 
     if (bindingState.dblclickTarget && bindingState.dblclickHandler && bindingState.dblclickTarget !== parent) {
@@ -308,11 +401,18 @@ export function updateInteraction (sm: Skymaps) {
     }
   } else {
     sm.geoZoom?.unbind?.()
-    sm.canvas.attr('style', 'cursor: default!important')
     if (bindingState.dblclickTarget && bindingState.dblclickHandler) {
       bindingState.dblclickTarget.removeEventListener('dblclick', bindingState.dblclickHandler)
       bindingState.dblclickTarget = null
       bindingState.dblclickHandler = undefined
+    }
+    // A locked map can still allow a small clamped pan (drag without rotation).
+    const canvasNode = sm.canvas?.node?.()
+    if (sm.config.panExtent > 0 && canvasNode) {
+      sm.geoPan?.bind?.(canvasNode)
+    } else {
+      sm.geoPan?.unbind?.()
+      sm.canvas.attr('style', 'cursor: default!important')
     }
   }
 
@@ -338,6 +438,7 @@ export function unbindInteraction (sm: Skymaps) {
 
 export function updateProjection (sm: Skymaps) {
   sm.geoZoom?.unbind?.()
+  sm.geoPan?.unbind?.()
   sm.projection = constants.PROJECTIONS[sm.config.projection]
   if (!sm.projection) {
     throw new Error(`Unsupported projection "${sm.config.projection}". Choose one from constants.PROJECTIONS.`)
@@ -345,6 +446,7 @@ export function updateProjection (sm: Skymaps) {
   sm.mapGeoProjection = makeGeoProjection(sm.config.projection, sm.projection.arg, sm.config.flipEastWest).rotate([0, 0, 0])
   sm.map = geoPath().projection(sm.mapGeoProjection).context(sm.ctx)
   sm.geoZoom = makeGeoZoomController(sm, sm.mapGeoProjection)
+  sm.geoPan = makePanController(sm)
 }
 
 export function updateTransformation (sm: Skymaps) {
@@ -397,8 +499,9 @@ export function resizeCanvas (sm: Skymaps) {
 export function rescaleGeo (sm: Skymaps) {
   sm.setup.scale = (sm.projection ? sm.projection!.scale : 1) * sm.setup.container.w / 1024
 
+  clampPan(sm)
   sm.mapGeoProjection
-    .translate([sm.setup.canvas.w / 2, sm.setup.canvas.h / 2])
+    .translate([sm.setup.canvas.w / 2 + sm.setup.pan.x, sm.setup.canvas.h / 2 + sm.setup.pan.y])
     .scale(sm.setup.scale * sm.setup.zoom.level)
     .clipAngle(sm.projection!.clip ? 90 : null)
 

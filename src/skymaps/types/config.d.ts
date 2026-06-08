@@ -202,6 +202,7 @@ export interface Config extends RotationUpdatedConfig {
   adaptable: boolean
   interactive: boolean
   flipEastWest: boolean // Mirror the map horizontally (swap East side)
+  panExtent: number // 0 disables; >0 enables clamped drag-pan (no rotation), as a fraction of min(w,h)
 
   stars: StarsConfig
   dsos: DSOSConfig

@@ -25,7 +25,8 @@ export const makeInitialSkymaps = function (partialConfig?: object): Skymaps {
       pixelRatio: 1,
       container: { w: 0, h: 0 },
       canvas: { w: 0, h: 0, top: 0, left: 0 },
-      zoom: { extent: constants.ZOOM_EXTENT, level: constants.ZOOM_LEVEL }
+      zoom: { extent: constants.ZOOM_EXTENT, level: constants.ZOOM_LEVEL },
+      pan: { x: 0, y: 0 }
     },
     dataLoader: makeDataLoader(fullConfig.dataurl),
     drawParams: {
