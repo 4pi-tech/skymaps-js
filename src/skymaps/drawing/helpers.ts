@@ -5,6 +5,22 @@ import * as constants from '../constants'
 
 const d3_radians = Math.PI / 180
 
+// Host-facing size knobs are intentionally limited to a short range so a slider
+// can never make a layer disappear or overwhelm the chart.
+const SCALE_MIN = 0.6
+const SCALE_MAX = 1.6
+
+export function clampScale (value: number | undefined | null, min = SCALE_MIN, max = SCALE_MAX): number {
+  const n = typeof value === 'number' && Number.isFinite(value) ? value : 1
+  return Math.min(max, Math.max(min, n))
+}
+
+// Multiply the leading "<number>px" of a CSS font string by `factor` (e.g. 'bold 14px ...').
+export function scaleFontSize (font: string, factor: number): string {
+  if (!font || factor === 1) return font
+  return font.replace(/(\d+(?:\.\d+)?)px/, (_m, n) => `${+(parseFloat(n) * factor).toFixed(2)}px`)
+}
+
 function slightlyFasterDistance (a0: number, a1: number, b0: number, b1: number) {
   var DeltaLambda = (b0 - a0) * d3_radians
   var Phi0 = a1 * d3_radians, Phi1 = b1 * d3_radians
@@ -114,10 +130,11 @@ export function dsoShape (sm: Skymaps, type?: string) {
 }
 
 export function dsoSize (sm: Skymaps, prop: FeatureDSOProperties) {
+  const scale = clampScale(sm.config.dsos.scale)
   if (!prop.mag || prop.mag === 999) {
-    return Math.pow(parseInt(prop.dim) * sm.drawParams.dsobase * sm.drawParams.adapt / 7, 0.5)
+    return scale * Math.pow(parseInt(prop.dim) * sm.drawParams.dsobase * sm.drawParams.adapt / 7, 0.5)
   } else {
-    return Math.pow(2 * sm.drawParams.dsobase * sm.drawParams.adapt - prop.mag, sm.drawParams.dsoexp)
+    return scale * Math.pow(2 * sm.drawParams.dsobase * sm.drawParams.adapt - prop.mag, sm.drawParams.dsoexp)
   }
 }
 
@@ -147,7 +164,8 @@ export function starPropername (sm: Skymaps, id: string) {
 
 export function starSize (sm: Skymaps, props: FeatureStarProperties) {
   if (props.mag === null) return 0.1
-  var r = sm.config.stars.size * sm.drawParams.adapt * Math.exp(sm.config.stars.exponent * (props.mag + 2))
+  const scale = clampScale(sm.config.stars.scale)
+  var r = scale * sm.config.stars.size * sm.drawParams.adapt * Math.exp(sm.config.stars.exponent * (props.mag + 2))
   return Math.max(r, 0.1)
 }
 

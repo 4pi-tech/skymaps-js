@@ -101,7 +101,10 @@ export async function prepareDrawing (sm: Skymaps) {
   // Always clear planets first
   clearPlanetDrawing(sm)
   sm.dataLoader.origin = prepareOriginKeplerData()
-  if (sm.config.planets.show) {
+  // The daylight gradient needs the Sun's position, which is sourced from the prepared planet
+  // bodies. Prepare them whenever planets OR daylight are shown so daylight works even when the
+  // planet symbols themselves are hidden (drawPlanets stays gated on planets.show in redraw()).
+  if (sm.config.planets.show || sm.config.daylight.show) {
     const planetsData = await sm.dataLoader.fetchData('planets')
     if (!isCurrent()) return
     const transformedPlanetsData = transformData(sm.config.transform, planetsData)
@@ -190,7 +193,23 @@ export function preparePlaneLinesDrawing (sm: Skymaps) {
   }
 }
 
+function reverseMilkyWayFeature (feature: any): any {
+  const geometry = feature.geometry
+  const coordinates = geometry.type === 'MultiPolygon'
+    ? geometry.coordinates.map((poly: number[][][]) => poly.map((ring: number[][]) => ring.slice().reverse()))
+    : geometry.type === 'Polygon'
+      ? geometry.coordinates.map((ring: number[][]) => ring.slice().reverse())
+      : geometry.coordinates
+  return { ...feature, geometry: { ...geometry, coordinates } }
+}
+
 export function prepareMilkyWayDrawing (sm: Skymaps, data: GeoJsonData) {
+  // Keep the feature list (and a pre-reversed copy) for the clipped-projection renderer, which
+  // picks the orientation-correct winding per feature. Recomputed here because `data` changes
+  // with the coordinate transform.
+  sm.drawComponents.mwFeatures = data.features
+  sm.drawComponents.mwFeaturesReversed = data.features.map(reverseMilkyWayFeature)
+
   if (sm.container.selectAll(sm.parentElement + ' .mw').empty()) {
     sm.container
       .selectAll(sm.parentElement + ' .mway')
@@ -199,7 +218,7 @@ export function prepareMilkyWayDrawing (sm: Skymaps, data: GeoJsonData) {
       .append('path')
       .attr('class', 'mw')
   }
-  
+
   if (sm.container.selectAll(sm.parentElement + ' .mwbg').empty()) {
     const mwDataBackground = prepareMWBackground(data)
     sm.container

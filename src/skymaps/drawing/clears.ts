@@ -15,6 +15,8 @@ export function clearPlaneLinesDrawing (sm: Skymaps) {
 }
 
 export function clearMilkyWayDrawing (sm: Skymaps) {
+  sm.drawComponents.mwFeatures = []
+  sm.drawComponents.mwFeaturesReversed = []
   clearClassesDrawing(sm, ['mw', 'mwbg'])
 }
 

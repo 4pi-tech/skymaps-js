@@ -65,6 +65,20 @@ export function initCanvasAndContainer (sm: Skymaps) {
   sm.container = select(sm.parentElement).append('container')
 }
 
+// Deep-merge a dictionary of per-key style objects (e.g. dsos.symbols, planets.symbols) so a
+// partial update of one entry's colour does not drop the sibling keys or the other properties
+// (shape, stroke, letter, ...) of that entry.
+function mergeStyleDict (master: any, partial: any): any {
+  if (!partial) {
+    return { ...master }
+  }
+  const result: any = { ...master }
+  for (const key of Object.keys(partial)) {
+    result[key] = { ...(master?.[key] || {}), ...partial[key] }
+  }
+  return result
+}
+
 function mergeConfigLayers (masterConfig: Config, partialConfig: any): Config {
   return {
     ...masterConfig,
@@ -79,7 +93,16 @@ function mergeConfigLayers (masterConfig: Config, partialConfig: any): Config {
     },
     dsos: {
       ...masterConfig.dsos,
-      ...partialConfig.dsos
+      ...partialConfig.dsos,
+      style: {
+        ...(masterConfig.dsos as any).style,
+        ...partialConfig.dsos?.style,
+      },
+      nameStyle: {
+        ...(masterConfig.dsos as any).nameStyle,
+        ...partialConfig.dsos?.nameStyle,
+      },
+      symbols: mergeStyleDict((masterConfig.dsos as any).symbols, partialConfig.dsos?.symbols)
     },
     stars: {
       ...masterConfig.stars,
@@ -87,11 +110,20 @@ function mergeConfigLayers (masterConfig: Config, partialConfig: any): Config {
       style: {
         ...masterConfig.stars.style,
         ...partialConfig.stars?.style,
+      },
+      designationStyle: {
+        ...(masterConfig.stars as any).designationStyle,
+        ...partialConfig.stars?.designationStyle,
+      },
+      propernameStyle: {
+        ...(masterConfig.stars as any).propernameStyle,
+        ...partialConfig.stars?.propernameStyle,
       }
     },
     planets: {
       ...masterConfig.planets,
       ...partialConfig.planets,
+      symbols: mergeStyleDict(masterConfig.planets.symbols, partialConfig.planets?.symbols),
       symbolStyle: {
         ...masterConfig.planets.symbolStyle,
         ...partialConfig.planets?.symbolStyle,

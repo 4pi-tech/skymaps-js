@@ -16,6 +16,8 @@ export const dsosConfig: DSOSConfig = {
   nameLimit: 4,  // Show only names for DSOs brighter than nameLimit
   size: null,    // Optional seperate scale size for DSOs, null = stars.size
   exponent: 1.4, // Scale exponent for DSO size, larger = more non-linear
+  scale: 1,      // Host-tunable multiplier (clamped ~0.6-1.6) for DSO symbol size
+  labelScale: 1, // Host-tunable multiplier (clamped ~0.6-1.6) for DSO label font size
   data: 'dsos.6',  // Data source for DSOs
   symbols: {  // DSO symbol styles
     gg: { shape: 'circle', fill: '#ff0000' },                                 // Galaxy cluster

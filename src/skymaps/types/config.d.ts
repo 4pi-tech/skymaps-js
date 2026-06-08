@@ -22,6 +22,8 @@ export interface StarsConfig {
   propernameLimit: number
   size: number
   exponent: number
+  scale?: number      // Clamped multiplier (~0.6-1.6) for star marker size
+  labelScale?: number // Clamped multiplier (~0.6-1.6) for star label font size
   data: string // TODO: make enum
 }
 
@@ -36,6 +38,8 @@ export interface DSOSConfig {
   nameLimit: number
   size: null | number
   exponent: number
+  scale?: number      // Clamped multiplier (~0.6-1.6) for DSO symbol size
+  labelScale?: number // Clamped multiplier (~0.6-1.6) for DSO label font size
   data: string
   symbols: {
     [key: string]: { shape: string, fill: string, stroke?: string, width?: number }
@@ -51,6 +55,8 @@ export interface ConstellationsConfig {
   lineStyle: object
   bounds: boolean
   boundStyle: object
+  lineScale?: number  // Clamped multiplier (~0.6-1.6) for constellation line/boundary width
+  labelScale?: number // Clamped multiplier (~0.6-1.6) for constellation name font size
 }
 
 export interface MilkyWayConfig {
