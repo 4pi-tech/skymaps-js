@@ -183,9 +183,20 @@ function makeGeoZoomController (sm: Skymaps, projection: any) {
     projection.scale(view.k)
     const mouse1 = getEventPosition(event, element)
     const between = rotateBetween(zoomPoint, position(projection, mouse1))
-    projection.rotate(view.r = eulerFromQuaternion(rotate = between
+    let nextRotate = between
       ? multiply(rotate, between)
-      : multiply(bank(projection, mouse0, mouse1), rotate)))
+      : multiply(bank(projection, mouse0, mouse1), rotate)
+    let euler = eulerFromQuaternion(nextRotate)
+    // Bounded recenter mode: when the map is not freely interactive but a dragLimit is set,
+    // keep North up (roll = 0) and don't let the centre stray more than dragLimit° from the
+    // zenith — so the user can recentre/zoom on a low target without losing the night's
+    // orientation (and without needing to hit "Home").
+    if (!sm.config.interactive && sm.config.dragLimit > 0) {
+      euler = constrainCenterEuler(sm, euler)
+      nextRotate = quaternionFromEuler(euler)
+    }
+    rotate = nextRotate
+    projection.rotate(view.r = euler)
     mouse0 = mouse1
     scheduleRedraw(sm)
   }
@@ -275,100 +286,28 @@ function makeGeoZoomController (sm: Skymaps, projection: any) {
   return controller
 }
 
-function clampPan (sm: Skymaps) {
-  const extent = sm.config.panExtent || 0
-  const max = extent * Math.min(sm.setup.canvas.w, sm.setup.canvas.h)
-  sm.setup.pan.x = clamp(sm.setup.pan.x, -max, max)
-  sm.setup.pan.y = clamp(sm.setup.pan.y, -max, max)
-}
-
-// A drag controller that pans (translates) the map without rotating it. The offset is clamped
-// to ±panExtent·min(w,h) so the zenith/centre never leaves the visible area — used to nudge a
-// near-horizon object into view on an otherwise locked (non-interactive) map.
-function makePanController (sm: Skymaps) {
-  let element: HTMLElement | null = null
-  let activePointerId: number | null = null
-  let start: [number, number] = [0, 0]
-  let startPan = { x: 0, y: 0 }
-
-  const applyTranslate = () => {
-    sm.mapGeoProjection.translate([
-      sm.setup.canvas.w / 2 + sm.setup.pan.x,
-      sm.setup.canvas.h / 2 + sm.setup.pan.y
-    ])
+// Clamp a drag-produced rotation so the map centre stays within `dragLimit` degrees of the
+// zenith and North stays up (roll = 0). Returns the corrected euler [-lon, -lat, 0].
+function constrainCenterEuler (sm: Skymaps, euler: number[]): number[] {
+  const limit = sm.config.dragLimit || 0
+  if (limit <= 0) {
+    return euler
   }
-
-  const onPointerDown = (event: PointerEvent) => {
-    if (!element || event.button !== 0) {
-      return
-    }
-    activePointerId = event.pointerId
-    start = getEventPosition(event, element)
-    startPan = { x: sm.setup.pan.x, y: sm.setup.pan.y }
-    // @ts-ignore
-    element.setPointerCapture?.(event.pointerId)
-    element.style.cursor = 'grabbing'
-    event.preventDefault()
+  const home = getZenith(sm.date, sm.location, sm.config.transform)
+  let center: number[] = [-euler[0], -euler[1]]
+  const limitRad = limit * radians
+  const d = geoDistance([home[0], home[1]], center as [number, number])
+  if (d > limitRad && d > 0) {
+    const p = geoInterpolate([home[0], home[1]], center as [number, number])(limitRad / d)
+    center = [p[0], p[1]]
   }
-
-  const onPointerMove = (event: PointerEvent) => {
-    if (!element || activePointerId === null || event.pointerId !== activePointerId) {
-      return
-    }
-    const p = getEventPosition(event, element)
-    const max = (sm.config.panExtent || 0) * Math.min(sm.setup.canvas.w, sm.setup.canvas.h)
-    sm.setup.pan.x = clamp(startPan.x + (p[0] - start[0]), -max, max)
-    sm.setup.pan.y = clamp(startPan.y + (p[1] - start[1]), -max, max)
-    applyTranslate()
-    scheduleRedraw(sm)
-  }
-
-  const onPointerUp = (event: PointerEvent) => {
-    if (activePointerId === null || event.pointerId !== activePointerId) {
-      return
-    }
-    activePointerId = null
-    if (element) {
-      element.style.cursor = 'grab'
-    }
-  }
-
-  const controller: any = {}
-
-  controller.bind = function (target: HTMLElement) {
-    if (element === target) {
-      return controller
-    }
-    controller.unbind()
-    element = target
-    element.style.touchAction = 'none'
-    element.style.cursor = 'grab'
-    element.addEventListener('pointerdown', onPointerDown)
-    window.addEventListener('pointermove', onPointerMove)
-    window.addEventListener('pointerup', onPointerUp)
-    window.addEventListener('pointercancel', onPointerUp)
-    return controller
-  }
-
-  controller.unbind = function () {
-    if (!element) {
-      return controller
-    }
-    element.removeEventListener('pointerdown', onPointerDown)
-    window.removeEventListener('pointermove', onPointerMove)
-    window.removeEventListener('pointerup', onPointerUp)
-    window.removeEventListener('pointercancel', onPointerUp)
-    element.style.cursor = ''
-    activePointerId = null
-    element = null
-    return controller
-  }
-
-  return controller
+  return [-center[0], -center[1], 0]
 }
 
 export function updateInteraction (sm: Skymaps) {
-  if (sm.config.interactive && (!sm.geoZoom || !sm.parentElement || !sm.canvas)) {
+  // Drag is allowed when the map is freely interactive OR when a bounded recenter is configured.
+  const dragEnabled = sm.config.interactive || sm.config.dragLimit > 0
+  if (dragEnabled && (!sm.geoZoom || !sm.parentElement || !sm.canvas)) {
     throw new Error('You must init parentElement and geoZoom first.')
   }
 
@@ -377,42 +316,35 @@ export function updateInteraction (sm: Skymaps) {
     ? document.querySelector(sm.parentElement)
     : sm.parentElement
 
-  if (sm.config.interactive) {
+  if (dragEnabled) {
     const canvasNode = sm.canvas.node()
     if (!canvasNode) {
       throw new Error('Canvas node is missing.')
     }
-    sm.geoPan?.unbind?.()
     sm.geoZoom.bind(canvasNode)
+    // A bounded-recenter (locked) map shows a grab cursor; a freely interactive one keeps the default.
+    sm.canvas.attr('style', sm.config.interactive ? '' : 'cursor: grab')
 
-    if (bindingState.dblclickTarget && bindingState.dblclickHandler && bindingState.dblclickTarget !== parent) {
-      bindingState.dblclickTarget.removeEventListener('dblclick', bindingState.dblclickHandler)
-      bindingState.dblclickTarget = null
-      bindingState.dblclickHandler = undefined
-    }
-
-    if (parent instanceof HTMLElement && !bindingState.dblclickHandler) {
+    // Double-click-to-zoom is reserved for fully interactive maps.
+    if (sm.config.interactive && parent instanceof HTMLElement && !bindingState.dblclickHandler) {
       bindingState.dblclickHandler = (event: MouseEvent) => {
         event.preventDefault()
         sm.zoomBy(1.5625)
       }
       bindingState.dblclickTarget = parent
       parent.addEventListener('dblclick', bindingState.dblclickHandler)
-    }
-  } else {
-    sm.geoZoom?.unbind?.()
-    if (bindingState.dblclickTarget && bindingState.dblclickHandler) {
+    } else if (!sm.config.interactive && bindingState.dblclickTarget && bindingState.dblclickHandler) {
       bindingState.dblclickTarget.removeEventListener('dblclick', bindingState.dblclickHandler)
       bindingState.dblclickTarget = null
       bindingState.dblclickHandler = undefined
     }
-    // A locked map can still allow a small clamped pan (drag without rotation).
-    const canvasNode = sm.canvas?.node?.()
-    if (sm.config.panExtent > 0 && canvasNode) {
-      sm.geoPan?.bind?.(canvasNode)
-    } else {
-      sm.geoPan?.unbind?.()
-      sm.canvas.attr('style', 'cursor: default!important')
+  } else {
+    sm.geoZoom?.unbind?.()
+    sm.canvas.attr('style', 'cursor: default!important')
+    if (bindingState.dblclickTarget && bindingState.dblclickHandler) {
+      bindingState.dblclickTarget.removeEventListener('dblclick', bindingState.dblclickHandler)
+      bindingState.dblclickTarget = null
+      bindingState.dblclickHandler = undefined
     }
   }
 
@@ -438,7 +370,6 @@ export function unbindInteraction (sm: Skymaps) {
 
 export function updateProjection (sm: Skymaps) {
   sm.geoZoom?.unbind?.()
-  sm.geoPan?.unbind?.()
   sm.projection = constants.PROJECTIONS[sm.config.projection]
   if (!sm.projection) {
     throw new Error(`Unsupported projection "${sm.config.projection}". Choose one from constants.PROJECTIONS.`)
@@ -446,7 +377,6 @@ export function updateProjection (sm: Skymaps) {
   sm.mapGeoProjection = makeGeoProjection(sm.config.projection, sm.projection.arg, sm.config.flipEastWest).rotate([0, 0, 0])
   sm.map = geoPath().projection(sm.mapGeoProjection).context(sm.ctx)
   sm.geoZoom = makeGeoZoomController(sm, sm.mapGeoProjection)
-  sm.geoPan = makePanController(sm)
 }
 
 export function updateTransformation (sm: Skymaps) {
@@ -499,9 +429,8 @@ export function resizeCanvas (sm: Skymaps) {
 export function rescaleGeo (sm: Skymaps) {
   sm.setup.scale = (sm.projection ? sm.projection!.scale : 1) * sm.setup.container.w / 1024
 
-  clampPan(sm)
   sm.mapGeoProjection
-    .translate([sm.setup.canvas.w / 2 + sm.setup.pan.x, sm.setup.canvas.h / 2 + sm.setup.pan.y])
+    .translate([sm.setup.canvas.w / 2, sm.setup.canvas.h / 2])
     .scale(sm.setup.scale * sm.setup.zoom.level)
     .clipAngle(sm.projection!.clip ? 90 : null)
 

@@ -9,7 +9,6 @@ export interface SkymapsSetup {
   container: { w: number, h: number },
   canvas: { w: number, h: number, top: number, left: number },
   zoom: { extent: number, level: number }
-  pan: { x: number, y: number } // Screen-space pan offset (clamped), see config.panExtent
 }
 
 export interface SkymapsData {
@@ -57,7 +56,6 @@ export interface Skymaps {
   mapGeoProjection?: any
   map?: any
   geoZoom?: any
-  geoPan?: any
 
   ready: boolean
   setup: SkymapsSetup

@@ -62,8 +62,8 @@ export const useSkymaps = function (initialConfig: any = {}) {
       await prepareDrawing(skymaps)
       resizeCanvas(skymaps)
     } else {
-      // Re-bind interaction when the pan/rotation mode changes (engine already started).
-      if (('panExtent' in partialConfig || 'interactive' in partialConfig) && skymaps.geoZoom) {
+      // Re-bind interaction when the drag/rotation mode changes (engine already started).
+      if (('dragLimit' in partialConfig || 'interactive' in partialConfig) && skymaps.geoZoom) {
         updateInteraction(skymaps)
       }
       await prepareDrawing(skymaps)

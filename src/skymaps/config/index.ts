@@ -24,7 +24,7 @@ const defaultConfig: Config = {
   adaptable: true,    // Sizes are increased with higher zoom-levels
   interactive: true,  // Enable zooming and rotation with mousewheel and dragging
   flipEastWest: false, // Mirror the map horizontally (move East to the other side)
-  panExtent: 0, // 0 = no pan. >0 enables a clamped drag-pan (no rotation) up to this fraction of min(w,h)
+  dragLimit: 0, // 0 = locked. >0 enables a bounded drag-to-recenter (North kept up), up to this many degrees from the zenith
 
   mw: milkyWayConfig,
   dsos: dsosConfig,
