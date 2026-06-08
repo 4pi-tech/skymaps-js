@@ -9,7 +9,7 @@ import {
 } from '../types'
 import { transformCoordinates } from '../data'
 import { makeSymbol } from './symbols'
-import { getNadir, getZenith } from '../utils'
+import { getDirectionForHorizontalCoordinates, getNadir, getZenith } from '../utils'
 import {
   clampScale,
   clip,
@@ -507,6 +507,67 @@ export function drawHorizon (sm: Skymaps) {
     }
     sm.ctx!.restore()
   }
+}
+
+// Draw cardinal direction markers (N / E / 180º / 270º) and azimuth ticks around the horizon
+// edge. On a zenith-centred map the visible disk rim IS the horizon (altitude 0), so the
+// markers land on the rim; positions follow the current date/location/transform and the
+// `flipEastWest` orientation automatically (they go through the projection).
+export function drawCardinals (sm: Skymaps) {
+  const cfg = sm.config.cardinals
+  if (!cfg.show || !sm.date || !sm.location) {
+    return
+  }
+
+  // aa-js measures azimuth from the South; we take North-based azimuths (0=N, 90=E, 180=S,
+  // 270=W) and convert with +180 (same correction night-explorer applies the other way).
+  const project = (azimuth: number, altitude: number): [number, number] | null => {
+    const dir = getDirectionForHorizontalCoordinates({ altitude, azimuth: azimuth + 180 }, sm.date, sm.location, sm.config.transform)
+    return sm.mapGeoProjection([dir[0], dir[1]]) as [number, number] | null
+  }
+
+  sm.ctx!.save()
+
+  // Radial azimuth ticks every 10°, from the horizon rim slightly inward.
+  sm.ctx!.beginPath()
+  sm.ctx!.strokeStyle = cfg.stroke
+  sm.ctx!.lineWidth = 1
+  sm.ctx!.globalAlpha = cfg.opacity
+  for (let az = 0; az < 360; az += 10) {
+    const edge = project(az, 0)
+    const inner = project(az, 3)
+    if (edge && inner) {
+      sm.ctx!.moveTo(edge[0], edge[1])
+      sm.ctx!.lineTo(inner[0], inner[1])
+    }
+  }
+  sm.ctx!.stroke()
+
+  // Labels placed just outside the rim, along the radial direction from the centre.
+  sm.ctx!.fillStyle = cfg.fill
+  sm.ctx!.font = cfg.font
+  sm.ctx!.textAlign = 'center'
+  sm.ctx!.textBaseline = 'middle'
+  const [cx, cy] = sm.mapGeoProjection.translate()
+  const labels: Array<[number, string]> = [
+    [0, cfg.northLabel],
+    [90, cfg.eastLabel],
+    [180, '180º'],
+    [270, '270º']
+  ]
+  for (const [az, text] of labels) {
+    const edge = project(az, 0)
+    if (!edge) {
+      continue
+    }
+    const dx = edge[0] - cx
+    const dy = edge[1] - cy
+    const len = Math.hypot(dx, dy) || 1
+    const off = 12
+    sm.ctx!.fillText(text, edge[0] + (dx / len) * off, edge[1] + (dy / len) * off)
+  }
+
+  sm.ctx!.restore()
 }
 
 export function drawDaylight (sm: Skymaps) {

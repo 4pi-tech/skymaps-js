@@ -117,7 +117,7 @@ function applyProjectionArgument (projection: any, projectionKey: string, projec
   }
 }
 
-function makeGeoProjection (projectionKey: string, projectionArg: number | null) {
+function makeGeoProjection (projectionKey: string, projectionArg: number | null, flipEastWest: boolean = false) {
   let projection: any
 
   if (projectionKey === 'twoPointEquidistant') {
@@ -136,8 +136,10 @@ function makeGeoProjection (projectionKey: string, projectionArg: number | null)
     applyProjectionArgument(projection, projectionKey, projectionArg)
   }
 
+  // The map is mirrored by default (reflectX(true)) so it reads as the sky seen from the
+  // ground looking up. `flipEastWest` swaps that, moving East to the other side.
   if (typeof projection.reflectX === 'function') {
-    projection.reflectX(true)
+    projection.reflectX(!flipEastWest)
   }
 
   return projection
@@ -340,7 +342,7 @@ export function updateProjection (sm: Skymaps) {
   if (!sm.projection) {
     throw new Error(`Unsupported projection "${sm.config.projection}". Choose one from constants.PROJECTIONS.`)
   }
-  sm.mapGeoProjection = makeGeoProjection(sm.config.projection, sm.projection.arg).rotate([0, 0, 0])
+  sm.mapGeoProjection = makeGeoProjection(sm.config.projection, sm.projection.arg, sm.config.flipEastWest).rotate([0, 0, 0])
   sm.map = geoPath().projection(sm.mapGeoProjection).context(sm.ctx)
   sm.geoZoom = makeGeoZoomController(sm, sm.mapGeoProjection)
 }

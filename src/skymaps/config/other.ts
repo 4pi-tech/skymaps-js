@@ -1,4 +1,4 @@
-import { BackgroundConfig, DaylightConfig, HorizonConfig } from '../types'
+import { BackgroundConfig, CardinalsConfig, DaylightConfig, HorizonConfig } from '../types'
 
 export const backgroundConfig: BackgroundConfig = {
   fill: '#ffffff',
@@ -17,4 +17,17 @@ export const horizonConfig: HorizonConfig = {
 
 export const daylightConfig: DaylightConfig = {
   show: false
+}
+
+// Cardinal direction markers (N / E / 180º / 270º) and azimuth ticks drawn around the
+// horizon edge of a zenith-centred map. Off by default; positions are computed from the
+// current date/location, so the map must have those set for them to appear.
+export const cardinalsConfig: CardinalsConfig = {
+  show: false,
+  stroke: '#9aa0a6',
+  fill: '#6b7177',
+  font: '12px \'Lucida Sans Unicode\', \'DejaVu Sans\', Helvetica, Arial, sans-serif',
+  opacity: 1,
+  northLabel: 'N',
+  eastLabel: 'E'
 }

@@ -5,7 +5,7 @@ import { starsConfig } from './stars'
 import { planetsConfig } from './planets'
 import { constellationsConfig } from './constellations'
 import { linesConfig } from './lines'
-import { backgroundConfig, daylightConfig, horizonConfig } from './other'
+import { backgroundConfig, cardinalsConfig, daylightConfig, horizonConfig } from './other'
 import { customLinesConfig, customPointsConfig } from './custom'
 import { defaultSkymapTheme } from '../themes'
 
@@ -23,7 +23,8 @@ const defaultConfig: Config = {
   orientationfixed: true,  // Keep orientation angle the same as center[2]
   adaptable: true,    // Sizes are increased with higher zoom-levels
   interactive: true,  // Enable zooming and rotation with mousewheel and dragging
-  
+  flipEastWest: false, // Mirror the map horizontally (move East to the other side)
+
   mw: milkyWayConfig,
   dsos: dsosConfig,
   stars: starsConfig,
@@ -33,6 +34,7 @@ const defaultConfig: Config = {
   background: backgroundConfig,
   horizon: horizonConfig,
   daylight: daylightConfig,
+  cardinals: cardinalsConfig,
   customPoints: customPointsConfig,
   customLines: customLinesConfig
 }

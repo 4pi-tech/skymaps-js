@@ -161,6 +161,10 @@ function mergeConfigLayers (masterConfig: Config, partialConfig: any): Config {
       ...masterConfig.daylight,
       ...partialConfig.daylight
     },
+    cardinals: {
+      ...masterConfig.cardinals,
+      ...partialConfig.cardinals
+    },
     customPoints: {
       ...masterConfig.customPoints,
       ...partialConfig.customPoints,

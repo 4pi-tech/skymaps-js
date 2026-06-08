@@ -7,6 +7,7 @@ import { getDirectionForEquatorialCoordinates, getZenith } from './utils'
 import {
   clearCanvas,
   drawBackground,
+  drawCardinals,
   drawConstellationBorders,
   drawConstellationLines,
   drawConstellationNames,
@@ -43,6 +44,12 @@ export const useSkymaps = function (initialConfig: any = {}) {
   
   skymaps.updateConfig = async function (partialConfig: any = {}) {
     skymaps.config = getMergedConfig(skymaps.config, partialConfig)
+    // A standalone east-west flip just toggles reflectX on the live projection (no need to
+    // rebuild it). When the projection itself changes, updateProjection() applies the flip.
+    if ('flipEastWest' in partialConfig && !('projection' in partialConfig) &&
+      skymaps.mapGeoProjection && typeof skymaps.mapGeoProjection.reflectX === 'function') {
+      skymaps.mapGeoProjection.reflectX(!skymaps.config.flipEastWest)
+    }
     if ('projection' in partialConfig) {
       updateProjection(skymaps)
     }
@@ -108,6 +115,9 @@ export const useSkymaps = function (initialConfig: any = {}) {
       drawDaylight(skymaps)
     }
     drawOutline(skymaps)
+    if (skymaps.config.cardinals.show) {
+      drawCardinals(skymaps)
+    }
   }
   
   skymaps.zoomBy = function (factor: number) {

@@ -118,6 +118,16 @@ export interface DaylightConfig {
   show: boolean
 }
 
+export interface CardinalsConfig {
+  show: boolean
+  stroke: string
+  fill: string
+  font: string
+  opacity: number
+  northLabel: string
+  eastLabel: string
+}
+
 export interface CustomPointsConfig {
   markerStyle: {
     fillStyle: string
@@ -191,6 +201,7 @@ export interface Config extends RotationUpdatedConfig {
   orientationfixed: boolean
   adaptable: boolean
   interactive: boolean
+  flipEastWest: boolean // Mirror the map horizontally (swap East side)
 
   stars: StarsConfig
   dsos: DSOSConfig
@@ -201,6 +212,7 @@ export interface Config extends RotationUpdatedConfig {
   background: BackgroundConfig
   horizon: HorizonConfig
   daylight: DaylightConfig
+  cardinals: CardinalsConfig
   customPoints: CustomPointsConfig
   customLines: CustomLinesConfig
 }
