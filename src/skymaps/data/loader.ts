@@ -1,4 +1,3 @@
-import axios from 'axios'
 import { DataLoader, GeoJsonData } from '../types'
 import { decompressSync, strFromU8 } from 'fflate'
 import { createStore, get, set } from 'idb-keyval'
@@ -27,11 +26,16 @@ const makeDataLoader = function (baseURL: string): DataLoader {
       data = await get(filename, customStore)
     }
     if (!data) {
-      const compressedResponse = await axios.get(baseURL + filename + '.json.gz', { responseType: 'arraybuffer' })
-      if (compressedResponse.status < 200 || compressedResponse.status >= 300) {
+      // Public catalog data on the CDN. Use a plain `fetch` rather than the host app's
+      // axios — that shared instance may carry `withCredentials` and an `Authorization`
+      // default header, turning this into a credentialed CORS preflight that the CDN's
+      // wildcard `Access-Control-Allow-Origin: *` rejects. A bare GET stays a simple,
+      // uncredentialed request that the wildcard CORS policy allows.
+      const response = await fetch(baseURL + filename + '.json.gz')
+      if (!response.ok) {
         return null
       }
-      const compressed = new Uint8Array(compressedResponse.data)
+      const compressed = new Uint8Array(await response.arrayBuffer())
       data = JSON.parse(strFromU8(decompressSync(compressed)))
       await set(filename, data, customStore)
     }
