@@ -522,6 +522,18 @@ export function rotate (sm: Skymaps) {
   return interval
 }
 
+// Record a freshly applied projection scale as a multiplier of the
+// fit-to-container base scale. `rescaleGeo` rebuilds the projection scale as
+// `setup.scale * setup.zoom.level` on every resize/projection/transform change,
+// so keeping `level` in sync here is what makes a zoom survive those rebuilds
+// (and lets hosts persist it). We derive it from the scale we just set rather
+// than reading the projection back, so it is correct even mid-animation.
+function syncZoomLevel (sm: Skymaps, appliedScale: number) {
+  if (sm.setup.scale) {
+    sm.setup.zoom.level = appliedScale / sm.setup.scale
+  }
+}
+
 export function zoomToScale (sm: Skymaps, scale: number, animateZoom?: boolean) {
   const ext = sm.geoZoom.scaleExtent()
   const sc0 = sm.mapGeoProjection.scale()
@@ -529,6 +541,7 @@ export function zoomToScale (sm: Skymaps, scale: number, animateZoom?: boolean) 
 
   if (!sm.config.animate && !animateZoom) {
     sm.geoZoom.scale(sc1)
+    syncZoomLevel(sm, sc1)
     sm.redraw()
     return 0
   }
@@ -536,7 +549,9 @@ export function zoomToScale (sm: Skymaps, scale: number, animateZoom?: boolean) 
   const interval = constants.ANIMINTERVAL_Z * Math.sqrt(Math.abs(1 - scale / sc0))
   const zTween = interpolateNumber(sc0, sc1)
   animate(sm, interval, (t: number) => {
-    sm.geoZoom.scale(zTween(t))
+    const s = zTween(t)
+    sm.geoZoom.scale(s)
+    syncZoomLevel(sm, s)
     sm.redraw()
   })
 
