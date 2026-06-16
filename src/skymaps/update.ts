@@ -426,8 +426,18 @@ export function resizeCanvas (sm: Skymaps) {
   sm.ctx!.setTransform(sm.setup.pixelRatio, 0, 0, sm.setup.pixelRatio, 0, 0)
 }
 
+// The projection scale is normalized so that a reference dimension of 1024px
+// renders the full-sky disk at the projection's nominal scale. We use the
+// SMALLER of the container's width and height as that reference (not the width
+// alone) so the disk always fits within BOTH dimensions and stays centred. Using
+// width only made the disk overflow vertically — and get clipped — whenever the
+// container was wider than it was tall.
+export function scaleReference (sm: Skymaps) {
+  return Math.min(sm.setup.container.w, sm.setup.container.h)
+}
+
 export function rescaleGeo (sm: Skymaps) {
-  sm.setup.scale = (sm.projection ? sm.projection!.scale : 1) * sm.setup.container.w / 1024
+  sm.setup.scale = (sm.projection ? sm.projection!.scale : 1) * scaleReference(sm) / 1024
 
   sm.mapGeoProjection
     .translate([sm.setup.canvas.w / 2, sm.setup.canvas.h / 2])
@@ -467,7 +477,7 @@ export function rotate (sm: Skymaps) {
   let zTween: any = null
   let oTween: any = null
 
-  const scale = sm.projection!.scale * sm.setup.container.w / 1024
+  const scale = sm.projection!.scale * scaleReference(sm) / 1024
 
   if (originalScale > scale * constants.ANIMSCALE) {
     zTween = interpolateNumber(originalScale, scale)

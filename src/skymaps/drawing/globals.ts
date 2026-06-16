@@ -1,12 +1,14 @@
 import { Skymaps } from '../types'
+import { scaleReference } from '../update'
 
 export function refreshDrawParams (sm: Skymaps) {
   const currentRotation = sm.mapGeoProjection.rotate()
   sm.config.center = [-currentRotation[0], -currentRotation[1], currentRotation[2]]
 
-  const width = sm.setup.container.w
+  // Keep the star-size adapt factor consistent with rescaleGeo: scale off the
+  // smaller container dimension, not the width alone.
   const zoomLevel = sm.setup.zoom.level
-  const scale = sm.projection!.scale * width / 1024 * zoomLevel
+  const scale = sm.projection!.scale * scaleReference(sm) / 1024 * zoomLevel
 
   sm.drawParams = {
     adapt: sm.config.adaptable ? Math.sqrt(sm.mapGeoProjection.scale() / scale) : 1,
