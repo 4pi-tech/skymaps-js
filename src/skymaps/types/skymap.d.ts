@@ -74,6 +74,8 @@ export interface Skymaps {
   zoomBy: Function
   zoomTo: Function
   centerCoordinates: Function
+  fitCoordinates: Function
+  followZenith: Function
   setLocation: Function
   setDate: Function
   addCustomPoints: Function

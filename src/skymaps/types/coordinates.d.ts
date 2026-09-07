@@ -14,8 +14,10 @@ export interface GeographicLocation {
 export interface CustomPoint {
   name: string
   coordinates: EquatorialCoordinates,
-  size: number
-  options: object
+  /** Marker radius in px; 6 when omitted. */
+  size?: number
+  /** Canvas context properties for the marker; a strokeStyle/fillStyle here also colours the label capsule. */
+  options?: object
 }
 
 export interface CustomLine {

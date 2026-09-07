@@ -429,3 +429,27 @@ export function getPlanet (sm: Skymaps, id: string, dt: Date) {
   
   return res
 }
+
+/**
+ * Black or white, whichever reads better on `color`. Only hex colours are
+ * parsed (that is what hosts hand over for targets); anything else gets
+ * the light-on-dark default.
+ */
+export function getContrastTextColor (color: string | undefined | null, dark = '#111111', light = '#ffffff'): string {
+  if (!color) {
+    return light
+  }
+  let hex = color.trim().replace(/^#/, '')
+  if (hex.length === 3) {
+    hex = hex.split('').map(x => x + x).join('')
+  }
+  if (!/^[0-9a-fA-F]{6}$/.test(hex)) {
+    return light
+  }
+  const channel = (i: number) => {
+    const v = parseInt(hex.substring(i, i + 2), 16) / 255
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)
+  }
+  const luminance = 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4)
+  return luminance > 0.4 ? dark : light
+}

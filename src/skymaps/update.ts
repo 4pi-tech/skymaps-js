@@ -645,3 +645,43 @@ function cross (a: number[], b: number[]) {
     a[0] * b[1] - a[1] * b[0]
   ]
 }
+
+/**
+ * The projection scale at which every one of `directions` (`[lon, lat]` in
+ * the current transform frame) fits inside the canvas when the map is
+ * centred on `center`, leaving `paddingFraction` of the half-size free.
+ *
+ * Projections scale linearly, so the radii are measured once at the base
+ * fit scale under the target rotation, then the projection is put back
+ * exactly as found. Directions the projection cannot place (beyond the
+ * clip horizon) are ignored. `null` when nothing measurable remains.
+ */
+export function getFitScale (sm: Skymaps, center: number[], directions: number[][], paddingFraction: number = 0.15): number | null {
+  const projection = sm.mapGeoProjection
+  const originalRotation = projection.rotate()
+  const originalScale = projection.scale()
+  const baseScale = sm.setup.scale || originalScale
+  projection.rotate(getAngles([...center])).scale(baseScale)
+
+  const [cx, cy] = projection.translate()
+  let maxRadius = 0
+  let measured = 0
+  for (const direction of directions) {
+    const pt = projection([direction[0], direction[1]])
+    if (!pt || !isFinite(pt[0]) || !isFinite(pt[1])) {
+      continue
+    }
+    measured++
+    maxRadius = Math.max(maxRadius, Math.hypot(pt[0] - cx, pt[1] - cy))
+  }
+  projection.rotate(originalRotation).scale(originalScale)
+
+  if (measured === 0) {
+    return null
+  }
+  const available = (Math.min(sm.setup.canvas.w, sm.setup.canvas.h) / 2) * (1 - paddingFraction)
+  if (maxRadius < 1e-6) {
+    return Infinity // a single point: as close as the caller allows
+  }
+  return baseScale * available / maxRadius
+}

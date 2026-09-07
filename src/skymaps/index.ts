@@ -3,7 +3,7 @@ import { EMPTY_CUSTOM_DATA } from './constants'
 import type { CustomLine, CustomPoint, EquatorialCoordinates, GeographicLocation, SkymapThemeName } from './types'
 import { getMergedConfig, initCanvasAndContainer, makeInitialSkymaps } from './factory'
 import { getEquatorialShiftedDegreesFromEquatorial, transformCoordinates } from './data'
-import { getDirectionForEquatorialCoordinates, getZenith } from './utils'
+import { getDirectionForEquatorialCoordinates, getSphericalCentroid, getZenith } from './utils'
 import {
   clearCanvas,
   drawBackground,
@@ -29,6 +29,7 @@ import {
   refreshDrawParams
 } from './drawing'
 import {
+  getFitScale,
   rescaleGeo,
   resizeCanvas,
   rotate,
@@ -160,6 +161,48 @@ export const useSkymaps = function (initialConfig: any = {}) {
     skymaps.config.center = getDirectionForEquatorialCoordinates(equCoords, skymaps.config.transform)
     rotate(skymaps)
   }
+
+  /**
+   * Re-orient and zoom so that every one of `coordsList` is on the map:
+   * centre on their mean direction, then pick the largest scale at which
+   * the farthest still fits inside the canvas (with some padding), bounded
+   * by `maxZoomLevel` times the fit-to-container scale so a lone target
+   * does not become a blank close-up. The map stops following the zenith
+   * (`follow` becomes `'center'`) so later date changes keep the framing;
+   * `followZenith()` hands it back. Returns the zoom level applied, or
+   * null when there was nothing to fit.
+   */
+  skymaps.fitCoordinates = function (coordsList: EquatorialCoordinates[], options: { paddingFraction?: number, maxZoomLevel?: number, keepOrientation?: boolean } = {}) {
+    if (!coordsList || coordsList.length === 0 || !skymaps.mapGeoProjection) {
+      return null
+    }
+    const paddingFraction = options.paddingFraction ?? 0.15
+    const maxZoomLevel = options.maxZoomLevel ?? 4
+    const roll = options.keepOrientation === false ? 0 : (skymaps.config.center?.[2] ?? 0)
+
+    const directions = coordsList.map(coords => getDirectionForEquatorialCoordinates(coords, skymaps.config.transform))
+    const [lon, lat] = getSphericalCentroid(directions)
+    const center = [lon, lat, roll]
+
+    const fitScale = getFitScale(skymaps, center, directions, paddingFraction)
+    skymaps.config.follow = 'center'
+    skymaps.config.center = center
+    rotate(skymaps)
+    if (fitScale !== null && skymaps.setup.scale) {
+      zoomToScale(skymaps, Math.min(fitScale, skymaps.setup.scale * maxZoomLevel))
+    }
+    return skymaps.setup.zoom.level
+  }
+
+  /** Back to following the zenith for the current date and location, at the fit-to-container zoom. */
+  skymaps.followZenith = function () {
+    skymaps.config.follow = 'zenith'
+    skymaps.config.center = getZenith(skymaps.date, skymaps.location, skymaps.config.transform)
+    rotate(skymaps)
+    if (skymaps.setup.scale) {
+      zoomToScale(skymaps, skymaps.setup.scale)
+    }
+  }
   
   skymaps.addCustomPoints = function (points: CustomPoint[]) {
     skymaps.customData.points.features.push(...points.map(p => {
@@ -168,6 +211,10 @@ export const useSkymaps = function (initialConfig: any = {}) {
         id: p.name,
         properties: {
           name: p.name,
+          // Kept, as addCustomLines keeps them: drawCustomPoints reads the
+          // colour and the marker radius from here.
+          style: p.options,
+          dim: p.size
         },
         geometry: {
           type: 'Point',

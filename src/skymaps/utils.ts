@@ -60,3 +60,24 @@ export function getNadir (zenith: [number, number]) {
   }
   return [l, Math.max(-90, b - 0.001)]
 }
+
+/**
+ * The mean direction of a set of `[lon, lat]` directions in degrees: the
+ * normalised sum of their unit vectors. Antipodal sets cancel out; the first
+ * direction is returned then, so a caller always gets something to centre on.
+ */
+export function getSphericalCentroid (directions: number[][]): [number, number] {
+  const deg2rad = Math.PI / 180
+  let x = 0, y = 0, z = 0
+  for (const [lon, lat] of directions) {
+    const cosLat = Math.cos(lat * deg2rad)
+    x += cosLat * Math.cos(lon * deg2rad)
+    y += cosLat * Math.sin(lon * deg2rad)
+    z += Math.sin(lat * deg2rad)
+  }
+  const norm = Math.sqrt(x * x + y * y + z * z)
+  if (norm < 1e-9) {
+    return [directions[0][0], directions[0][1]]
+  }
+  return [Math.atan2(y, x) / deg2rad, Math.asin(z / norm) / deg2rad]
+}

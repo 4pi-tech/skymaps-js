@@ -7,7 +7,7 @@ import {
 } from '../types'
 import { transformData } from '../data'
 import { prepareCustomDrawing } from './preparation'
-import { clip } from './helpers'
+import { clip, getContrastTextColor } from './helpers'
 import { clearClassesDrawing } from './clears'
 
 const drawCapsule = function (ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, options = {}): void {
@@ -133,12 +133,24 @@ export function drawCustomPoints (sm: Skymaps) {
         sm.ctx!.lineTo(pt[0] + dim, pt[1])
         sm.ctx!.stroke()
         
+        // A point that carries its own colour (a host's target) gets a solid
+        // capsule in that colour, whatever the theme: the label must stand out
+        // from the star field and say which target it is. Theme styling stays
+        // for anonymous points.
+        const style = (props.style || {}) as { strokeStyle?: string, fillStyle?: string }
+        const targetColor = style.strokeStyle || (style.fillStyle !== 'transparent' ? style.fillStyle : undefined)
+        const capsuleStyle = targetColor
+          ? { ...defaultCapsuleStyle, fillStyle: targetColor, strokeStyle: getContrastTextColor(targetColor, 'rgba(0,0,0,0.55)', 'rgba(255,255,255,0.7)'), globalAlpha: 1 }
+          : defaultCapsuleStyle
+        const textStyle = targetColor
+          ? { ...defaultTextStyle, fillStyle: getContrastTextColor(targetColor) }
+          : defaultTextStyle
         sm.ctx!.font = defaultTextStyle.font
         const w = sm.ctx!.measureText(props.name).width + labelPaddingX * 2
         const h = labelHeight
         const capsuleY = pt[1] - dim * 3 - labelOffsetY
-        drawCapsule(sm.ctx!, pt[0] - w / 2, capsuleY, w, h, 3, defaultCapsuleStyle)
-        drawCapsuleText(sm.ctx!, pt[0], capsuleY + h / 2, props.name, defaultTextStyle)
+        drawCapsule(sm.ctx!, pt[0] - w / 2, capsuleY, w, h, 3, capsuleStyle)
+        drawCapsuleText(sm.ctx!, pt[0], capsuleY + h / 2, props.name, textStyle)
       }
     })
   
