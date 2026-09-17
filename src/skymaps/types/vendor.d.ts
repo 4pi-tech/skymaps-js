@@ -31,6 +31,8 @@ declare module 'd3-geo' {
     center(center: [number, number]): GeoCircle
     radius(radius: number): GeoCircle
   }
+  export function geoContains (object: any, point: [number, number]): boolean
+  export function geoArea (object: any): number
   export function geoPath (): GeoPath
   export function geoGraticule (): GeoGraticule
   export function geoCircle (): GeoCircle

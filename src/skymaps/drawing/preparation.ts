@@ -2,7 +2,7 @@ import { geoCircle, geoGraticule } from 'd3-geo'
 import { GeoJsonData, Skymaps } from '../types'
 import {
   POLES_COORDS,
-  prepareMWBackground,
+  normalizePolygonWinding,
   prepareOriginKeplerData,
   preparePlanetKeplerData,
   transformCoordinates,
@@ -42,7 +42,14 @@ export async function prepareDrawing (sm: Skymaps) {
   if (sm.config.mw.show) {
     const mwData = await sm.dataLoader.fetchData('mw')
     if (!isCurrent()) return
-    const transformedMWData = transformData(sm.config.transform, mwData)
+    // Normalize once, on the untransformed data: coordinate transforms are rotations, so they
+    // leave the winding of the contours alone, and the pass is expensive enough to be worth
+    // keeping out of every transform change.
+    if (sm.drawComponents.mwSource !== mwData) {
+      sm.drawComponents.mwSource = mwData as GeoJsonData
+      sm.drawComponents.mwNormalized = normalizePolygonWinding(mwData as GeoJsonData)
+    }
+    const transformedMWData = transformData(sm.config.transform, sm.drawComponents.mwNormalized!)
     prepareMilkyWayDrawing(sm, transformedMWData)
   } else {
     clearMilkyWayDrawing(sm)
@@ -193,23 +200,7 @@ export function preparePlaneLinesDrawing (sm: Skymaps) {
   }
 }
 
-function reverseMilkyWayFeature (feature: any): any {
-  const geometry = feature.geometry
-  const coordinates = geometry.type === 'MultiPolygon'
-    ? geometry.coordinates.map((poly: number[][][]) => poly.map((ring: number[][]) => ring.slice().reverse()))
-    : geometry.type === 'Polygon'
-      ? geometry.coordinates.map((ring: number[][]) => ring.slice().reverse())
-      : geometry.coordinates
-  return { ...feature, geometry: { ...geometry, coordinates } }
-}
-
 export function prepareMilkyWayDrawing (sm: Skymaps, data: GeoJsonData) {
-  // Keep the feature list (and a pre-reversed copy) for the clipped-projection renderer, which
-  // picks the orientation-correct winding per feature. Recomputed here because `data` changes
-  // with the coordinate transform.
-  sm.drawComponents.mwFeatures = data.features
-  sm.drawComponents.mwFeaturesReversed = data.features.map(reverseMilkyWayFeature)
-
   if (sm.container.selectAll(sm.parentElement + ' .mw').empty()) {
     sm.container
       .selectAll(sm.parentElement + ' .mway')
@@ -217,16 +208,6 @@ export function prepareMilkyWayDrawing (sm: Skymaps, data: GeoJsonData) {
       .enter()
       .append('path')
       .attr('class', 'mw')
-  }
-
-  if (sm.container.selectAll(sm.parentElement + ' .mwbg').empty()) {
-    const mwDataBackground = prepareMWBackground(data)
-    sm.container
-      .selectAll(sm.parentElement + ' .mwaybg')
-      .data(mwDataBackground.features)
-      .enter()
-      .append('path')
-      .attr('class', 'mwbg')
   }
 }
 

@@ -31,9 +31,8 @@ export interface SkymapsDrawComponents {
   graticule?: object
   stars?: Feature[]
   dsos?: Feature[]
-  mwFeatures?: Feature[]
-  mwFeaturesReversed?: Feature[]
-  mwProbe?: { canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D | null }
+  mwSource?: GeoJsonData
+  mwNormalized?: GeoJsonData
 }
 
 export interface SkymapsCustomData {
