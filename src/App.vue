@@ -60,7 +60,7 @@
   const slide = ref(0)
   const isMapReady = ref(false)
   const cometLinesVisible = ref(false)
-  const selectedTheme = ref<SkymapThemeName>('findingChart')
+  const selectedTheme = ref<SkymapThemeName>('classicSky')
   const themeOptions = skymapThemes
   const selectedThemeInfo = computed(() => {
     return themeOptions.find((theme) => theme.key === selectedTheme.value) || themeOptions[0]

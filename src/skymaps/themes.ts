@@ -340,7 +340,7 @@ const themeMap: Record<SkymapThemeName, SkymapThemeDefinition & { config: ThemeC
   }
 }
 
-export const defaultSkymapTheme: SkymapThemeName = 'findingChart'
+export const defaultSkymapTheme: SkymapThemeName = 'classicSky'
 
 export const skymapThemes: SkymapThemeDefinition[] = (Object.keys(themeMap) as SkymapThemeName[])
   .map((key) => {
