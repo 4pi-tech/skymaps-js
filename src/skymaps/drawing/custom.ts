@@ -7,7 +7,7 @@ import {
 } from '../types'
 import { transformData } from '../data'
 import { prepareCustomDrawing } from './preparation'
-import { clip, getContrastTextColor } from './helpers'
+import { getContrastTextColor, inView } from './helpers'
 import { clearClassesDrawing } from './clears'
 
 const drawCapsule = function (ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, options = {}): void {
@@ -109,7 +109,7 @@ export function drawCustomPoints (sm: Skymaps) {
     .each(function (d: Feature) {
       const [b0, b1] = d.geometry.coordinates as number[]
       
-      if (doClip && clip(a0, a1, b0, b1)) {
+      if (inView(doClip, a0, a1, b0, b1)) {
         const props = d.properties as FeatureCustomPointProperties
         const options = { ...defaultStyle, ...props.style }
         for (const key of Object.keys(options)) {
@@ -198,7 +198,7 @@ export function drawCustomLines (sm: Skymaps) {
       geom.coordinates.forEach((coords: number[][]) => {
         coords.forEach((c, index) => {
           const [b0, b1] = c
-          if (doClip && clip(a0, a1, b0, b1)) {
+          if (inView(doClip, a0, a1, b0, b1)) {
             const pt = sm.mapGeoProjection(c)
             if (index === 0) {
               sm.ctx!.moveTo(pt[0], pt[1])
@@ -231,7 +231,7 @@ export function drawCustomLines (sm: Skymaps) {
       
       props.labels.forEach(label => {
         const [b0, b1] = label.coordinates
-        if (doClip && clip(a0, a1, b0, b1)) {
+        if (inView(doClip, a0, a1, b0, b1)) {
           const pt = sm.mapGeoProjection(label.coordinates)
           
           sm.ctx!.beginPath()

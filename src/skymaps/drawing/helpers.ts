@@ -41,6 +41,16 @@ export function clip (a0: number, a1: number, b0: number, b1: number) {
   return slightlyFasterDistance(a0, a1, b0, b1) > Math.PI / 2 ? 0 : 1
 }
 
+/**
+ * Whether a point at (b0, b1) is to be drawn around the centre (a0, a1). A
+ * projection that clips (`clip: true` in PROJECTIONS) shows one hemisphere, so
+ * a point farther than 90° from the centre is hidden; any other projection
+ * shows the whole sphere, every point included.
+ */
+export function inView (doClip: boolean | undefined, a0: number, a1: number, b0: number, b1: number) {
+  return !doClip || clip(a0, a1, b0, b1) === 1
+}
+
 export function setStyle (sm: Skymaps, s: any) {
   sm.ctx!.fillStyle = s.fill || null
   sm.ctx!.strokeStyle = s.stroke || null

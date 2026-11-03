@@ -12,13 +12,13 @@ import { makeSymbol } from './symbols'
 import { getDirectionForHorizontalCoordinates, getNadir, getZenith } from '../utils'
 import {
   clampScale,
-  clip,
   constName,
   dsoDisplay,
   dsoName,
   dsoSymbol,
   getPlanet,
   gridOrientation,
+  inView,
   planetSize,
   planetSymbol,
   scaleFontSize,
@@ -91,7 +91,7 @@ export function drawGraticule (sm: Skymaps) {
       .each(function (d: Feature) {
         const props = d.properties as FeatureLinesProperties
         const [b0, b1] = d.geometry.coordinates as number[]
-        if (doClip && clip(a0, a1, b0, b1)) {
+        if (inView(doClip, a0, a1, b0, b1)) {
           const pt = sm.mapGeoProjection(d.geometry.coordinates)
           gridOrientation(sm, pt, props.orientation)
           sm.ctx!.fillText(props.value, pt[0], pt[1])
@@ -106,7 +106,7 @@ export function drawGraticule (sm: Skymaps) {
       .each(function (d: Feature) {
         const props = d.properties as FeatureLinesProperties
         const [b0, b1] = d.geometry.coordinates as number[]
-        if (doClip && clip(a0, a1, b0, b1)) {
+        if (inView(doClip, a0, a1, b0, b1)) {
           var pt = sm.mapGeoProjection(d.geometry.coordinates)
           gridOrientation(sm, pt, props.orientation)
           sm.ctx!.fillText(props.value, pt[0], pt[1])
@@ -184,7 +184,7 @@ export function drawConstellationNames (sm: Skymaps) {
     .each(function (d: Feature) {
       const props = d.properties as FeatureConstellationsProperties
       const [b0, b1] = d.geometry.coordinates as number[]
-      if (doClip && clip(a0, a1, b0, b1)) {
+      if (inView(doClip, a0, a1, b0, b1)) {
         setStyleA(sm, props.rank, sm.config.constellations.nameStyle)
         sm.ctx!.font = scaleFontSize(sm.ctx!.font, labelScale)
         var pt = sm.mapGeoProjection(d.geometry.coordinates)
@@ -207,7 +207,7 @@ export function drawStars (sm: Skymaps) {
   for (const d of stars) {
     const props = d.properties as FeatureStarProperties
     const [b0, b1] = d.geometry.coordinates as number[]
-    if (!(doClip && props.mag <= sm.config.stars.limit && clip(a0, a1, b0, b1))) {
+    if (props.mag > sm.config.stars.limit || !inView(doClip, a0, a1, b0, b1)) {
       continue
     }
     const pt = sm.mapGeoProjection(d.geometry.coordinates)
@@ -248,7 +248,7 @@ export function drawDSOs (sm: Skymaps) {
   for (const d of dsos) {
     const props = d.properties as FeatureDSOProperties
     const [b0, b1] = d.geometry.coordinates as number[]
-    if (!(doClip && dsoDisplay(sm, props, sm.config.dsos.limit) && clip(a0, a1, b0, b1))) {
+    if (!dsoDisplay(sm, props, sm.config.dsos.limit) || !inView(doClip, a0, a1, b0, b1)) {
       continue
     }
     const pt = sm.mapGeoProjection(d.geometry.coordinates)
@@ -293,7 +293,7 @@ export function drawPlanets (sm: Skymaps) {
       const p = d(dt).equatorial(o)
       const pos = transformCoordinates('Point', p.ephemeris.pos, sm.config.transform)  //transform;
       const symbol = makeSymbol()
-      if (doClip && clip(a0, a1, pos[0], pos[1])) {
+      if (inView(doClip, a0, a1, pos[0], pos[1])) {
         const pt = sm.mapGeoProjection(pos)
         const sym = sm.config.planets.symbols[id]
         if (sm.config.planets.symbolType === 'letter') {
@@ -454,7 +454,7 @@ export function drawDaylight (sm: Skymaps) {
       const doClip = sm.projection!.clip
       const [a0, a1] = sm.config.center
       
-      if (doClip && clip(a0, a1, solpos[0], solpos[1])) {
+      if (inView(doClip, a0, a1, solpos[0], solpos[1])) {
         sm.ctx!.beginPath()
         sm.ctx!.arc(pt[0], pt[1], 6, 0, 2 * Math.PI)
         sm.ctx!.closePath()
