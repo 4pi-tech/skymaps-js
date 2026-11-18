@@ -61,7 +61,11 @@ export const makeInitialSkymaps = function (partialConfig?: object): Skymaps {
 }
 
 export function initCanvasAndContainer (sm: Skymaps) {
-  sm.parentElement = '#onekiloparsec-skymaps-js'// + sm.config.container
+  // The parent is the element whose id is `config.container`, the one the
+  // sizing reads too (update.ts, resizeCanvas). Every layer selector is built
+  // from it, so two maps on one page each draw in their own element: with
+  // the id fixed, a second map drew into the first one's.
+  sm.parentElement = '#' + sm.config.container
   sm.canvas = select(sm.parentElement).append('canvas').style('position', 'relative')
   sm.ctx = sm.canvas.node().getContext('2d')
   sm.container = select(sm.parentElement).append('container')
