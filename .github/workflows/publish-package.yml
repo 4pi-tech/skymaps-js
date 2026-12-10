@@ -11,7 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write
+      # npm trusted publishing: npm exchanges the workflow's OIDC token for
+      # a short-lived publish token. No NPM_TOKEN secret.
+      id-token: write
 
     steps:
       - name: Check out repository
@@ -22,8 +24,12 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          registry-url: https://npm.pkg.github.com
-          scope: "@onekiloparsec"
+          registry-url: https://registry.npmjs.org
+          scope: "@4pi-tech"
+
+      # Trusted publishing needs npm 11.5.1 or later.
+      - name: Update npm
+        run: npm install -g npm@latest
 
       - name: Verify tag matches package version
         if: startsWith(github.ref, 'refs/tags/')
@@ -63,5 +69,3 @@ jobs:
       - name: Publish package
         if: startsWith(github.ref, 'refs/tags/')
         run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

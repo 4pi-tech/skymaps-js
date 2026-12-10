@@ -1,10 +1,11 @@
 {
-  "name": "@onekiloparsec/skymaps-js",
+  "name": "@4pi-tech/skymaps-js",
   "version": "4.7.5",
   "description": "Dynamic and customizable skymap",
   "author": "Cédric Foellmi <cedric@onekiloparsec.dev>",
   "files": [
-    "/dist"
+    "/dist",
+    "LICENSE"
   ],
   "type": "module",
   "main": "./dist/skymaps-js.umd.cjs",
@@ -28,10 +29,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/onekiloparsec/skymaps-js.git"
+    "url": "git+https://github.com/4pi-tech/skymaps-js.git"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com/"
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
   },
   "keywords": [
     "astronomy",
@@ -61,5 +63,9 @@
     "d3-interpolate": "^3.0.1",
     "d3-scale": "^4.0.2",
     "d3-selection": "^3.0.0"
+  },
+  "homepage": "https://github.com/4pi-tech/skymaps-js#readme",
+  "bugs": {
+    "url": "https://github.com/4pi-tech/skymaps-js/issues"
   }
 }

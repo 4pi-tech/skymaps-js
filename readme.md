@@ -1,6 +1,13 @@
 # skymaps-js
 
-`@onekiloparsec/skymaps-js` is published to GitHub Packages from this repository.
+`@4pi-tech/skymaps-js`: interactive sky maps for the browser, drawn with D3
+(stars, constellations, deep-sky objects, the Milky Way, planets).
+
+```bash
+npm install @4pi-tech/skymaps-js
+```
+
+Published on npmjs.com from this repository.
 
 ## Release
 
@@ -16,15 +23,21 @@ git tag v4.6.0
 git push origin master --follow-tags
 ```
 
-Pushing the tag triggers [`.github/workflows/publish-package.yml`](/Users/onekiloparsec/arcsecond/skymaps-js/.github/workflows/publish-package.yml), which:
+Pushing the tag triggers [`.github/workflows/publish-package.yml`](.github/workflows/publish-package.yml), which:
 
 - verifies the tag matches `package.json`
 - runs `npm ci`
 - runs the test suite when test files exist
 - runs `tsc`
 - builds the package
-- publishes to GitHub Packages
+- publishes to npmjs.com
 
-## GitHub Packages Access
+## Publishing access
 
-The workflow publishes with `GITHUB_TOKEN`, so the repository needs write access to the package. If this package already exists in GitHub Packages, open the package settings once and confirm this repository is listed under `Manage Actions access` with write permission.
+The workflow publishes through npm trusted publishing (GitHub OIDC): no token
+is stored. The trusted publisher is set in the package settings on npmjs.com
+(`4pi-tech` / `skymaps-js` / `publish-package.yml`).
+
+## License
+
+MIT, Copyright (c) 2026 4Pi Technologies. See [LICENSE](LICENSE).
